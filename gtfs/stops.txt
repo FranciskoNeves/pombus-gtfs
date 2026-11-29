@@ -167,3 +167,87 @@ P165,"Cruta",39.8683935,-8.6581555
 P166,"Valdeira (R. do Olival)",39.8737419,-8.6562113
 P167,"Carvalhais (R. Principal)",39.88053967631639,-8.645945813234109
 P168,"Casalinho (Escola Básica)",39.892626,-8.6357688
+P169,"Leais 1",39.8990319,-8.64158
+P170,"Leais 2",39.8968104,-8.6442967
+P171,"Águas Férreas 1",39.8903119,-8.6559833
+P172,"Águas Férreas 2",39.8864726,-8.6587043
+P173,"Ranha de Baixo (Capela)",39.8770885,-8.6710082
+P174,"Ranha de Baixo (Associação)",39.8773165,-8.6741618
+P175,"Ranha de Baixo (Escola)",39.8806602,-8.6769738
+P176,"IC2 (Travasso)",39.8874922,-8.6685272
+P177,"Travasso",39.8874925,-8.6685266
+P178,"Travasso (R. da Escola)",39.892421,-8.6655644
+P179,"Mancos",39.8943527,-8.6640584
+P180,"Mancos (R. da Charneca)",39.8967773,-8.662144
+P181,"R. da Terrinha",39.9037211,-8.6606748
+P182,"IC2 (Águas Férreas)",39.8922079,-8.6603386
+P183,"EGEO (BCA)",39.938084,-8.6711343
+P184,"Pinheirinho",39.9369521,-8.6860109
+P185,"Pinheirinho (Capela)",39.9369185,-8.6922219
+P186,"Barroco",39.9334864,-8.6887926
+P187,"Cavadinha 1",39.9250821,-8.685555
+P188,"Cavadinha 2",39.9205791,-8.6876527
+P189,"Estrada de Soure",39.9149591,-8.6890082
+P190,"Roussa de Cima (Capela)",39.9113974,-8.6901359
+P191,"Estrada Principal 2",39.9104599,-8.691035
+P192,"Estrada Principal 1",39.9103246,-8.6984949
+P193,"Entroncamento Afonsos",39.9098603,-8.7035152
+P194,"Entroncamento do Regato",39.9067212,-8.7061471
+P195,"Covão dos Mendes",39.9046893,-8.7097381
+P196,"Mendes (Capela)",39.9032769,-8.7125882
+P197,"R. do Pinheiro Manso 1",39.9101026,-8.6984982
+P198,"R. do Pinheiro Manso 2",39.9088733,-8.6989117
+P199,"R. do Pinheiro Manso 3",39.9075841,-8.6953719
+P200,"Alto dos Crespos (R. dos Barreiros)",39.9035376,-8.6909124
+P201,"Alto dos Crespos (Estrada de Soure 1)",39.9058902,-8.6908791
+P202,"Alto dos Crespos (Estrada de Soure 2)",39.9104393,-8.6904072
+P203,"Estrada Principal",39.9118056,-8.6853445
+P204,"R. Principal (R. do Verdelha)",39.9104713,-8.6788979
+P205,"R. Sr. das Almas 1",39.9100958,-8.6712437
+P206,"R. das Figueiras 2",39.9124053,-8.6665598
+P207,"R. das Figueiras 1",39.9069282,-8.6678547
+P208,"R. do Forno",39.9077621,-8.6722327
+P209,"Roussa (R. do Outeiro)",39.9146422,-8.6770515
+P210,"Roussa (R. da Escola)",39.9160549,-8.6750275
+P211,"Roussa de Baixo",39.9189878,-8.6702756
+P212,"R. Vale da Vinha",39.9211714,-8.6674726
+P213,"Cotrofe",39.9245781,-8.6644366
+P214,"Granja (R. Principal)",39.9274728,-8.6538538
+P215,"Melga (Tv. da Torre)",39.8877155,-8.6302636
+P216,"R. da Catela 1",39.8804158,-8.6252936
+P217,"R. da Raposia",39.8801824,-8.622335
+P218,"R. da Catela 2",39.8790001,-8.6242842
+P219,"R. do Rio",39.8829226,-8.6183687
+P220,"Ponte da Assamaçã (EN1.6)",39.8812854,-8.6149608
+P221,"Ponte da Assamaçã (Capela)",39.8792214,-8.6120603
+P222,"R. S. João de Deus 1",39.8798904,-8.6096536
+P223,"R. S. João de Deus 2",39.8823135,-8.6097332
+P224,"R. S. João de Deus 3",39.8845726,-8.6061187
+P225,"Tv. das Pedras",39.8858953,-8.604236
+P226,"Guistola (Entronc. R. S. João de Deus)",39.889877,-8.6033232
+P227,"Cumieira (R. Central)",39.8915099,-8.5990443
+P228,"Cumieira (R. Principal)",39.8929492,-8.5972978
+P229,"R. Principal (R. Valinhos)",39.895487,-8.5942153
+P230,"R. Principal (R. da Granja)",39.8933752,-8.5907375
+P231,"R. Principal (R. dos Mampais)",39.8921808,-8.588447
+P232,"Pousios (R. da Escola)",39.8921988,-8.5864675
+P233,"Pousios (R. da Fonte)",39.8915702,-8.5834186
+P234,"Outeiro de Galegas",39.8909204,-8.5785394
+P235,"Cumieira (Capela)",39.8914492,-8.5991019
+P236,"Guistola (R. Principal 1)",39.8902168,-8.6038121
+P237,"Guistola (R. Principal 2)",39.8911509,-8.6066045
+P238,"Guistola (R. da Fonte)",39.8907333,-8.6095202
+P239,"Vicentes (R. da Lameira)",39.8938237,-8.6122001
+P240,"Estrada Velha 1",39.8950052,-8.6142371
+P241,"Estrada Velha 2",39.8972103,-8.6144812
+P242,"Vicentes (R. da Escola 1)",39.8983773,-8.6145522
+P243,"Vicentes (R. da Escola 2)",39.9001465,-8.6102584
+P244,"R. dos Vicentes (R. da Escola)",39.9029623,-8.6099992
+P245,"R. dos Vicentes 1",39.9045924,-8.6126682
+P246,"R. dos Vicentes 2",39.9059055,-8.6165219
+P247,"R. dos Vicentes 3",39.9070471,-8.6206294
+P248,"R. dos Vicentes 4",39.9114434,-8.624402
+P249,"Castelo",39.9130914,-8.6253347
+P250,"Encosta do Castelo",39.9153589,-8.6255049
+P251,"Covas da Cumieira",39.8996417,-8.6044231
+P252,"Centro Hospitalar S. Francisco",39.9218133,-8.628558

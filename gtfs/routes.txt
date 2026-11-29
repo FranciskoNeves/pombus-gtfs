@@ -5,3 +5,6 @@ L3,POMBUS,3,"Linha 3 - Verde",3,009639,FFFFFF
 L3.1,POMBUS,3.1,"Linha 3.1 - Verde (Via Aldeia dos Redondos)",3,009639,FFFFFF
 L4,POMBUS,4,"Linha 4 - Amarela",3,FFFF00,000000
 L4.1,POMBUS,4.1,"Linha 4.1 - Amarela (Via Valdeira)",3,FFFFA7,000000
+L6,POMBUS,6,"Linha 6 - Lilás",3,9966CC,FFFFFF
+L7,POMBUS,7,"Linha 7 - Cinza",3,808080,FFFFFF
+L5,POMBUS,5,"Linha 5 - Laranja",3,FF7F00,FFFFFF

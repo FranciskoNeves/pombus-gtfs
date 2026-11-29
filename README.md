@@ -1,6 +1,6 @@
-# Pombus — site + feed GTFS (Linhas 1 Azul, 2 Vermelha e 3 Verde)
+# Pombus — site + feed GTFS (rede completa L1–L7)
 
-Site estático (index.html) com o mapa da Linha 1 do Pombus (Pombal, Portugal), horários e exportação do feed GTFS. Feed também disponível em gtfs/ (empacotar os 9 .txt num zip para validar/submeter).
+Site estático (index.html) com o mapa interativo das linhas do Pombus (Pombal, Portugal), horários e exportação do feed GTFS. Feed também disponível em gtfs/ (empacotar os 9 .txt num zip para validar/submeter). Feed completo da rede (L1, L2, L3, L3.1, L4, L4.1, L5, L6, L7) desde 29/11/2026 (feed_version 2026-11-29a-linha5-6-7): 107 viagens, 252 paragens (P01–P252), 95 shapes.
 
 ## Estado (14/11/2026)
 - 54 paragens com coordenadas reais fornecidas pelo utilizador.
@@ -24,13 +24,34 @@ Site estático (index.html) com o mapa da Linha 1 do Pombus (Pombal, Portugal), 
 - linha-3-verde.html: página estática com o horário completo (43 paragens × 17 viagens); sitemap.xml atualizado.
 - routes.txt: L3,POMBUS,3,"Linha 3 - Verde",3,009639,FFFFFF (cor 009639 provisória; substituir quando houver cor oficial).
 
+### Linhas 3.1, 4 e 4.1 (nov/2026)
+- L3.1 – Verde (Via Aldeia dos Redondos), L4 – Amarela e L4.1 – Amarela (Via Valdeira) integradas em novembro de 2026 (feeds 2026-11-19 a 2026-11-25c); páginas estáticas linha-3-1-verde.html, linha-4-amarela.html e linha-4-1-amarela.html.
+
+### Linha 5 – Laranja (29/11/2026)
+- 9 viagens oficiais (07:04–18:36), 53 paragens: 38 novas (P215–P252, coords dos pins My Maps) + 15 partilhadas (P01–P04, P06, P21, P22, P24, P25, P54, P138–P142, P144). Caudas variáveis: as viagens das 08:05 e 14:00 fazem pausa no Largo do Cardal + circuito pelo Centro Hospitalar S. Francisco; a das 16:45 faz o circuito sem pausa; as das 11:45 e 12:52 fazem pausa na Escola M. de Pombal; a das 17:45 serve as Covas da Cumieira; as das 09:05 e 18:36 têm caudas curtas.
+- shapes L5-V1 a L5-V9 compostas dos desenhos My Maps (Linha 5.1, 5.2, 5.2.2, 5.8) + fatias de shapes publicadas (cauda da V3 = TAIL4 reverso); conector provisório reto (155,3 m) entre a Escola M. de Pombal e o Centro Hospitalar S. Francisco (V5/V7) até micro-desenho futuro; stop_times com 502 linhas, tempos oficiais intocados e reinterpolação por distância nos troços com espaçamento igual (102 células ±1 min face ao horário impresso).
+- linha-5-laranja.html: página estática com o horário completo (53 paragens × 9 viagens); sitemap.xml atualizado.
+- routes.txt: L5,POMBUS,5,"Linha 5 - Laranja",3,FF7F00,FFFFFF (cor provisória; substituir quando houver cor oficial).
+
+### Linha 6 – Lilás (29/11/2026)
+- 12 viagens oficiais (06:45–19:05), 37 paragens: 14 novas (P169–P182, Leais, Águas Férreas, Ranha de Baixo, Travasso, Mancos, R. da Terrinha, IC2) + 23 partilhadas. Arco oeste/norte percorrido nos dois sentidos conforme a viagem (Cooperativa→Leais→Águas Férreas→Ranha de Baixo↔Charneca→Fonte Nova); as escolares das 16:30 e 17:30 prolongam-se pelo Mercado, Hospital, Rot. do Bombeiro e Escola M. de Pombal; a das 16:25 é uma corrida curta da Escola M. de Pombal ao Largo do Cardal.
+- shapes L6-V1/V2/V6/V7/V8/V9/V12 dos desenhos My Maps (Linha 6.1, 6.6, 6.12) + composições por fatias; excursão real do IC2 mantida verbatim; vaivém artefacto da Ranha cortado; loop Fonte Nova composto com o corredor publicado (L3-V2).
+- linha-6-lilas.html: página estática com o horário completo (37 paragens × 12 viagens); sitemap.xml atualizado.
+- routes.txt: L6,POMBUS,6,"Linha 6 - Lilás",3,9966CC,FFFFFF (cor provisória; substituir quando houver cor oficial).
+
+### Linha 7 – Cinza (29/11/2026)
+- 10 viagens oficiais (07:00–18:50), 58 paragens: 32 novas (P183–P214, coords dos pins My Maps) + 26 partilhadas. Cinturão norte: Expocentro, EGEO (BCA), Pinheirinho, Cavadinha, Estrada de Soure, Roussa de Cima, vaivém do Covão dos Mendes e Mendes (Capela), R. do Pinheiro Manso, Alto dos Crespos, Roussa, Cotrofe, Granja; regresso pelo Souto, Estrada do Degolaço, Fonte Nova, Escola Gualdim Pais e Rot. da Cooperativa até ao Largo do Cardal. A viagem das 07:00 parte do Expocentro e termina na Escola M. de Pombal; a das 16:25 termina também na Escola; a das 18:50 termina na Granja.
+- shapes L7-V1 a L7-V10 compostas do desenho My Maps «Linha 7» + blocos publicados (L2/L3/L3.1); excursão artefacto do Directions na saída do Souto cortada (impossível nos tempos oficiais).
+- linha-7-cinza.html: página estática com o horário completo (58 paragens × 10 viagens); sitemap.xml atualizado.
+- routes.txt: L7,POMBUS,7,"Linha 7 - Cinza",3,808080,FFFFFF (cor provisória; substituir quando houver cor oficial).
+
 ## Como testar
 1. Abrir index.html no browser (funciona offline, sem servidor).
 2. Validar o feed: zipar o conteúdo de gtfs/ e enviar a gtfs-validator.mobilitydata.org.
 
 ## Visualizar no mapa (mapa.html)
 - Mostra o feed GTFS lido diretamente da pasta gtfs/: traçado da viagem selecionada, paragens com horários de passagem (popup com todas as viagens que servem cada paragem), camada com todos os traçados e todas as paragens, horário da viagem.
-- Seletor de linhas: lista as 9 linhas da rede Pombus; as que ainda não têm dados no feed (L3.1, L4, L4.1, L5, L6, L7) aparecem como «(Brevemente)» e desativadas. Tornam-se selecionáveis automaticamente quando a respetiva rota for adicionada a gtfs/routes.txt (route_id: L3.1, L4, L4.1, L5, L6, L7). Ao mudar de linha, o seletor de viagens, o traçado, as paragens, os horários e a cor da linha passam a mostrar apenas essa linha; os popups das paragens identificam a linha e o padrão de cada passagem (ex.: 1·A).
+- Seletor de linhas: lista as 9 linhas da rede Pombus (L1, L2, L3, L3.1, L4, L4.1, L5, L6, L7); todas têm dados no feed desde 29/11/2026. Ao mudar de linha, o seletor de viagens, o traçado, as paragens, os horários e a cor da linha passam a mostrar apenas essa linha; os popups das paragens identificam a linha e o padrão de cada passagem (ex.: 1·A).
 - Otimizado para telemóvel: alvos de toque maiores em ecrãs de toque (linhas do horário, seletores, opções de camadas), a linha do horário tocada fica destacada, área de notch respeitada em iPhone (safe-area) e tiles nítidos em ecrãs retina (detectRetina).
 - Janela «Sobre este projeto»: apresentação do projeto, nota de que não tem ligação oficial com a Câmara Municipal de Pombal, e email de contacto para sugestões (fneves_dev@proton.me) com assunto pré-preenchido.
 - SEO (2026-11-07): title/description/canonical/OG + JSON-LD no mapa.html, parágrafo de introdução indexável; linha-1-azul.html = página estática com o horário completo da Linha 1 (gerada dos gtfs/*.txt; quadro 54 paragens × 10 viagens) ligada ao mapa; robots.txt e sitemap.xml apontam a https://pombus.pt/.
@@ -47,7 +68,9 @@ Ambas as opções estão implementadas no mapa.html e desativadas por predefini�
 - Nota: «Pombus» é um serviço/marca da Câmara Municipal de Pombal. Antes de ativar publicidade, o ideal é acordar o projeto com a Câmara (patrocínio/parceria em vez de anúncios genéricos).
 
 ## Próximos passos
-- Site publicado em https://pombus.pt/ (alojamento estático da dominios.pt; index.html no servidor = mapa.html do repo).
-- Submeter o sitemap (https://pombus.pt/sitemap.xml) no Google Search Console e pedir indexação de /, /linha-1-azul.html, /linha-2-vermelha.html e /linha-3-verde.html.
-- Adicionar as restantes linhas do Pombus aos poucos (L3.1, L4, L4.1, L5, L6, L7); cada linha nova ganha também a sua página de horários estáticos (linha-X.html) e entrada no sitemap.
-- Validar o feed (gtfs-validator) e submeter ao Google Maps.
+- Site publicado em https://pombus.pt/ (alojamento estático; o servidor não atualiza sozinho, é preciso redeploy a cada push).
+- Submeter o sitemap (https://pombus.pt/sitemap.xml) no Google Search Console e pedir indexação de / e de todas as páginas linha-X.html.
+- Validar o feed (gtfs-validator: zipar o conteúdo de gtfs/) e submeter ao Google Maps.
+- Por confirmar com a Câmara: cores oficiais da L5 (Laranja FF7F00), L6 (Lilás 9966CC) e L7 (Cinza 808080), todas provisórias.
+- Micro-desenho My Maps do conector Escola M. de Pombal → Centro Hospitalar S. Francisco (155,3 m, atualmente reto provisório) para substituir na L5.
+- Revisão opcional da L1.

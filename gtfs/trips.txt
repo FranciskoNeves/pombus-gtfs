@@ -75,3 +75,34 @@ L4.1,escolar,L4.1-1623,"Largo do Cardal",0,L4.1-V8
 L4.1,escolar,L4.1-1645,"Largo do Cardal",0,L4.1-V9
 L4.1,escolar,L4.1-1740,"Largo do Cardal",0,L4.1-V10
 L4.1,escolar,L4.1-1840,"Largo do Cardal",0,L4.1-V11
+L6,escolar,L6-0645,"Largo do Cardal",0,L6-V1
+L6,escolar,L6-0720,"Largo do Cardal",0,L6-V2
+L6,escolar,L6-0815,"Largo do Cardal",0,L6-V2
+L6,escolar,L6-1100,"Largo do Cardal",0,L6-V2
+L6,escolar,L6-1155,"Largo do Cardal",0,L6-V2
+L6,escolar,L6-1304,"Largo do Cardal",0,L6-V6
+L6,escolar,L6-1350,"Largo do Cardal",0,L6-V7
+L6,escolar,L6-1625,"Largo do Cardal",0,L6-V8
+L6,escolar,L6-1630,"Largo do Cardal",0,L6-V9
+L6,escolar,L6-1730,"Largo do Cardal",0,L6-V9
+L6,escolar,L6-1815,"Largo do Cardal",0,L6-V12
+L6,escolar,L6-1905,"Largo do Cardal",0,L6-V12
+L7,escolar,L7-0700,"Escola M. de Pombal",0,L7-V1
+L7,escolar,L7-0800,"Largo do Cardal",0,L7-V2
+L7,escolar,L7-1045,"Largo do Cardal",0,L7-V3
+L7,escolar,L7-1155,"Largo do Cardal",0,L7-V3
+L7,escolar,L7-1310,"Largo do Cardal",0,L7-V5
+L7,escolar,L7-1428,"Largo do Cardal",0,L7-V6
+L7,escolar,L7-1620,"Largo do Cardal",0,L7-V7
+L7,escolar,L7-1625,"Escola M. de Pombal",0,L7-V8
+L7,escolar,L7-1745,"Largo do Cardal",0,L7-V9
+L7,escolar,L7-1850,"Granja",0,L7-V10
+L5,escolar,L5-0704,"Largo do Cardal",0,L5-V1
+L5,escolar,L5-0805,"Largo do Cardal",0,L5-V2
+L5,escolar,L5-0905,"Largo do Cardal",0,L5-V3
+L5,escolar,L5-1145,"Largo do Cardal",0,L5-V1
+L5,escolar,L5-1252,"Largo do Cardal",0,L5-V5
+L5,escolar,L5-1400,"Largo do Cardal",0,L5-V6
+L5,escolar,L5-1645,"Largo do Cardal",0,L5-V5
+L5,escolar,L5-1745,"Largo do Cardal",0,L5-V8
+L5,escolar,L5-1836,"Largo do Cardal",0,L5-V9
