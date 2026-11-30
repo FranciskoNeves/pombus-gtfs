@@ -1,6 +1,6 @@
 # Pombus — site + feed GTFS (rede completa L1–L7)
 
-Site estático (index.html) com o mapa interativo das linhas do Pombus (Pombal, Portugal), horários e exportação do feed GTFS. Feed também disponível em gtfs/ (opcionalmente, zipar os .txt para validar com o gtfs-validator). Feed completo da rede (L1, L2, L3, L3.1, L4, L4.1, L5, L6, L7) desde 29/11/2026 (feed_version 2026-11-30a-linha5): 107 viagens, 252 paragens (P01–P252), 95 shapes.
+Site estático (index.html) com o mapa interativo das linhas do Pombus (Pombal, Portugal), horários e exportação do feed GTFS. Feed também disponível em gtfs/ (opcionalmente, zipar os .txt para validar com o gtfs-validator). Feed completo da rede (L1, L2, L3, L3.1, L4, L4.1, L5, L6, L7) desde 29/11/2026 (feed_version 2026-11-30b-linha1): 107 viagens, 252 paragens (P01–P252), 95 shapes.
 
 ## Estado (14/11/2026)
 - 54 paragens com coordenadas reais fornecidas pelo utilizador.
@@ -9,11 +9,12 @@ Site estático (index.html) com o mapa interativo das linhas do Pombus (Pombal, 
 - Calendário: ano inteiro de 2026, exceto sábados, domingos e feriados (nacionais + municipal de Pombal a 11/11) — calendar.txt + calendar_dates.txt.
 - shapes.txt: traçados L1-A (base), L1-A-desvio, L1-B, L1-B-desvio, L1-A-casvolt e L1-B-casvolt desenhados no mapa pelo utilizador (KML, 24-25/10/2026; L1-A redesenhado com correções a 29/10/2026, KML 1.1; L1-B-desvio redesenhado a 29/10/2026, KML 1.2; L1-A-desvio redesenhado a 29/10/2026, KML 1.3, e retoque no mesmo dia, KML 1.3 v2; L1-B redesenhado a 29/10/2026, KML 1.4; L1-B-casvolt redesenhado com correções a 29/10/2026, KML 1.6; L1-A-casvolt redesenhado com correções a 29/10/2026, KML 1.5); L1-A atribuído às viagens 07:10, 09:00, 12:00 e 13:30; L1-A-desvio (ida via Casarelo, Charneca via Lar Rainha Sta. Isabel) atribuído à viagem 15:42; L1-A-casvolt (ida normal; volta pelo Casarelo, sem passar na Escola) atribuído à viagem 16:45; L1-B (Charneca via Centro Recreativo) atribuído às viagens 11:00 e 17:42; L1-B-desvio (ida via Casarelo, Charneca via Centro Recreativo) atribuído à viagem 08:10; L1-B-casvolt (ida normal; volta pelo Casarelo, sem passar na Escola; Charneca via Centro Recreativo) atribuído à viagem 18:40; distâncias acumuladas em metros.
 - mapa.html: visualizador do feed GTFS num mapa real (Leaflet + OpenStreetMap).
+- Revisão L1 (30/11/2026): coluna shape_dist_traveled preenchida nas 475 linhas L1 com o scanner atual (projeção validada; piores casos: R. das Maiorcas ~22,5 m, R. do Emporão ~20,1 m e Escola M. de Pombal ~20,8 m — offsets intrínsecos dos pins); Governos 2, Rot. do Agricultor e R. do Lagar ficam com clamp (paragem anterior +0,1 m) porque a ordem oficial do percurso não segue a geografia do traçado; pin da Governos 2 aproximado da R. Miguel Torga: 39.9225926,-8.6246700 (~2-3 m do eixo da via, antes ~12 m).
 
 ### Linha 2 – Vermelha (13/11/2026)
 - 15 viagens oficiais (07:00–19:10), 59 paragens: 41 novas (P55–P95) + 18 partilhadas com a L1 (P01–P04, P06, P18–P22, P24–P27, P31, P32, P52, P53). A viagem das 07:00 parte do Barrocal (Covão da Silva) e a das 08:43 parte do Souto 2; as viagens das 17:10 e 18:10 fazem uma pausa de 8 minutos no Largo do Cardal; a das 18:50 termina na Fonte Nova e a das 19:10 termina no Covão da Silva.
 - shapes L2-V1 a L2-V15: V1, V2 e V3 desenhados no My Maps (V3 com o desvio Fonte Nova → Souto 2 → R. Narciso); V4–V15 compostos por blocos das shapes desenhadas; distâncias acumuladas em metros.
-- stop_times.txt: coluna shape_dist_traveled preenchida para todas as 577 linhas L2 (projeção das paragens no traçado, validada — pior caso 34,9 m na Rot. do Bombeiro volta); as linhas L1 ficam com o campo vazio (válido no GTFS) porque Governos 2 (~104 m) e o R. do Lagar (~261 m) ficam longe do traçado L1-A (ver nota em baixo).
+- stop_times.txt: coluna shape_dist_traveled preenchida para todas as 577 linhas L2 (projeção das paragens no traçado, validada — pior caso 34,9 m na Rot. do Bombeiro volta); as linhas L1 passaram a ter o campo preenchido a 30/11/2026 (ver nota em baixo).
 - linha-2-vermelha.html: página estática com o horário completo (59 paragens × 15 viagens), gerada das tabelas de horários; sitemap.xml atualizado.
 - routes.txt: L2,POMBUS,2,"Linha 2 - Vermelha",3,E30613,FFFFFF (cor E30613 provisória; substituir quando houver cor oficial).
 
@@ -59,7 +60,7 @@ Site estático (index.html) com o mapa interativo das linhas do Pombus (Pombal, 
   1. Na raiz do repositório: `python3 -m http.server 8000`
   2. Abrir http://localhost:8000/mapa.html (requer internet para os tiles do mapa). Tiles: OSM Deutschland (tile.openstreetmap.de — dados OpenStreetMap servidos pelo servidor comunitário alemão, gratuito, sem chave; ao contrário do tile.openstreetmap.org, que bloqueia com imagens «Access blocked», e da CARTO, que passou a exigir API key). Leaflet em si é livre e não requer chave nenhuma; só o fundo de mapa vem de um servidor de tiles terceiro.
 - Alternativa sem servidor: abrir mapa.html e, no diálogo que aparece, selecionar manualmente os 9 ficheiros .txt da pasta gtfs/.
-- Nota (dados, sem efeito no UI): nas viagens com traçado L1-A, Governos 2 (~104 m) e o R. do Lagar (~261 m, vaivém do traçado) ficam longe do traçado desenhado — é uma particularidade da ordem oficial do percurso, não um erro do visualizador: a ordem oficial das paragens é Governos 1 → 2, mas o traçado passa primeiro na rua de Governos 2, e o R. do Lagar é servido no vaivém da R. das Maiorcas. As distâncias de projeção mais próximas são ~12 m (Governos 2) e ~7 m (R. do Lagar); o validador GTFS já não acusa nenhuma paragem como longe do traçado L1-A.
+- Nota (dados, sem efeito no UI): três paragens da L1 ficam com shape_dist_traveled de clamp (paragem anterior +0,1 m) porque a ordem oficial do percurso não segue a geografia do traçado desenhado — não é um erro do visualizador: a ordem oficial é Governos 1 → 2, mas o traçado passa primeiro na rua de Governos 2; a Rot. do Agricultor é servida depois de a shape já ter passado o pin; e o R. do Lagar é servido no vaivém da R. das Maiorcas. O pin da Governos 2 foi aproximado da R. Miguel Torga a 30/11/2026 (39.9225926,-8.6246700, ~2-3 m do eixo da via, antes ~12 m): as distâncias de projeção reais são ~2,5 m (viagens L1-A) e ~1,9 m (restantes). O validador GTFS não acusa nenhuma paragem como longe do traçado.
 
 ## Monetização (donativos + AdSense)
 Ambas as opções estão implementadas no mapa.html e desativadas por predefinição — nada carrega e nada aparece enquanto os valores não estiverem preenchidos no topo do script (secção «MONETIZAÇÃO»).
@@ -72,4 +73,3 @@ Ambas as opções estão implementadas no mapa.html e desativadas por predefini�
 - Submeter o sitemap (https://pombus.pt/sitemap.xml) no Google Search Console e pedir indexação de / e de todas as páginas linha-X.html.
 - Validar o feed opcionalmente (gtfs-validator: zipar o conteúdo de gtfs/). O feed não será submetido ao Google Maps.
 - Cores oficiais aplicadas (30/11/2026), extraídas dos horários da Câmara: L5 #EC7D30, L6 #D6BFF7, L7 #A6A6A6 (medidas dos círculos dos PDF; margem de erro JPEG ±2-3 por canal).
-- Revisão opcional da L1.
