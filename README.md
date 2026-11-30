@@ -68,7 +68,7 @@ Ambas as opções estão implementadas no mapa.html e desativadas por predefini�
 - Nota: «Pombus» é um serviço/marca da Câmara Municipal de Pombal. Antes de ativar publicidade, o ideal é acordar o projeto com a Câmara (patrocínio/parceria em vez de anúncios genéricos).
 
 ## Próximos passos
-- Site publicado em https://pombus.pt/ (alojamento estático; o servidor não atualiza sozinho, é preciso redeploy a cada push).
+- Site publicado em https://pombus.pt/ (alojamento estático; o redeploy é automático, feito por cron job no cPanel).
 - Submeter o sitemap (https://pombus.pt/sitemap.xml) no Google Search Console e pedir indexação de / e de todas as páginas linha-X.html.
 - Validar o feed (gtfs-validator: zipar o conteúdo de gtfs/) e submeter ao Google Maps.
 - Cores oficiais aplicadas (30/11/2026), extraídas dos horários da Câmara: L5 #EC7D30, L6 #D6BFF7, L7 #A6A6A6 (medidas dos círculos dos PDF; margem de erro JPEG ±2-3 por canal).
