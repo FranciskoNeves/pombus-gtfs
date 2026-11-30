@@ -31,19 +31,19 @@ Site estático (index.html) com o mapa interativo das linhas do Pombus (Pombal, 
 - 9 viagens oficiais (07:04–18:36), 53 paragens: 38 novas (P215–P252, coords dos pins My Maps) + 15 partilhadas (P01–P04, P06, P21, P22, P24, P25, P54, P138–P142, P144). Caudas variáveis: as viagens das 08:05 e 14:00 fazem pausa no Largo do Cardal + circuito pelo Centro Hospitalar S. Francisco; a das 16:45 faz o circuito sem pausa; as das 11:45 e 12:52 fazem pausa na Escola M. de Pombal; a das 17:45 serve as Covas da Cumieira; as das 09:05 e 18:36 têm caudas curtas.
 - shapes L5-V1 a L5-V9 compostas dos desenhos My Maps (Linha 5.1, 5.2, 5.2.2, 5.8) + fatias de shapes publicadas (cauda da V3 = TAIL4 reverso); conector provisório reto (155,3 m) entre a Escola M. de Pombal e o Centro Hospitalar S. Francisco (V5/V7) até micro-desenho futuro; stop_times com 502 linhas, tempos oficiais intocados e reinterpolação por distância nos troços com espaçamento igual (102 células ±1 min face ao horário impresso).
 - linha-5-laranja.html: página estática com o horário completo (53 paragens × 9 viagens); sitemap.xml atualizado.
-- routes.txt: L5,POMBUS,5,"Linha 5 - Laranja",3,FF7F00,FFFFFF (cor provisória; substituir quando houver cor oficial).
+- routes.txt: L5,POMBUS,5,"Linha 5 - Laranja",3,EC7D30,FFFFFF (cor oficial, extraída do horário da Câmara).
 
 ### Linha 6 – Lilás (29/11/2026)
 - 12 viagens oficiais (06:45–19:05), 37 paragens: 14 novas (P169–P182, Leais, Águas Férreas, Ranha de Baixo, Travasso, Mancos, R. da Terrinha, IC2) + 23 partilhadas. Arco oeste/norte percorrido nos dois sentidos conforme a viagem (Cooperativa→Leais→Águas Férreas→Ranha de Baixo↔Charneca→Fonte Nova); as escolares das 16:30 e 17:30 prolongam-se pelo Mercado, Hospital, Rot. do Bombeiro e Escola M. de Pombal; a das 16:25 é uma corrida curta da Escola M. de Pombal ao Largo do Cardal.
 - shapes L6-V1/V2/V6/V7/V8/V9/V12 dos desenhos My Maps (Linha 6.1, 6.6, 6.12) + composições por fatias; excursão real do IC2 mantida verbatim; vaivém artefacto da Ranha cortado; loop Fonte Nova composto com o corredor publicado (L3-V2).
 - linha-6-lilas.html: página estática com o horário completo (37 paragens × 12 viagens); sitemap.xml atualizado.
-- routes.txt: L6,POMBUS,6,"Linha 6 - Lilás",3,9966CC,FFFFFF (cor provisória; substituir quando houver cor oficial).
+- routes.txt: L6,POMBUS,6,"Linha 6 - Lilás",3,D6BFF7,000000 (cor oficial, extraída do horário da Câmara; texto preto por contraste).
 
 ### Linha 7 – Cinza (29/11/2026)
 - 10 viagens oficiais (07:00–18:50), 58 paragens: 32 novas (P183–P214, coords dos pins My Maps) + 26 partilhadas. Cinturão norte: Expocentro, EGEO (BCA), Pinheirinho, Cavadinha, Estrada de Soure, Roussa de Cima, vaivém do Covão dos Mendes e Mendes (Capela), R. do Pinheiro Manso, Alto dos Crespos, Roussa, Cotrofe, Granja; regresso pelo Souto, Estrada do Degolaço, Fonte Nova, Escola Gualdim Pais e Rot. da Cooperativa até ao Largo do Cardal. A viagem das 07:00 parte do Expocentro e termina na Escola M. de Pombal; a das 16:25 termina também na Escola; a das 18:50 termina na Granja.
 - shapes L7-V1 a L7-V10 compostas do desenho My Maps «Linha 7» + blocos publicados (L2/L3/L3.1); excursão artefacto do Directions na saída do Souto cortada (impossível nos tempos oficiais).
 - linha-7-cinza.html: página estática com o horário completo (58 paragens × 10 viagens); sitemap.xml atualizado.
-- routes.txt: L7,POMBUS,7,"Linha 7 - Cinza",3,808080,FFFFFF (cor provisória; substituir quando houver cor oficial).
+- routes.txt: L7,POMBUS,7,"Linha 7 - Cinza",3,A6A6A6,000000 (cor oficial, extraída do horário da Câmara; texto preto por contraste).
 
 ## Como testar
 1. Abrir index.html no browser (funciona offline, sem servidor).
@@ -71,6 +71,6 @@ Ambas as opções estão implementadas no mapa.html e desativadas por predefini�
 - Site publicado em https://pombus.pt/ (alojamento estático; o servidor não atualiza sozinho, é preciso redeploy a cada push).
 - Submeter o sitemap (https://pombus.pt/sitemap.xml) no Google Search Console e pedir indexação de / e de todas as páginas linha-X.html.
 - Validar o feed (gtfs-validator: zipar o conteúdo de gtfs/) e submeter ao Google Maps.
-- Por confirmar com a Câmara: cores oficiais da L5 (Laranja FF7F00), L6 (Lilás 9966CC) e L7 (Cinza 808080), todas provisórias.
+- Cores oficiais aplicadas (30/11/2026), extraídas dos horários da Câmara: L5 #EC7D30, L6 #D6BFF7, L7 #A6A6A6 (medidas dos círculos dos PDF; margem de erro JPEG ±2-3 por canal).
 - Micro-desenho My Maps do conector Escola M. de Pombal → Centro Hospitalar S. Francisco (155,3 m, atualmente reto provisório) para substituir na L5.
 - Revisão opcional da L1.
