@@ -1,6 +1,6 @@
 # Pombus — site + feed GTFS (rede completa L1–L7)
 
-Site estático (index.html) com o mapa interativo das linhas do Pombus (Pombal, Portugal), horários e exportação do feed GTFS. Feed também disponível em gtfs/ (empacotar os 9 .txt num zip para validar/submeter). Feed completo da rede (L1, L2, L3, L3.1, L4, L4.1, L5, L6, L7) desde 29/11/2026 (feed_version 2026-11-29a-linha5-6-7): 107 viagens, 252 paragens (P01–P252), 95 shapes.
+Site estático (index.html) com o mapa interativo das linhas do Pombus (Pombal, Portugal), horários e exportação do feed GTFS. Feed também disponível em gtfs/ (opcionalmente, zipar os .txt para validar com o gtfs-validator). Feed completo da rede (L1, L2, L3, L3.1, L4, L4.1, L5, L6, L7) desde 29/11/2026 (feed_version 2026-11-29a-linha5-6-7): 107 viagens, 252 paragens (P01–P252), 95 shapes.
 
 ## Estado (14/11/2026)
 - 54 paragens com coordenadas reais fornecidas pelo utilizador.
@@ -70,7 +70,7 @@ Ambas as opções estão implementadas no mapa.html e desativadas por predefini�
 ## Próximos passos
 - Site publicado em https://pombus.pt/ (alojamento estático; o redeploy é automático, feito por cron job no cPanel).
 - Submeter o sitemap (https://pombus.pt/sitemap.xml) no Google Search Console e pedir indexação de / e de todas as páginas linha-X.html.
-- Validar o feed (gtfs-validator: zipar o conteúdo de gtfs/) e submeter ao Google Maps.
+- Validar o feed opcionalmente (gtfs-validator: zipar o conteúdo de gtfs/). O feed não será submetido ao Google Maps.
 - Cores oficiais aplicadas (30/11/2026), extraídas dos horários da Câmara: L5 #EC7D30, L6 #D6BFF7, L7 #A6A6A6 (medidas dos círculos dos PDF; margem de erro JPEG ±2-3 por canal).
 - Micro-desenho My Maps do conector Escola M. de Pombal → Centro Hospitalar S. Francisco (155,3 m, atualmente reto provisório) para substituir na L5.
 - Revisão opcional da L1.
