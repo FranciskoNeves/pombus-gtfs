@@ -1,6 +1,6 @@
 # Pombus — site + feed GTFS (rede completa L1–L7)
 
-Site estático (index.html) com o mapa interativo das linhas do Pombus (Pombal, Portugal), horários e exportação do feed GTFS. Feed também disponível em gtfs/ (opcionalmente, zipar os .txt para validar com o gtfs-validator). Feed completo da rede (L1, L2, L3, L3.1, L4, L4.1, L5, L6, L7) desde 29/11/2026 (feed_version 2026-11-29a-linha5-6-7): 107 viagens, 252 paragens (P01–P252), 95 shapes.
+Site estático (index.html) com o mapa interativo das linhas do Pombus (Pombal, Portugal), horários e exportação do feed GTFS. Feed também disponível em gtfs/ (opcionalmente, zipar os .txt para validar com o gtfs-validator). Feed completo da rede (L1, L2, L3, L3.1, L4, L4.1, L5, L6, L7) desde 29/11/2026 (feed_version 2026-11-30a-linha5): 107 viagens, 252 paragens (P01–P252), 95 shapes.
 
 ## Estado (14/11/2026)
 - 54 paragens com coordenadas reais fornecidas pelo utilizador.
@@ -29,7 +29,7 @@ Site estático (index.html) com o mapa interativo das linhas do Pombus (Pombal, 
 
 ### Linha 5 – Laranja (29/11/2026)
 - 9 viagens oficiais (07:04–18:36), 53 paragens: 38 novas (P215–P252, coords dos pins My Maps) + 15 partilhadas (P01–P04, P06, P21, P22, P24, P25, P54, P138–P142, P144). Caudas variáveis: as viagens das 08:05 e 14:00 fazem pausa no Largo do Cardal + circuito pelo Centro Hospitalar S. Francisco; a das 16:45 faz o circuito sem pausa; as das 11:45 e 12:52 fazem pausa na Escola M. de Pombal; a das 17:45 serve as Covas da Cumieira; as das 09:05 e 18:36 têm caudas curtas.
-- shapes L5-V1 a L5-V9 compostas dos desenhos My Maps (Linha 5.1, 5.2, 5.2.2, 5.8) + fatias de shapes publicadas (cauda da V3 = TAIL4 reverso); conector provisório reto (155,3 m) entre a Escola M. de Pombal e o Centro Hospitalar S. Francisco (V5/V7) até micro-desenho futuro; stop_times com 502 linhas, tempos oficiais intocados e reinterpolação por distância nos troços com espaçamento igual (102 células ±1 min face ao horário impresso).
+- shapes L5-V1 a L5-V9 compostas dos desenhos My Maps (Linha 5.1, 5.2, 5.2.2, 5.8) + fatias de shapes publicadas (cauda da V3 = TAIL4 reverso); conector Escola M. de Pombal → Centro Hospitalar S. Francisco desenhado no My Maps (30/11/2026, 821,8 m) e integrado na L5-V5 (viagens 12:52 e 16:45), substituindo o reto provisório de 155,3 m e eliminando a meia-volta no CHSF (o percurso passa pelo pin a caminho dos Bombeiros); stop_times com 502 linhas, tempos oficiais intocados e reinterpolação por distância nos troços com espaçamento igual (102 células ±1 min face ao horário impresso).
 - linha-5-laranja.html: página estática com o horário completo (53 paragens × 9 viagens); sitemap.xml atualizado.
 - routes.txt: L5,POMBUS,5,"Linha 5 - Laranja",3,EC7D30,FFFFFF (cor oficial, extraída do horário da Câmara).
 
@@ -72,5 +72,4 @@ Ambas as opções estão implementadas no mapa.html e desativadas por predefini�
 - Submeter o sitemap (https://pombus.pt/sitemap.xml) no Google Search Console e pedir indexação de / e de todas as páginas linha-X.html.
 - Validar o feed opcionalmente (gtfs-validator: zipar o conteúdo de gtfs/). O feed não será submetido ao Google Maps.
 - Cores oficiais aplicadas (30/11/2026), extraídas dos horários da Câmara: L5 #EC7D30, L6 #D6BFF7, L7 #A6A6A6 (medidas dos círculos dos PDF; margem de erro JPEG ±2-3 por canal).
-- Micro-desenho My Maps do conector Escola M. de Pombal → Centro Hospitalar S. Francisco (155,3 m, atualmente reto provisório) para substituir na L5.
 - Revisão opcional da L1.
