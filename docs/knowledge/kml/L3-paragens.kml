@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Linha 3</name>
+    <description/>
+    <Style id="icon-1899-0288D1-nodesc-normal">
+      <IconStyle>
+        <scale>1</scale>
+        <Icon>
+          <href>images/icon-1.png</href>
+        </Icon>
+        <hotSpot x="32" xunits="pixels" y="64" yunits="insetPixels"/>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+      <BalloonStyle>
+        <text><![CDATA[<h3>$[name]</h3>]]></text>
+      </BalloonStyle>
+    </Style>
+    <Style id="icon-1899-0288D1-nodesc-highlight">
+      <IconStyle>
+        <scale>1</scale>
+        <Icon>
+          <href>images/icon-1.png</href>
+        </Icon>
+        <hotSpot x="32" xunits="pixels" y="64" yunits="insetPixels"/>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+      <BalloonStyle>
+        <text><![CDATA[<h3>$[name]</h3>]]></text>
+      </BalloonStyle>
+    </Style>
+    <StyleMap id="icon-1899-0288D1-nodesc">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1899-0288D1-nodesc-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1899-0288D1-nodesc-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Folder>
+      <name>Camada sem título</name>
+      <Placemark>
+        <name>Estrada do Escoural</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.643456,39.928448,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Escoural</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.641917,39.93187,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>R. Principal (Escola)</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.640623,39.933721,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Estrada (R. Principal)</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.640434,39.935753,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Estrada (Capela)</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.640357,39.940213,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>R. da Maricata</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.643732,39.937797,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>R. dos Anjos</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.644062,39.9324,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>R. da Fonte</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.645233,39.930848,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Granja</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.648137,39.929831,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Alto da Granja</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.655719,39.932497,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Pimm (Etap)</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.658614,39.936096,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>PIMM (Parque de Máquinas Municipais)</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.660431,39.939035,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>PIMM (Associação Industrial)</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.662777,39.941924,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>PIMM (Industrial 1)</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.659726,39.943704,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>PIMM (Industrial 2)</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.656445,39.945435,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>PIMM (Industrial 1)</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.659807,39.943871,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>PIMM (Entrada Principal)</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.666851,39.94054,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Expocentro</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.660235,39.934691,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Alto da Granja</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.655165,39.932079,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Granja</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.648454,39.929592,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>R. da Fonte</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.645121,39.930823,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>R. dos Anjos</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.644068,39.932336,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>R. Principal (Escola)</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.640932,39.933608,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>R. da Maricata</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.643632,39.937796,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Estrada (Capela)</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.640451,39.940223,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Estrada (R. Principal)</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.640544,39.93581,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Escoural</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.642031,39.93184,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Estrada do Escoural</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.643643,39.928325,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Santorum (Souto)</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.641679,39.92395,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Souto</name>
+        <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+        <Point>
+          <coordinates>
+            -8.640372,39.92142,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>
