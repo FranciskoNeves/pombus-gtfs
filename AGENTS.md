@@ -37,6 +37,7 @@ Este ficheiro é o ponto de entrada para qualquer agente de código (Vibe Code, 
 
 - `docs/knowledge/KNOWLEDGE.md` - registo cronológico completo (decisões, rondas de análise KML, commits, blobs, lições). Ler primeiro a secção do topo (mais recente).
 - `docs/knowledge/linha-*-paragens.md` e `linha-*-horarios.md` - transcrições dos horários oficiais e mapeamento paragem↔pin↔coordenadas, linha a linha.
+- `docs/knowledge/linha-*-shapes.md` - shapes de referência. NOTA: `linha-2-shapes.md` está dividido em 3 partes (`linha-2-shapes.part-1de3.md` a `part-3de3.md`, divisão byte-exata); `cat` das 3 por ordem reconstrói o ficheiro original. Os KMZ originais não estão no repo (binários); os KML equivalentes cobrem todos os desenhos.
 - `docs/knowledge/kml/` - arquivo dos desenhos My Maps (KML) que originaram as shapes.
 
 ## Ferramentas
