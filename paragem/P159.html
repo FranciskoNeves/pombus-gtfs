@@ -38,6 +38,8 @@
   #nextLive { font-size: 16px; font-weight: 600; }
   #sayBtn { margin-top: 10px; padding: 8px 14px; border: 0; border-radius: 6px; background: #0072BC; color: #fff; cursor: pointer; font-size: 14px; }
   #sayBtn:hover { background: #005a94; }
+  #sayBtn:disabled { background: #8a8a8a; cursor: not-allowed; }
+  #sayBtn[aria-pressed="true"] { background: #b3541e; }
   .tablewrap { overflow-x: auto; }
   table { border-collapse: collapse; font-size: 14px; width: 100%; }
   th, td { border: 1px solid #e2e4e8; padding: 5px 9px; text-align: left; }
@@ -68,7 +70,7 @@
 <h2>Próximas partidas</h2>
 <p id="nextLive" aria-live="polite">A calcular…</p>
 <ul id="nextList" style="margin:8px 0 0;padding:0"></ul>
-<button id="sayBtn" type="button" aria-label="Ouvir as próximas partidas em voz alta">Ouvir próximas partidas</button>
+<button id="sayBtn" type="button" aria-pressed="false">Ouvir próximas partidas</button>
 </div>
 
 <div class="card">
@@ -158,26 +160,59 @@ function render(){
   });
   list.innerHTML=htm;
 }
+var sayBtn=document.getElementById('sayBtn');
+var liveEl=document.getElementById('nextLive');
+var speaking=false;
+function setSpeaking(on){
+  speaking=on;
+  sayBtn.textContent=on?'Parar leitura':'Ouvir próximas partidas';
+  sayBtn.setAttribute('aria-pressed',on?'true':'false');
+}
+function pickVoice(){
+  var vs=speechSynthesis.getVoices();
+  for(var i=0;i<vs.length;i++){var l=(vs[i].lang||'').toLowerCase().replace('_','-');if(l.indexOf('pt-')===0)return vs[i];}
+  for(var j=0;j<vs.length;j++){if((vs[j].lang||'').toLowerCase().indexOf('pt')===0)return vs[j];}
+  return null;
+}
 function speak(txt){
-  if(!('speechSynthesis' in window))return;
-  var u=new SpeechSynthesisUtterance(txt);u.lang='pt-PT';u.rate=0.95;
+  var u=new SpeechSynthesisUtterance(txt);
+  u.lang='pt-PT';u.rate=0.95;
+  var v=pickVoice();if(v){u.voice=v;u.lang=v.lang;}
+  u.onend=function(){setSpeaking(false);};
+  u.onerror=function(){setSpeaking(false);};
   speechSynthesis.cancel();speechSynthesis.speak(u);
 }
 function say(){
   var next=compute();
-  if(!next.length){speak('Não há partidas previstas nos próximos dias.');return;}
-  var parts=[];
-  next.forEach(function(e,i){
-    var t='linha '+e.l+' às '+hhmm(e.s);
-    if(e.day===1)t='amanhã, '+t;
-    else if(e.day>1){var d=new Date();d.setDate(d.getDate()+e.day);t=DAYS[d.getDay()]+', '+t;}
-    parts.push((i===0?'':'depois, ')+t+', '+e.h);
-  });
-  speak(parts.join('. ')+'.');
+  var now=new Date(), nowSec=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
+  var txt;
+  if(!next.length){txt='Não há partidas previstas nos próximos dias.';}
+  else{
+    var parts=[];
+    next.forEach(function(e,i){
+      var t='linha '+e.l+' às '+hhmm(e.s);
+      if(e.day===0)t+=' ('+fmtMin(Math.round((e.s-nowSec)/60))+')';
+      if(e.day===1)t='amanhã, '+t;
+      else if(e.day>1){var d=new Date();d.setDate(d.getDate()+e.day);t=DAYS[d.getDay()]+', '+t;}
+      parts.push((i===0?'':'depois, ')+t+', destino '+e.h);
+    });
+    txt=parts.join('. ')+'.';
+  }
+  liveEl.textContent=txt;
+  if(!('speechSynthesis' in window))return;
+  if(speaking||speechSynthesis.speaking){speechSynthesis.cancel();setSpeaking(false);return;}
+  setSpeaking(true);
+  speak(txt);
+}
+if('speechSynthesis' in window){
+  if(speechSynthesis.getVoices().length===0)speechSynthesis.onvoiceschanged=pickVoice;
+}else{
+  sayBtn.disabled=true;
+  sayBtn.title='Este navegador não suporta leitura em voz alta; o resumo continua no texto da página.';
 }
 render();
 setInterval(render,30000);
-document.getElementById('sayBtn').addEventListener('click',say);
+sayBtn.addEventListener('click',say);
 </script>
 </body>
 </html>
