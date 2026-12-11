@@ -5,16 +5,16 @@ Este ficheiro é o ponto de entrada para qualquer agente de código (Vibe Code, 
 ## O que é
 
 - **Pombus**: rede municipal de autocarros da Câmara Municipal de Pombal, Portugal (fuso Europe/Lisbon).
-- **Repositório**: `FranciskoNeves/pombus-gtfs`, branch `main`. Contém o feed GTFS (`gtfs/*.txt`), o site estático (`index.html`, `linha-*.html`, `mapa.html`, `paragens.html`, `paragem/P01-P252.html`, `sitemap.xml`) e ferramentas (`gtfs-tools/`).
+- **Repositório**: `FranciskoNeves/pombus-gtfs`, branch `main`. Contém o feed GTFS (`gtfs/*.txt`), o site estático (`index.html`, `mapa.html`, `linha-*.html`, `horarios.html`, `planear.html`, `paragens.html`, `paragem/P01-P252.html`, `tabbar.js`, `sitemap.xml`); desde 11/12/2026 todas as páginas incluem `tabbar.js` (tab bar inferior segmented: Mapa/Horários/Planear) e ferramentas (`gtfs-tools/`).
 - **Site em produção**: https://pombus.pt (GitHub repo → cron job no cPanel publica automaticamente, ~4-7 min após push).
 - **DECISÃO (2026-11-30)**: o feed NÃO será submetido ao Google Maps. Serve o repo e o site pombus.pt.
 - **Rede**: 9 linhas (L1 Azul, L2 Vermelha, L3 Verde, L3.1 Verde Via Aldeia dos Redondos, L4, L4.1 Amarela Via Valdeira, L5 Laranja, L6 Lilás, L7 Cinza), 252 paragens (P01-P252), 107 trips. Horário escolar válido aproximadamente de meados de setembro a meados de junho.
 - Fonte oficial dos horários: https://www.cm-pombal.pt/servicos/pombus (o site bloqueia acesso automatizado aos PDFs).
 
-## Estado atual (2026-12-01)
+## Estado atual (2026-12-11)
 
 - Feed GTFS com a rede completa (L1-L7) publicado; revisão L1 (shape_dist_traveled) feita e publicada.
-- Site: 252 páginas de paragem + hub `paragens.html` + 9 páginas de linha + mapa com popups + sitemap (263 URLs), tudo em produção e verificado byte-exato.
+- Site: 252 páginas de paragem + hub `paragens.html` + 9 páginas de linha + mapa com popups + tab bar inferior segmented (Mapa/Horários/Planear via `tabbar.js`) + `horarios.html` (hub de linhas) + `planear.html` (planeador de viagem origem/destino/dia/hora, inspirado em planearviagem.metromondego.pt) + sitemap (265 URLs), tudo em produção e verificado byte-exato (HEAD d357b40, blobs size original+41 conferidos).
 - SEO: Google Search Console verificado, sitemap submetido; IndexNow implementado (chave `f5766183b31e52799ac83dbca40c5995`, ficheiro na raiz do repo; ping inicial e pós-deploy das 263 URLs feito com HTTP 200).
 - Pendências: eventual Bing Webmaster Tools (import 1-clique do GSC); adicionar as linhas em falta à medida que houver dados (L2 Vermelha em primeiro, depois as restantes, uma de cada vez); prioridade acordada = site primeiro, linhas novas só depois.
 

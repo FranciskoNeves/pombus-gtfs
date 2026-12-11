@@ -2,6 +2,13 @@
 
 Site estático (index.html) com o mapa interativo das linhas do Pombus (Pombal, Portugal), horários e exportação do feed GTFS. Feed também disponível em gtfs/ (opcionalmente, zipar os .txt para validar com o gtfs-validator). Feed completo da rede (L1, L2, L3, L3.1, L4, L4.1, L5, L6, L7) desde 29/11/2026 (feed_version 2026-11-30b-linha1): 107 viagens, 252 paragens (P01–P252), 95 shapes.
 
+## Site (11/12/2026)
+
+- Tab bar inferior segmented (Mapa / Horários / Planear, com icons SVG) em todas as páginas do site, servida por `tabbar.js` na raiz e injetada com uma linha `<script src="/tabbar.js" defer></script>` antes de `</body>`. Cores da marca: #ffffff (barra), #1e407f (tab ativa), #f3cf0a (texto/ícone da tab ativa).
+- `horarios.html`: hub das 9 linhas com cards e as cores oficiais do `gtfs/routes.txt`.
+- `planear.html`: planeador de viagem (origem, destino, dia, hora) que calcula no cliente as viagens diretas a partir dos ficheiros `gtfs/*.txt`, inspirado em https://planearviagem.metromondego.pt. Params URL: `?de=P01&para=P03&dia=2026-12-11&hora=08:00`.
+- `sitemap.xml` com 265 URLs (lastmod 2026-12-11).
+
 ## Estado (14/11/2026)
 - 54 paragens com coordenadas reais fornecidas pelo utilizador.
 - 10 viagens oficiais (07:10–18:40), tempos ao minuto (HH:MM:00); paragens intermédias interpoladas por distância.
