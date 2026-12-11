@@ -56,12 +56,9 @@
   });
   document.body.appendChild(nav);
 
-  // a barra fixa não pode tapar o conteúdo: no mapa encolhe a área do mapa;
-  // nas restantes páginas adiciona padding no fim do body
-  var app = document.getElementById('app');
-  if (app) {
-    app.style.height = 'calc(100dvh - 92px)';
-  } else {
+  // no mapa a barra flutua sobre o mapa (sem faixa branca por trás);
+  // nas restantes páginas reserva espaço no fim do body
+  if (!document.getElementById('app')) {
     document.body.style.paddingBottom = '112px';
   }
 })();
