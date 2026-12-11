@@ -197,11 +197,12 @@
 
   // serviço «escolar»: seg–sex dentro de 2026, exceto feriados (exception_type=2)
   function serviceOn(dateStr) {
+    var compact = dateStr.replace(/-/g, '');
     var d = parseYmd(dateStr);
     var dow = d.getDay();
     if (dow === 0 || dow === 6) return false;
-    if (HOL[dateStr]) return false;
-    return dateStr >= '20260101' && dateStr <= '20261231';
+    if (HOL[compact]) return false;
+    return compact >= '20260101' && compact <= '20261231';
   }
 
   function dayLabel(dateStr) {
@@ -256,7 +257,7 @@
     if (hora) {
       var hp = hora.split(':');
       minDep = (+hp[0]) * 3600 + (+hp[1]) * 60;
-    } else if (dia === ymd(new Date())) {
+    } else if (dia.replace(/-/g, '') === ymd(new Date())) {
       var now = new Date();
       minDep = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
     }
