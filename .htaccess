@@ -3,3 +3,19 @@
 RedirectMatch 404 ^/\.git
 RedirectMatch 404 ^/\.github
 RedirectMatch 404 ^/gtfs-tools
+
+# Compressão gzip de texto (html, css, js, txt do feed GTFS)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/x-javascript application/json text/xml application/xml
+</IfModule>
+
+# Cache: o site pede os ficheiros do feed com ?v=<feed_version>, que muda quando
+# o feed muda, por isso podem ficar 1 semana em cache; js/css com cache curto
+<IfModule mod_headers.c>
+  <FilesMatch "\.txt$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+</IfModule>

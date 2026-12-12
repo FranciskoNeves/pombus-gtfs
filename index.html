@@ -374,15 +374,25 @@ function esc(s) {
 }
 
 function loadViaFetch() {
-  return Promise.all(GTFS_NAMES.map(n =>
-    fetch('gtfs/' + n + '?nocache=' + Date.now(), { cache: 'no-store' }).then(function (r) {
-      if (!r.ok) throw new Error(n + ' (HTTP ' + r.status + ')');
-      return r.text().then(function (t) { return [n, t]; });
-    })
-  )).then(function (pairs) {
-    const files = {};
-    pairs.forEach(function (p) { files[p[0]] = p[1]; });
-    return files;
+  // feed_info.txt sempre fresco (no-store); os restantes ficam em cache no
+  // browser e são invalidados pela feed_version no próprio URL (?v=), que muda
+  // sempre que o feed muda
+  return fetch('gtfs/feed_info.txt', { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('feed_info.txt (HTTP ' + r.status + ')');
+    return r.text();
+  }).then(function (infoText) {
+    const v = String((csvObjects(infoText)[0] || {}).feed_version || '0').replace(/[^A-Za-z0-9_.-]/g, '');
+    const rest = GTFS_NAMES.filter(function (n) { return n !== 'feed_info.txt'; });
+    return Promise.all(rest.map(function (n) {
+      return fetch('gtfs/' + n + '?v=' + v).then(function (r) {
+        if (!r.ok) throw new Error(n + ' (HTTP ' + r.status + ')');
+        return r.text().then(function (t) { return [n, t]; });
+      });
+    })).then(function (pairs) {
+      const files = { 'feed_info.txt': infoText };
+      pairs.forEach(function (p) { files[p[0]] = p[1]; });
+      return files;
+    });
   });
 }
 
