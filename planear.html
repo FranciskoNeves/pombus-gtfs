@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Planear viagem — Pombus (Pombal)</title>
-<meta name="description" content="Planeia uma viagem de autocarro no Pombus (Pombal): escolhe a paragem de origem, o destino, o dia e a hora e vê as próximas viagens diretas, com horários de partida e chegada.">
+<meta name="description" content="Planeia uma viagem de autocarro no Pombus (Pombal): escolhe a paragem de origem, o destino e a hora de partida e vê as próximas viagens diretas em dias úteis, com horários de partida e chegada.">
 <link rel="canonical" href="https://pombus.pt/planear.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Planear viagem — Pombus (Pombal)">
-<meta property="og:description" content="Próximas viagens diretas entre duas paragens do Pombus (Pombal): origem, destino, dia e hora.">
+<meta property="og:description" content="Próximas viagens diretas entre duas paragens do Pombus (Pombal): origem, destino e hora de partida, em dias úteis.">
 <meta property="og:url" content="https://pombus.pt/planear.html">
 <meta property="og:locale" content="pt_PT">
 <script type="application/ld+json">
@@ -17,29 +17,27 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #222; background: #f7f8fa; padding-bottom: 112px; }
-  .band { background: #1e407f; color: #fff; padding: 26px 16px 22px; }
+  .band { background: #1e407f; color: #fff; padding: 26px 16px 30px; }
   .band .inner { max-width: 760px; margin: 0 auto; }
-  .band h1 { margin: 0; font-size: 28px; letter-spacing: .3px; }
-  .band h1::after { content: ""; display: block; width: 56px; height: 5px; border-radius: 3px; background: #f3cf0a; margin-top: 10px; }
-  .band p { margin: 10px 0 0; font-size: 14px; color: rgba(255,255,255,.85); line-height: 1.55; }
-  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 40px; }
+  .kicker { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #f3cf0a; }
+  .band h1 { margin: 8px 0 0; font-size: 32px; letter-spacing: .2px; color: #fff; }
+  .band .sub { margin: 10px 0 0; font-size: 14px; color: rgba(255,255,255,.82); line-height: 1.55; }
+  form { margin-top: 20px; }
+  .orow { display: flex; gap: 10px; }
+  select, input[type=time] { width: 100%; padding: 14px 44px 14px 16px; border: 0; border-radius: 14px; background: #fff; font: inherit; font-size: 16px; color: #222; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231e407f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+  .orow select { flex: 1; width: auto; }
+  select:invalid { color: #8a8f98; }
+  #para, #hora { margin-top: 10px; }
+  #swap { flex: none; width: 54px; border: 0; border-radius: 14px; background: #f3cf0a; color: #1e407f; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  #swap:hover { background: #ffd91f; }
+  #swap:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  select:focus-visible, input[type=time]:focus-visible { outline: 3px solid #f3cf0a; outline-offset: 1px; }
+  #status { margin-top: 12px; min-height: 18px; font-size: 13.5px; color: rgba(255,255,255,.85); }
+  #status.err { color: #ffd1d1; }
+  main { max-width: 760px; margin: 0 auto; padding: 18px 16px 40px; }
   .card { background: #fff; border: 1px solid #e2e4e8; border-radius: 16px; padding: 18px; margin-top: 16px; box-shadow: 0 1px 3px rgba(30,64,127,.06); }
   .card h2 { margin: 0 0 4px; font-size: 18px; }
   .card .sub { margin: 0 0 12px; font-size: 13.5px; color: #666; }
-  .lbl { display: block; font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: .4px; margin: 12px 0 4px; font-weight: 600; }
-  select, input[type=date], input[type=time] { width: 100%; padding: 10px; border: 1px solid #c9cdd4; border-radius: 10px; background: #fff; font: inherit; font-size: 15px; color: #222; }
-  select:focus, input:focus { outline: 2px solid #1e407f; outline-offset: 1px; border-color: #1e407f; }
-  .swaprow { display: flex; justify-content: center; margin: 2px 0; }
-  #swap { border: 1px solid #c9cdd4; background: #f3cf0a; color: #1e407f; width: 40px; height: 36px; border-radius: 10px; font-size: 17px; cursor: pointer; font-weight: 700; }
-  #swap:focus-visible { outline: 2px solid #1e407f; outline-offset: 2px; }
-  .dt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .dt .lbl { margin-top: 12px; }
-  #go { width: 100%; margin-top: 16px; padding: 13px; border: 0; border-radius: 12px; background: #f3cf0a; color: #1e407f; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
-  #go:hover { background: #ffd91f; }
-  #go:focus-visible { outline: 3px solid #1e407f; outline-offset: 2px; }
-  #go:disabled { opacity: .55; cursor: default; }
-  #status { margin-top: 10px; font-size: 13.5px; color: #666; }
-  #status.err { color: #b00020; }
   .rrow { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-top: 1px solid #eef0f3; }
   .rrow:first-child { border-top: 0; }
   .badge { flex: none; width: 44px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; border: 1px solid rgba(0,0,0,.12); }
@@ -56,7 +54,7 @@
   footer { max-width: 760px; margin: 0 auto; padding: 0 16px 24px; font-size: 13px; color: #666; line-height: 1.7; }
   footer a { color: #1e407f; }
   @media (pointer: coarse) {
-    select, input[type=date], input[type=time] { padding: 12px; }
+    select, input[type=time] { padding: 16px 44px 16px 16px; }
     .rrow { padding: 14px 4px; }
   }
 </style>
@@ -64,35 +62,21 @@
 <body>
 <div class="band">
   <div class="inner">
-    <h1>Planear viagem</h1>
-    <p>Escolhe a paragem de origem e o destino e vê as próximas viagens diretas do Pombus, com partida e chegada. Serviço em dias úteis (segunda a sexta), exceto feriados.</p>
+    <p class="kicker">Planear viagem</p>
+    <h1>Onde quer ir?</h1>
+    <p class="sub">Horários de dias úteis apenas (segunda a sexta), exceto feriados.</p>
+    <form id="f">
+      <div class="orow">
+        <select id="de" required aria-label="Origem"></select>
+        <button type="button" id="swap" title="Trocar origem e destino" aria-label="Trocar origem e destino"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1e407f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V5"/><path d="M3 9l4-4 4 4"/><path d="M17 4v15"/><path d="M13 15l4 4 4-4"/></svg></button>
+      </div>
+      <select id="para" required aria-label="Destino"></select>
+      <input type="time" id="hora" aria-label="Hora de partida">
+      <div id="status" role="status"></div>
+    </form>
   </div>
 </div>
 <main>
-  <section class="card">
-    <h2>Onde quer ir?</h2>
-    <p class="sub">Origem, destino, dia e hora — como no planeador do Metro Mondego, mas para a rede de Pombal.</p>
-    <form id="f">
-      <label class="lbl" for="de">Origem</label>
-      <select id="de" required></select>
-      <div class="swaprow"><button type="button" id="swap" title="Trocar origem e destino" aria-label="Trocar origem e destino">⇅</button></div>
-      <label class="lbl" for="para">Destino</label>
-      <select id="para" required></select>
-      <div class="dt">
-        <div>
-          <label class="lbl" for="dia">Dia</label>
-          <input type="date" id="dia" min="2026-01-01" max="2026-12-31" required>
-        </div>
-        <div>
-          <label class="lbl" for="hora">Hora (opcional)</label>
-          <input type="time" id="hora">
-        </div>
-      </div>
-      <button id="go" type="submit">Procurar viagens</button>
-      <div id="status" role="status"></div>
-    </form>
-  </section>
-
   <section class="card" id="resCard" hidden>
     <h2 id="resTitle">Próximas viagens</h2>
     <p class="sub" id="resSub"></p>
@@ -149,8 +133,6 @@
   function hhmm(sec) { return pad2(Math.floor(sec / 3600) % 24) + ':' + pad2(Math.floor(sec / 60) % 60); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
-  var DAYS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
-
   var model = null, HOL = {};
 
   function load() {
@@ -200,29 +182,24 @@
   }
 
   function ymd(d) { return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
-  function parseYmd(s) { return new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)); }
 
-  // serviço «escolar»: seg–sex dentro de 2026, exceto feriados (exception_type=2)
-  function serviceOn(dateStr) {
-    var compact = dateStr.replace(/-/g, '');
-    var d = parseYmd(dateStr);
-    var dow = d.getDay();
-    if (dow === 0 || dow === 6) return false;
+  // serviço «escolar»: hoje é dia de serviço se for seg–sex, não for feriado e estiver dentro do ano letivo
+  function serviceToday() {
+    var d = new Date();
+    var compact = ymd(d);
+    if (d.getDay() === 0 || d.getDay() === 6) return false;
     if (HOL[compact]) return false;
     return compact >= '20260101' && compact <= '20261231';
   }
 
-  function dayLabel(dateStr) {
-    var today = ymd(new Date());
-    if (dateStr === today) return 'hoje';
-    var t = parseYmd(today); t.setDate(t.getDate() + 1);
-    if (dateStr === ymd(t)) return 'amanhã';
-    var d = parseYmd(dateStr);
-    return DAYS[d.getDay()] + ', ' + d.getDate() + '/' + pad2(d.getMonth() + 1) + '/' + d.getFullYear();
-  }
-
-  function fillSelect(sel, stops) {
+  function fillSelect(sel, stops, placeholder) {
     sel.innerHTML = '';
+    var ph = document.createElement('option');
+    ph.value = '';
+    ph.textContent = placeholder;
+    ph.disabled = true;
+    ph.selected = true;
+    sel.appendChild(ph);
     stops.forEach(function (s) {
       var o = document.createElement('option');
       o.value = s.stop_id;
@@ -234,7 +211,6 @@
   function search() {
     var de = document.getElementById('de').value;
     var para = document.getElementById('para').value;
-    var dia = document.getElementById('dia').value;
     var hora = document.getElementById('hora').value;
     var status = document.getElementById('status');
     var resCard = document.getElementById('resCard');
@@ -252,19 +228,13 @@
       res.innerHTML = '<div class="empty">Escolhe duas paragens diferentes.</div>';
       return;
     }
-    if (!serviceOn(dia)) {
-      status.textContent = '';
-      resTitle.textContent = 'Sem serviço em ' + dayLabel(dia);
-      resSub.textContent = 'O Pombus circula apenas em dias úteis (segunda a sexta), exceto feriados.';
-      res.innerHTML = '<div class="empty">Nesse dia não há autocarros. Escolhe um dia útil.</div>';
-      return;
-    }
 
+    var today = serviceToday();
     var minDep = 0;
     if (hora) {
       var hp = hora.split(':');
       minDep = (+hp[0]) * 3600 + (+hp[1]) * 60;
-    } else if (dia.replace(/-/g, '') === ymd(new Date())) {
+    } else if (today) {
       var now = new Date();
       minDep = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
     }
@@ -285,13 +255,17 @@
     results.sort(function (a, b) { return a.dep - b.dep; });
 
     var from = model.stopMap[de], to = model.stopMap[para];
+    var when = 'Dias úteis (segunda a sexta)';
+    if (hora) when += ', a partir das ' + hora;
+    else if (today) when += ', a partir de agora';
+    else when += ' (hoje não há serviço — a mostrar um dia útil completo)';
     resTitle.textContent = from.name + ' → ' + to.name;
-    resSub.textContent = dayLabel(dia) + (hora ? ', a partir das ' + hora : '') + ' · ' +
+    resSub.textContent = when + ' · ' +
       (results.length ? results.length + (results.length === 1 ? ' viagem direta' : ' viagens diretas') : '');
 
     if (!results.length) {
       status.textContent = '';
-      res.innerHTML = '<div class="empty">Sem viagens diretas de <strong>' + esc(from.name) + '</strong> para <strong>' + esc(to.name) + '</strong> nesse dia' +
+      res.innerHTML = '<div class="empty">Sem viagens diretas de <strong>' + esc(from.name) + '</strong> para <strong>' + esc(to.name) + '</strong>' +
         (hora ? ' a partir das ' + hora : '') + '.<br>Consulta as <a href="paragem/' + de + '.html">próximas partidas de ' + esc(from.name) + '</a>.</div>';
       return;
     }
@@ -319,40 +293,48 @@
       var more = document.createElement('div');
       more.className = 'note';
       more.style.marginTop = '10px';
-      more.textContent = 'Mostradas as 12 primeiras; no total ' + results.length + ' viagens diretas nesse dia.';
+      more.textContent = 'Mostradas as 12 primeiras; no total ' + results.length + ' viagens diretas.';
       res.appendChild(more);
     }
+  }
+
+  function maybeSearch() {
+    var de = document.getElementById('de').value;
+    var para = document.getElementById('para').value;
+    var resCard = document.getElementById('resCard');
+    var status = document.getElementById('status');
+    status.textContent = '';
+    if (!de || !para) { resCard.hidden = true; return; }
+    search();
   }
 
   function init() {
     var qs = new URLSearchParams(location.search);
     var deSel = document.getElementById('de');
     var paraSel = document.getElementById('para');
-    fillSelect(deSel, model.stops);
-    fillSelect(paraSel, model.stops);
+    fillSelect(deSel, model.stops, 'Escolhe a origem');
+    fillSelect(paraSel, model.stops, 'Escolhe o destino');
 
-    var today = new Date();
-    var todayStr = ymd(today);
-    document.getElementById('dia').value = qs.get('dia') || todayStr;
     var now = new Date();
     document.getElementById('hora').value = qs.get('hora') || (pad2(now.getHours()) + ':' + pad2(now.getMinutes()));
     if (qs.get('de') && model.stopMap[qs.get('de')]) deSel.value = qs.get('de');
     if (qs.get('para') && model.stopMap[qs.get('para')]) paraSel.value = qs.get('para');
 
-    document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); search(); });
+    document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); maybeSearch(); });
     document.getElementById('swap').addEventListener('click', function () {
       var a = deSel.value; deSel.value = paraSel.value; paraSel.value = a;
+      maybeSearch();
     });
-    if (qs.get('de') && qs.get('para')) search();
+    deSel.addEventListener('change', maybeSearch);
+    paraSel.addEventListener('change', maybeSearch);
+    document.getElementById('hora').addEventListener('change', maybeSearch);
+    if (deSel.value && paraSel.value) search();
   }
 
   var status = document.getElementById('status');
-  var go = document.getElementById('go');
-  go.disabled = true;
   status.textContent = 'A carregar os horários…';
   load().then(function () {
     status.textContent = '';
-    go.disabled = false;
     init();
   }).catch(function (e) {
     status.textContent = 'Não foi possível carregar os horários (gtfs/). Abre a página a partir de https://pombus.pt — ' + e.message;
