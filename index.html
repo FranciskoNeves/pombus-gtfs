@@ -27,7 +27,7 @@
   #app { display: flex; flex: 1; min-height: 0; }
   #side { width: 360px; min-width: 300px; overflow-y: auto; background: #f7f8fa; border-right: 1px solid #ddd; padding: 14px; }
   #map { flex: 1; height: 100%; }
-  h1 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #1e407f; border: 1px solid rgba(255,255,255,.55); margin-right: 8px; vertical-align: -1px; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #1e407f; border: 1px solid rgba(0,0,0,.15); margin-right: 6px; vertical-align: -1px; }
   .box { background: #fff; border: 1px solid #e2e4e8; border-radius: 8px; padding: 10px 12px; margin-top: 12px; }
   .lbl { font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: .4px; }
   select, button { font: inherit; }
@@ -80,14 +80,14 @@
 <body>
 <header class="band">
   <div class="inner">
-    <h1><span class="dot" id="dot"></span>Pombus</h1>
+    <h1>Pombus</h1>
     <p>Mapa, traçados e horários das nove linhas do transporte urbano de Pombal.</p>
   </div>
 </header>
 <div id="app">
   <aside id="side">
     <section class="box">
-      <div class="lbl">Linha</div>
+      <div class="lbl"><span class="dot" id="dot"></span>Linha</div>
       <select id="line"></select>
     </section>
 
