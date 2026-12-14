@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Planear viagem — Pombus (Pombal)</title>
-<meta name="description" content="Planeia uma viagem de autocarro no Pombus (Pombal): escolhe a paragem de origem, o destino e a hora de partida e vê as próximas viagens diretas em dias úteis, com horários de partida e chegada.">
+<meta name="description" content="Planeia uma viagem de autocarro no Pombus (Pombal): escolhe a paragem de origem e o destino e vê as próximas viagens, diretas ou com uma troca de linha, em dias úteis, com partida, chegada e tempo de espera.">
 <link rel="canonical" href="https://pombus.pt/planear.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Planear viagem — Pombus (Pombal)">
-<meta property="og:description" content="Próximas viagens diretas entre duas paragens do Pombus (Pombal): origem, destino e hora de partida, em dias úteis.">
+<meta property="og:description" content="Viagens entre duas paragens do Pombus (Pombal), diretas ou com uma troca de linha, em dias úteis.">
 <meta property="og:url" content="https://pombus.pt/planear.html">
 <meta property="og:locale" content="pt_PT">
 <script type="application/ld+json">
@@ -40,11 +40,13 @@
   .card .sub { margin: 0 0 12px; font-size: 13.5px; color: #666; }
   .rrow { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-top: 1px solid #eef0f3; }
   .rrow:first-child { border-top: 0; }
-  .badge { flex: none; width: 44px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; border: 1px solid rgba(0,0,0,.12); }
+  .badges { flex: none; display: flex; flex-direction: column; gap: 3px; }
+  .badge { min-width: 42px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; border: 1px solid rgba(0,0,0,.12); padding: 0 6px; }
   .rtxt { flex: 1; min-width: 0; }
   .rtimes { font-size: 16.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .rtimes .arr { color: #1e407f; }
   .rmeta { font-size: 13px; color: #666; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rmeta.x { color: #444; }
   .rlinks { flex: none; display: flex; flex-direction: column; gap: 2px; font-size: 12px; text-align: right; }
   .rlinks a { color: #1e407f; }
   .empty { text-align: center; padding: 26px 12px; color: #666; font-size: 14.5px; line-height: 1.6; }
@@ -83,7 +85,7 @@
     <div id="res"></div>
   </section>
 
-  <p class="note">Não encontras a tua paragem? Consulta a <a href="paragens.html">lista de todas as paragens</a>, cada uma com as próximas partidas, ou o <a href="/">mapa interativo</a>. Sem viagens diretas entre duas paragens, tenta uma paragem intermédia.</p>
+  <p class="note">Não encontras a tua paragem? Consulta a <a href="paragens.html">lista de todas as paragens</a>, cada uma com as próximas partidas, ou o <a href="/">mapa interativo</a>. Paragens em sentidos opostos da estrada aparecem como uma só; a página indica o lado exato usado em cada viagem. Sem ligação direta, são mostradas automaticamente viagens com uma troca de linha, com o tempo de espera entre autocarros.</p>
 </main>
 <footer>
   Horários oficiais publicados pela Câmara Municipal de Pombal (ano letivo 2026/2027). Este site não tem ligação oficial com a Câmara nem com a marca Pombus.
@@ -155,16 +157,12 @@
       var stops = csvObjects(files['stops.txt']);
       var stopMap = {};
       stops.forEach(function (s) { stopMap[s.stop_id] = { id: s.stop_id, name: s.stop_name }; });
-      stops.sort(function (a, b) { return a.stop_name.localeCompare(b.stop_name, 'pt'); });
 
       var routes = csvObjects(files['routes.txt']);
       var routeById = {};
       routes.forEach(function (r) { routeById[r.route_id] = r; });
 
       var trips = csvObjects(files['trips.txt']);
-      var tripsById = {};
-      trips.forEach(function (t) { tripsById[t.trip_id] = t; });
-
       var stByTrip = {};
       csvObjects(files['stop_times.txt']).forEach(function (r) {
         if (!stByTrip[r.trip_id]) stByTrip[r.trip_id] = [];
@@ -176,9 +174,48 @@
         if (r.exception_type === '2') HOL[r.date] = true;
       });
 
-      model = { stops: stops, stopMap: stopMap, routeById: routeById, trips: trips, tripsById: tripsById, stByTrip: stByTrip };
+      // Grupos de paragens: «X» e «X (volta)» são o mesmo lugar (lados opostos da estrada).
+      var groups = buildGroups(stops);
+
+      model = { groups: groups.groups, groupByKey: groups.groupByKey, groupOfStop: groups.groupOfStop, dupNames: groups.dupNames, stopMap: stopMap, routeById: routeById, trips: trips, stByTrip: stByTrip };
       });
     });
+  }
+
+  function buildGroups(stops) {
+    var byName = {};
+    stops.forEach(function (s) { (byName[s.stop_name] = byName[s.stop_name] || []).push(s); });
+    var groups = [], groupByKey = {}, groupOfStop = {};
+    function makeGroup(s, name) {
+      var g = { key: s.stop_id, name: name || s.stop_name, ids: [], set: {} };
+      groups.push(g); groupByKey[g.key] = g;
+      return g;
+    }
+    function addStop(g, s) { g.ids.push(s.stop_id); g.set[s.stop_id] = true; groupOfStop[s.stop_id] = g; }
+    stops.forEach(function (s) {
+      if (groupOfStop[s.stop_id]) return;
+      var m = s.stop_name.match(/^(.*) \(volta\)$/);
+      if (m) {
+        var base = (byName[m[1]] || [])[0];
+        if (base) {
+          var g = groupOfStop[base.stop_id] || makeGroup(base);
+          addStop(g, s);
+          return;
+        }
+        // sem paragem base com o nome simples: grupo próprio com o nome sem sufixo
+        addStop(makeGroup(s, m[1]), s);
+        return;
+      }
+      addStop(makeGroup(s), s);
+    });
+    // nomes de grupo repetidos (paragens distintas com o mesmo nome): desambiguar com o id
+    var nameCount = {};
+    groups.forEach(function (g) { nameCount[g.name] = (nameCount[g.name] || 0) + 1; });
+    var dupNames = {};
+    groups.forEach(function (g) { if (nameCount[g.name] > 1) dupNames[g.key] = true; });
+    groups.forEach(function (g) { g.display = dupNames[g.key] ? g.name + ' (' + g.key + ')' : g.name; });
+    groups.sort(function (a, b) { return a.display.localeCompare(b.display, 'pt'); });
+    return { groups: groups, groupByKey: groupByKey, groupOfStop: groupOfStop, dupNames: dupNames };
   }
 
   function ymd(d) { return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
@@ -192,7 +229,7 @@
     return compact >= '20260101' && compact <= '20261231';
   }
 
-  function fillSelect(sel, stops, placeholder) {
+  function fillSelect(sel, groups, placeholder) {
     sel.innerHTML = '';
     var ph = document.createElement('option');
     ph.value = '';
@@ -200,10 +237,10 @@
     ph.disabled = true;
     ph.selected = true;
     sel.appendChild(ph);
-    stops.forEach(function (s) {
+    groups.forEach(function (g) {
       var o = document.createElement('option');
-      o.value = s.stop_id;
-      o.textContent = s.stop_name + ' (' + s.stop_id + ')';
+      o.value = g.key;
+      o.textContent = g.display;
       sel.appendChild(o);
     });
   }
@@ -221,6 +258,7 @@
     resCard.hidden = false;
     res.innerHTML = '';
 
+    var gO = model.groupByKey[de], gD = model.groupByKey[para];
     if (de === para) {
       status.textContent = '';
       resTitle.textContent = 'Origem igual ao destino';
@@ -239,63 +277,169 @@
       minDep = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
     }
 
-    var results = [];
+    var directs = [], leg1s = [];
     model.trips.forEach(function (t) {
       var st = model.stByTrip[t.trip_id] || [];
-      var i = -1, j = -1;
+      var i = -1, j = -1, xfers = null;
       for (var k = 0; k < st.length; k++) {
-        if (i === -1 && st[k].stopId === de) i = k;
-        else if (i !== -1 && st[k].stopId === para) { j = k; break; }
+        var g = model.groupOfStop[st[k].stopId];
+        if (i === -1) { if (g === gO) i = k; }
+        else if (g === gD) { j = k; break; }
+        else if (g !== gO) {
+          if (!xfers) xfers = {};
+          if (!xfers[g.key]) xfers[g.key] = { group: g, arr: st[k].arr, stopId: st[k].stopId };
+        }
       }
-      if (i === -1 || j === -1) return;
-      var dep = st[i].dep;
-      if (dep < minDep) return;
-      results.push({ trip: t, dep: dep, arr: st[j].arr, from: st[i], to: st[j] });
+      if (i === -1) return;
+      if (j !== -1) {
+        if (st[i].dep >= minDep) directs.push({ type: 'd', dep: st[i].dep, arr: st[j].arr, trip: t, oStopId: st[i].stopId, dStopId: st[j].stopId });
+        return;
+      }
+      if (xfers) leg1s.push({ trip: t, dep: st[i].dep, oStopId: st[i].stopId, xfers: xfers });
     });
-    results.sort(function (a, b) { return a.dep - b.dep; });
 
-    var from = model.stopMap[de], to = model.stopMap[para];
+    // viagens com uma troca: perna 1 origem→X, perna 2 X→destino
+    var t2cache = {};
+    function leg2s(gX) {
+      if (t2cache[gX.key]) return t2cache[gX.key];
+      var out = [];
+      model.trips.forEach(function (t) {
+        var st = model.stByTrip[t.trip_id] || [];
+        var i = -1, j = -1;
+        for (var k = 0; k < st.length; k++) {
+          var g = model.groupOfStop[st[k].stopId];
+          if (i === -1) { if (g === gX) i = k; }
+          else if (g === gD) { j = k; break; }
+        }
+        if (i !== -1 && j !== -1) out.push({ trip: t, depX: st[i].dep, arrD: st[j].arr, xStopId: st[i].stopId, dStopId: st[j].stopId });
+      });
+      out.sort(function (a, b) { return a.arrD - b.arrD; });
+      t2cache[gX.key] = out;
+      return out;
+    }
+    var transfers = [];
+    leg1s.forEach(function (l1) {
+      if (l1.dep < minDep) return;
+      var best = null;
+      for (var xk in l1.xfers) {
+        var xf = l1.xfers[xk];
+        var l2s = leg2s(xf.group);
+        for (var n = 0; n < l2s.length; n++) {
+          var l2 = l2s[n];
+          // mesmo lado da estrada: 0 min; mudar de lado: 2 min
+          var buf = (l2.xStopId === xf.stopId) ? 0 : 120;
+          if (l2.depX < xf.arr + buf) continue;
+          if (!best || l2.arrD < best.arrD) best = { arrD: l2.arrD, l2: l2, xf: xf };
+          break;
+        }
+      }
+      if (best) transfers.push({ type: 'x', dep: l1.dep, arr: best.arrD, t1: l1.trip, oStopId: l1.oStopId, xf: best.xf, l2: best.l2, wait: best.l2.depX - best.xf.arr });
+    });
+
+    var all = directs.concat(transfers);
+    all.sort(function (a, b) { return a.dep - b.dep || a.arr - b.arr; });
+
+    var from = gO, to = gD;
     var when = 'Dias úteis (segunda a sexta)';
     if (hora) when += ', a partir das ' + hora;
     else if (today) when += ', a partir de agora';
     else when += ' (hoje não há serviço — a mostrar um dia útil completo)';
-    resTitle.textContent = from.name + ' → ' + to.name;
-    resSub.textContent = when + ' · ' +
-      (results.length ? results.length + (results.length === 1 ? ' viagem direta' : ' viagens diretas') : '');
+    var counts;
+    if (!transfers.length) counts = directs.length + (directs.length === 1 ? ' viagem direta' : ' viagens diretas');
+    else if (!directs.length) counts = transfers.length + (transfers.length === 1 ? ' viagem com troca' : ' viagens com troca');
+    else counts = all.length + ' viagens (' + directs.length + (directs.length === 1 ? ' direta' : ' diretas') + ', ' + transfers.length + (transfers.length === 1 ? ' com troca' : ' com trocas') + ')';
+    resTitle.textContent = from.display + ' → ' + to.display;
+    resSub.textContent = when + ' · ' + counts;
 
-    if (!results.length) {
+    if (!all.length) {
       status.textContent = '';
-      res.innerHTML = '<div class="empty">Sem viagens diretas de <strong>' + esc(from.name) + '</strong> para <strong>' + esc(to.name) + '</strong>' +
-        (hora ? ' a partir das ' + hora : '') + '.<br>Consulta as <a href="paragem/' + de + '.html">próximas partidas de ' + esc(from.name) + '</a>.</div>';
+      res.innerHTML = '<div class="empty">Sem viagens de <strong>' + esc(from.display) + '</strong> para <strong>' + esc(to.display) + '</strong>' +
+        (hora ? ' a partir das ' + hora : '') + ', nem diretas nem com uma troca de linha.<br>Consulta as <a href="paragem/' + from.ids[0] + '.html">próximas partidas de ' + esc(from.display) + '</a>.</div>';
       return;
     }
     status.textContent = '';
     var frag = document.createDocumentFragment();
-    results.slice(0, 12).forEach(function (r) {
-      var rt = model.routeById[r.trip.route_id] || {};
-      var bg = rt.route_color ? '#' + rt.route_color : '#1e407f';
-      var fg = rt.route_text_color ? '#' + rt.route_text_color : '#ffffff';
-      var short = rt.route_short_name || r.trip.route_id;
-      var dur = Math.round((r.arr - r.dep) / 60);
-      var row = document.createElement('div');
-      row.className = 'rrow';
-      row.innerHTML =
-        '<span class="badge" style="background:' + bg + ';color:' + fg + '">' + esc(short) + '</span>' +
-        '<span class="rtxt"><span class="rtimes">' + hhmm(r.dep) + ' <span style="color:#888;font-weight:400">→</span> <span class="arr">' + hhmm(r.arr) + '</span></span>' +
-        '<div class="rmeta">' + dur + ' min · destino ' + esc(r.trip.trip_headsign || '') + '</div></span>' +
-        '<span class="rlinks"><a href="' + (LINE_FILE[r.trip.route_id] || 'horarios.html') + '">ver linha</a>' +
-        '<a href="paragem/' + de + '.html">paragem origem</a>' +
-        '<a href="paragem/' + para + '.html">paragem destino</a></span>';
-      frag.appendChild(row);
+    all.slice(0, 12).forEach(function (r) {
+      frag.appendChild(renderRow(r, gO, gD));
     });
     res.appendChild(frag);
-    if (results.length > 12) {
+    if (all.length > 12) {
       var more = document.createElement('div');
       more.className = 'note';
       more.style.marginTop = '10px';
-      more.textContent = 'Mostradas as 12 primeiras; no total ' + results.length + ' viagens diretas.';
+      more.textContent = 'Mostradas as 12 primeiras; no total ' + counts + '.';
       res.appendChild(more);
     }
+  }
+
+  function badgeFor(trip) {
+    var rt = model.routeById[trip.route_id] || {};
+    var bg = rt.route_color ? '#' + rt.route_color : '#1e407f';
+    var fg = rt.route_text_color ? '#' + rt.route_text_color : '#ffffff';
+    var short = rt.route_short_name || trip.route_id;
+    return { bg: bg, fg: fg, short: short };
+  }
+
+  function renderRow(r, gO, gD) {
+    var stopMap = model.stopMap;
+    var row = document.createElement('div');
+    row.className = 'rrow';
+    var badges = document.createElement('span');
+    badges.className = 'badges';
+    var rtxt = document.createElement('span');
+    rtxt.className = 'rtxt';
+    var times = document.createElement('span');
+    times.className = 'rtimes';
+    times.innerHTML = hhmm(r.dep) + ' <span style="color:#888;font-weight:400">→</span> <span class="arr">' + hhmm(r.arr) + '</span>';
+    rtxt.appendChild(times);
+    var links = document.createElement('span');
+    links.className = 'rlinks';
+
+    function addBadge(trip) {
+      var b = badgeFor(trip);
+      var el = document.createElement('span');
+      el.className = 'badge';
+      el.style.background = b.bg; el.style.color = b.fg;
+      el.textContent = b.short;
+      badges.appendChild(el);
+      return b.short;
+    }
+    function addMeta(text, cls) {
+      var m = document.createElement('div');
+      m.className = 'rmeta' + (cls ? ' ' + cls : '');
+      m.textContent = text;
+      rtxt.appendChild(m);
+    }
+    function addLink(href, text) {
+      var a = document.createElement('a');
+      a.href = href; a.textContent = text;
+      links.appendChild(a);
+    }
+
+    if (r.type === 'd') {
+      addBadge(r.trip);
+      var dur = Math.round((r.arr - r.dep) / 60);
+      addMeta(dur + ' min · destino ' + (r.trip.trip_headsign || ''));
+      var oName = stopMap[r.oStopId].name, dName = stopMap[r.dStopId].name;
+      if (oName !== gO.name || dName !== gD.name) addMeta('Partida: ' + oName + ' · Chegada: ' + dName);
+      addLink(LINE_FILE[r.trip.route_id] || 'horarios.html', 'ver linha');
+      addLink('paragem/' + r.oStopId + '.html', 'paragem origem');
+      addLink('paragem/' + r.dStopId + '.html', 'paragem destino');
+    } else {
+      var s1 = addBadge(r.t1), s2 = addBadge(r.l2.trip);
+      var total = Math.round((r.arr - r.dep) / 60);
+      addMeta(total + ' min · troca em ' + r.xf.group.name + ' (espera ' + Math.round(r.wait / 60) + ' min)');
+      addMeta('Linha ' + s1 + ': ' + stopMap[r.oStopId].name + ' → ' + stopMap[r.xf.stopId].name +
+        ' · Linha ' + s2 + ': ' + stopMap[r.l2.xStopId].name + ' → ' + stopMap[r.l2.dStopId].name, 'x');
+      addLink(LINE_FILE[r.t1.route_id] || 'horarios.html', 'linha ' + s1);
+      addLink(LINE_FILE[r.l2.trip.route_id] || 'horarios.html', 'linha ' + s2);
+      addLink('paragem/' + r.oStopId + '.html', 'paragem origem');
+      addLink('paragem/' + r.l2.dStopId + '.html', 'paragem destino');
+    }
+    row.appendChild(badges);
+    row.appendChild(rtxt);
+    row.appendChild(links);
+    return row;
   }
 
   function maybeSearch() {
@@ -308,17 +452,26 @@
     search();
   }
 
+  function resolveKey(v) {
+    if (!v) return '';
+    if (model.groupByKey[v]) return v;
+    var g = model.groupOfStop[v];
+    return g ? g.key : '';
+  }
+
   function init() {
     var qs = new URLSearchParams(location.search);
     var deSel = document.getElementById('de');
     var paraSel = document.getElementById('para');
-    fillSelect(deSel, model.stops, 'Escolhe a origem');
-    fillSelect(paraSel, model.stops, 'Escolhe o destino');
+    fillSelect(deSel, model.groups, 'Escolhe a origem');
+    fillSelect(paraSel, model.groups, 'Escolhe o destino');
 
     var now = new Date();
     document.getElementById('hora').value = qs.get('hora') || (pad2(now.getHours()) + ':' + pad2(now.getMinutes()));
-    if (qs.get('de') && model.stopMap[qs.get('de')]) deSel.value = qs.get('de');
-    if (qs.get('para') && model.stopMap[qs.get('para')]) paraSel.value = qs.get('para');
+    var de = resolveKey(qs.get('de'));
+    var para = resolveKey(qs.get('para'));
+    if (de) deSel.value = de;
+    if (para) paraSel.value = para;
 
     document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); maybeSearch(); });
     document.getElementById('swap').addEventListener('click', function () {
