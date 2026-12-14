@@ -18,42 +18,47 @@
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-  #app { display: flex; height: 100%; height: 100dvh; }
+  body { display: flex; flex-direction: column; }
+  .band { flex: none; background: #1e407f; color: #fff; padding: 18px 16px 16px; padding-top: max(18px, env(safe-area-inset-top)); }
+  .band .inner { max-width: 980px; margin: 0 auto; }
+  .band h1 { margin: 0; font-size: 24px; letter-spacing: .3px; }
+  .band h1::after { content: ""; display: block; width: 56px; height: 5px; border-radius: 3px; background: #f3cf0a; margin-top: 8px; }
+  .band p { margin: 8px 0 0; font-size: 14px; color: rgba(255,255,255,.85); }
+  #app { display: flex; flex: 1; min-height: 0; }
   #side { width: 360px; min-width: 300px; overflow-y: auto; background: #f7f8fa; border-right: 1px solid #ddd; padding: 14px; }
   #map { flex: 1; height: 100%; }
-  h1 { margin: 0; font-size: 22px; letter-spacing: .5px; }
-  h1 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #0072BC; margin-right: 6px; }
+  h1 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #1e407f; border: 1px solid rgba(255,255,255,.55); margin-right: 8px; vertical-align: -1px; }
   .box { background: #fff; border: 1px solid #e2e4e8; border-radius: 8px; padding: 10px 12px; margin-top: 12px; }
   .lbl { font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: .4px; }
   select, button { font: inherit; }
   select { width: 100%; margin: 4px 0 8px; padding: 6px; border: 1px solid #ccc; border-radius: 6px; background: #fff; }
   select option:disabled { color: #999; }
   #donateWrap { text-align: center; margin: 14px 0 4px; }
-  .donatebtn { display: inline-block; background: #0072BC; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 13px; }
-  .donatebtn:hover { background: #005a94; }
+  .donatebtn { display: inline-block; background: #1e407f; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 13px; }
+  .donatebtn:hover { background: #16336a; }
   .row { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-  button { padding: 6px 12px; border: 0; border-radius: 6px; background: #0072BC; color: #fff; cursor: pointer; }
+  button { padding: 6px 12px; border: 0; border-radius: 6px; background: #1e407f; color: #fff; cursor: pointer; }
   .chk, .toggles label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #333; margin: 3px 0; cursor: pointer; }
   #horario { max-height: 40vh; overflow-y: auto; margin-top: 6px; }
   .hrow { display: flex; gap: 8px; padding: 4px 6px; border-radius: 6px; cursor: pointer; font-size: 13px; }
   .hrow:hover { background: #eef4fa; }
   .hrow:active { background: #e0edf8; }
   .hrow.active { background: #d7e7f7; }
-  .ht { font-variant-numeric: tabular-nums; color: #0072BC; font-weight: 600; white-space: nowrap; }
+  .ht { font-variant-numeric: tabular-nums; color: #1e407f; font-weight: 600; white-space: nowrap; }
   .hn { color: #333; overflow: hidden; text-overflow: ellipsis; }
   .legend { font-size: 12px; color: #666; }
   .leaflet-popup-content { font-size: 13px; line-height: 1.5; }
   .pop-times { margin-top: 4px; }
-  .pop-times span { display: inline-block; margin: 1px 3px 1px 0; padding: 0 6px; border-radius: 4px; background: #eef4fa; color: #0072BC; font-weight: 600; }
+  .pop-times span { display: inline-block; margin: 1px 3px 1px 0; padding: 0 6px; border-radius: 4px; background: #eef4fa; color: #1e407f; font-weight: 600; }
   #overlay, #about { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 2000; }
   #overlay[hidden], #about[hidden] { display: none; }
   #filebox, #aboutbox { background: #fff; border-radius: 10px; padding: 24px 28px; max-width: 520px; line-height: 1.6; margin: 16px; }
   #filebox pre { background: #f0f2f5; padding: 8px 12px; border-radius: 6px; overflow-x: auto; }
   #aboutbox { max-height: 80vh; overflow-y: auto; }
   #aboutbox h2 { margin-top: 0; }
-  #aboutbox a { color: #0072BC; }
+  #aboutbox a { color: #1e407f; }
   .aboutlink { text-align: center; margin: 14px 0 4px; }
-  .linkbtn { background: none; border: 0; padding: 0; color: #0072BC; cursor: pointer; font: inherit; text-decoration: underline; }
+  .linkbtn { background: none; border: 0; padding: 0; color: #1e407f; cursor: pointer; font: inherit; text-decoration: underline; }
   @media (max-width: 720px) {
     #app { flex-direction: column; }
     #side { width: 100%; max-height: 45%;
@@ -73,10 +78,14 @@
 </style>
 </head>
 <body>
+<header class="band">
+  <div class="inner">
+    <h1><span class="dot" id="dot"></span>Pombus</h1>
+    <p>Mapa, traçados e horários das nove linhas do transporte urbano de Pombal.</p>
+  </div>
+</header>
 <div id="app">
   <aside id="side">
-    <h1><span class="dot" id="dot"></span>Pombus</h1>
-    
     <section class="box">
       <div class="lbl">Linha</div>
       <select id="line"></select>
@@ -482,7 +491,7 @@ function buildMap() {
 
 function routeColor() {
   var r = model.routeById[currentRoute] || model.routes[0] || {};
-  return r.route_color ? '#' + r.route_color : '#0072BC';
+  return r.route_color ? '#' + r.route_color : '#1e407f';
 }
 
 function stopPopupHtml(stopId, highlightTripId) {
