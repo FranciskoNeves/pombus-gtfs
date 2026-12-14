@@ -24,14 +24,21 @@
   .band .sub { margin: 10px 0 0; font-size: 14px; color: rgba(255,255,255,.82); line-height: 1.55; }
   form { margin-top: 20px; }
   .orow { display: flex; gap: 10px; }
-  select, input[type=time] { width: 100%; padding: 14px 44px 14px 16px; border: 0; border-radius: 14px; background: #fff; font: inherit; font-size: 16px; color: #222; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231e407f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
-  .orow select { flex: 1; width: auto; }
-  select:invalid { color: #8a8f98; }
+  input[type=time], .acinput { width: 100%; padding: 14px 44px 14px 16px; border: 0; border-radius: 14px; background: #fff; font: inherit; font-size: 16px; color: #222; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231e407f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+  .acinput::placeholder { color: #8a8f98; opacity: 1; }
+  .orow .ac { flex: 1; }
+  .ac { position: relative; }
   #para, #hora { margin-top: 10px; }
+  .aclist { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: #fff; border-radius: 14px; box-shadow: 0 12px 28px rgba(30,64,127,.28); max-height: min(320px, 42vh); overflow-y: auto; z-index: 30; padding: 6px; }
+  .aclist[hidden] { display: none; }
+  .acopt { padding: 10px 12px; border-radius: 10px; font-size: 15px; cursor: pointer; }
+  .acopt.active { background: #1e407f; color: #fff; }
+  .acopt:hover:not(.active) { background: #eef2f9; }
+  .acempty { padding: 12px; font-size: 14px; color: #666; }
   #swap { flex: none; width: 54px; border: 0; border-radius: 14px; background: #f3cf0a; color: #1e407f; display: flex; align-items: center; justify-content: center; cursor: pointer; }
   #swap:hover { background: #ffd91f; }
   #swap:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-  select:focus-visible, input[type=time]:focus-visible { outline: 3px solid #f3cf0a; outline-offset: 1px; }
+  input:focus-visible { outline: 3px solid #f3cf0a; outline-offset: 1px; }
   #status { margin-top: 12px; min-height: 18px; font-size: 13.5px; color: rgba(255,255,255,.85); }
   #status.err { color: #ffd1d1; }
   main { max-width: 760px; margin: 0 auto; padding: 18px 16px 40px; }
@@ -56,7 +63,7 @@
   footer { max-width: 760px; margin: 0 auto; padding: 0 16px 24px; font-size: 13px; color: #666; line-height: 1.7; }
   footer a { color: #1e407f; }
   @media (pointer: coarse) {
-    select, input[type=time] { padding: 16px 44px 16px 16px; }
+    input[type=time], .acinput { padding: 16px 44px 16px 16px; }
     .rrow { padding: 14px 4px; }
   }
 </style>
@@ -69,10 +76,16 @@
     <p class="sub">Horários de dias úteis apenas (segunda a sexta), exceto feriados.</p>
     <form id="f">
       <div class="orow">
-        <select id="de" required aria-label="Origem"></select>
+        <div class="ac">
+          <input type="text" id="de" class="acinput" placeholder="Escolhe a origem" role="combobox" aria-expanded="false" aria-controls="acDeList" aria-autocomplete="list" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Origem">
+          <div class="aclist" id="acDeList" role="listbox" aria-label="Sugestões de origem" hidden></div>
+        </div>
         <button type="button" id="swap" title="Trocar origem e destino" aria-label="Trocar origem e destino"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1e407f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V5"/><path d="M3 9l4-4 4 4"/><path d="M17 4v15"/><path d="M13 15l4 4 4-4"/></svg></button>
       </div>
-      <select id="para" required aria-label="Destino"></select>
+      <div class="ac">
+        <input type="text" id="para" class="acinput" placeholder="Escolhe o destino" role="combobox" aria-expanded="false" aria-controls="acParaList" aria-autocomplete="list" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Destino">
+        <div class="aclist" id="acParaList" role="listbox" aria-label="Sugestões de destino" hidden></div>
+      </div>
       <input type="time" id="hora" aria-label="Hora de partida">
       <div id="status" role="status"></div>
     </form>
@@ -134,6 +147,9 @@
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function hhmm(sec) { return pad2(Math.floor(sec / 3600) % 24) + ':' + pad2(Math.floor(sec / 60) % 60); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function norm(s) {
+    return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
 
   var model = null, HOL = {};
 
@@ -177,7 +193,7 @@
       // Grupos de paragens: «X» e «X (volta)» são o mesmo lugar (lados opostos da estrada).
       var groups = buildGroups(stops);
 
-      model = { groups: groups.groups, groupByKey: groups.groupByKey, groupOfStop: groups.groupOfStop, dupNames: groups.dupNames, stopMap: stopMap, routeById: routeById, trips: trips, stByTrip: stByTrip };
+      model = { groups: groups.groups, groupByKey: groups.groupByKey, groupOfStop: groups.groupOfStop, stopMap: stopMap, routeById: routeById, trips: trips, stByTrip: stByTrip };
       });
     });
   }
@@ -211,11 +227,9 @@
     // nomes de grupo repetidos (paragens distintas com o mesmo nome): desambiguar com o id
     var nameCount = {};
     groups.forEach(function (g) { nameCount[g.name] = (nameCount[g.name] || 0) + 1; });
-    var dupNames = {};
-    groups.forEach(function (g) { if (nameCount[g.name] > 1) dupNames[g.key] = true; });
-    groups.forEach(function (g) { g.display = dupNames[g.key] ? g.name + ' (' + g.key + ')' : g.name; });
+    groups.forEach(function (g) { if (nameCount[g.name] > 1) g.display = g.name + ' (' + g.key + ')'; else g.display = g.name; });
     groups.sort(function (a, b) { return a.display.localeCompare(b.display, 'pt'); });
-    return { groups: groups, groupByKey: groupByKey, groupOfStop: groupOfStop, dupNames: dupNames };
+    return { groups: groups, groupByKey: groupByKey, groupOfStop: groupOfStop };
   }
 
   function ymd(d) { return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
@@ -229,25 +243,124 @@
     return compact >= '20260101' && compact <= '20261231';
   }
 
-  function fillSelect(sel, groups, placeholder) {
-    sel.innerHTML = '';
-    var ph = document.createElement('option');
-    ph.value = '';
-    ph.textContent = placeholder;
-    ph.disabled = true;
-    ph.selected = true;
-    sel.appendChild(ph);
-    groups.forEach(function (g) {
-      var o = document.createElement('option');
-      o.value = g.key;
-      o.textContent = g.display;
-      sel.appendChild(o);
+  // ---- pesquisa com sugestões (combobox) ----
+  var combos = [];
+  function closeOthers(except) {
+    combos.forEach(function (c) { if (c.input !== except) c.close(); });
+  }
+  function attachCombo(input, list) {
+    var combo = { input: input, close: close };
+    var activeIdx = -1;
+    var opts = [];
+
+    function filterGroups(q) {
+      var nq = norm(q);
+      if (!nq) return model.groups.slice();
+      var toks = nq.split(' ');
+      var starts = [], contains = [];
+      model.groups.forEach(function (g) {
+        var nn = g.nName;
+        for (var i = 0; i < toks.length; i++) if (nn.indexOf(toks[i]) === -1) return;
+        if (nn.indexOf(toks[0]) === 0) starts.push(g); else contains.push(g);
+      });
+      return starts.concat(contains);
+    }
+    function render() {
+      opts = filterGroups(input.value);
+      list.innerHTML = '';
+      if (!opts.length) {
+        var d = document.createElement('div');
+        d.className = 'acempty';
+        d.textContent = 'Sem paragens com esse nome.';
+        list.appendChild(d);
+      } else {
+        opts.forEach(function (g, i) {
+          var o = document.createElement('div');
+          o.className = 'acopt';
+          o.textContent = g.display;
+          o.id = list.id + '-opt-' + i;
+          o.setAttribute('role', 'option');
+          o.addEventListener('pointerdown', function (e) { e.preventDefault(); choose(g); });
+          list.appendChild(o);
+        });
+      }
+      activeIdx = -1;
+      input.removeAttribute('aria-activedescendant');
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+    }
+    function close() {
+      list.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      activeIdx = -1;
+    }
+    function highlight() {
+      var kids = list.querySelectorAll('.acopt');
+      for (var i = 0; i < kids.length; i++) kids[i].classList.remove('active');
+      if (kids[activeIdx]) {
+        kids[activeIdx].classList.add('active');
+        kids[activeIdx].scrollIntoView({ block: 'nearest' });
+        input.setAttribute('aria-activedescendant', kids[activeIdx].id);
+      } else input.removeAttribute('aria-activedescendant');
+    }
+    function choose(g) {
+      input.value = g.display;
+      input.dataset.key = g.key;
+      close();
+      maybeSearch();
+    }
+
+    input.addEventListener('focus', function () { closeOthers(input); render(); });
+    input.addEventListener('input', function () {
+      input.dataset.key = '';
+      // correspondência exata única: seleciona automaticamente
+      var nq = norm(input.value);
+      if (nq) {
+        var exact = model.groups.filter(function (g) { return g.nName === nq; });
+        if (exact.length === 1) { input.dataset.key = exact[0].key; close(); maybeSearch(); return; }
+      }
+      render();
+      maybeSearch();
     });
+    input.addEventListener('keydown', function (e) {
+      if (list.hidden) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); closeOthers(input); render(); }
+        return;
+      }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!opts.length) return;
+        var dir = e.key === 'ArrowDown' ? 1 : -1;
+        activeIdx = (activeIdx + dir + opts.length) % opts.length;
+        highlight();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (activeIdx >= 0 && opts[activeIdx]) choose(opts[activeIdx]);
+        else close();
+      } else if (e.key === 'Escape') {
+        close();
+      }
+    });
+    input.addEventListener('blur', function () {
+      setTimeout(function () {
+        if (!input.dataset.key) { input.value = ''; }
+        close();
+        maybeSearch();
+      }, 120);
+    });
+    combos.push(combo);
+    return combo;
+  }
+
+  function setFromKey(input, key) {
+    var g = model.groupByKey[key];
+    if (g) { input.value = g.display; input.dataset.key = g.key; }
   }
 
   function search() {
-    var de = document.getElementById('de').value;
-    var para = document.getElementById('para').value;
+    var de = document.getElementById('de').dataset.key;
+    var para = document.getElementById('para').dataset.key;
     var hora = document.getElementById('hora').value;
     var status = document.getElementById('status');
     var resCard = document.getElementById('resCard');
@@ -443,12 +556,12 @@
   }
 
   function maybeSearch() {
-    var de = document.getElementById('de').value;
-    var para = document.getElementById('para').value;
+    var de = document.getElementById('de');
+    var para = document.getElementById('para');
     var resCard = document.getElementById('resCard');
     var status = document.getElementById('status');
     status.textContent = '';
-    if (!de || !para) { resCard.hidden = true; return; }
+    if (!de.dataset.key || !para.dataset.key) { resCard.hidden = true; return; }
     search();
   }
 
@@ -461,32 +574,37 @@
 
   function init() {
     var qs = new URLSearchParams(location.search);
-    var deSel = document.getElementById('de');
-    var paraSel = document.getElementById('para');
-    fillSelect(deSel, model.groups, 'Escolhe a origem');
-    fillSelect(paraSel, model.groups, 'Escolhe o destino');
+    var deIn = document.getElementById('de');
+    var paraIn = document.getElementById('para');
+    attachCombo(deIn, document.getElementById('acDeList'));
+    attachCombo(paraIn, document.getElementById('acParaList'));
 
     var now = new Date();
     document.getElementById('hora').value = qs.get('hora') || (pad2(now.getHours()) + ':' + pad2(now.getMinutes()));
     var de = resolveKey(qs.get('de'));
     var para = resolveKey(qs.get('para'));
-    if (de) deSel.value = de;
-    if (para) paraSel.value = para;
+    if (de) setFromKey(deIn, de);
+    if (para) setFromKey(paraIn, para);
 
     document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); maybeSearch(); });
     document.getElementById('swap').addEventListener('click', function () {
-      var a = deSel.value; deSel.value = paraSel.value; paraSel.value = a;
+      var k1 = deIn.dataset.key || '', k2 = paraIn.dataset.key || '';
+      var t1 = deIn.value, t2 = paraIn.value;
+      deIn.dataset.key = k2; paraIn.dataset.key = k1;
+      deIn.value = t2; paraIn.value = t1;
       maybeSearch();
     });
-    deSel.addEventListener('change', maybeSearch);
-    paraSel.addEventListener('change', maybeSearch);
+    deIn.addEventListener('change', maybeSearch);
+    paraIn.addEventListener('change', maybeSearch);
     document.getElementById('hora').addEventListener('change', maybeSearch);
-    if (deSel.value && paraSel.value) search();
+    if (deIn.dataset.key && paraIn.dataset.key) search();
   }
 
   var status = document.getElementById('status');
   status.textContent = 'A carregar os horários…';
   load().then(function () {
+    // nome normalizado por grupo, pré-computado para a pesquisa
+    model.groups.forEach(function (g) { g.nName = norm(g.display); });
     status.textContent = '';
     init();
   }).catch(function (e) {
