@@ -4,6 +4,13 @@ RedirectMatch 404 ^/\.git
 RedirectMatch 404 ^/\.github
 RedirectMatch 404 ^/gtfs-tools
 
+# Favicon: favicon.ico é binário e não pode ser feito push pela API utilizada;
+# /favicon.ico serve o favicon.svg (o 404 das 261 páginas sem <link> desaparece)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^favicon\.ico$ favicon.svg [T=image/svg+xml,L]
+</IfModule>
+
 # Compressão gzip de texto (html, css, js, txt do feed GTFS)
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/x-javascript application/json text/xml application/xml
