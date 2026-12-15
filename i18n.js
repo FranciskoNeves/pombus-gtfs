@@ -3,7 +3,7 @@
    páginas; o inglês é aplicado no cliente com dicionário exato + regras por
    padrão, sem duplicar páginas nem mudar URLs (SEO/metas ficam em PT).
    A escolha do visitante fica em localStorage ("pombus-lang").
-   Carregado pelas páginas como /i18n.js?v=20261215c . */
+   Carregado pelas páginas como /i18n.js?v=20261215d . */
 (function () {
   'use strict';
   var root = typeof window !== 'undefined' ? window : this;
@@ -356,8 +356,8 @@
   }
   function stopObserver() { if (mo) { mo.disconnect(); mo = null; } }
 
-  var FLAG_PT = '<svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="24" height="30" fill="#046A38"/><rect x="24" width="36" height="30" fill="#DA291C"/><circle cx="24" cy="15" r="7.5" fill="#FFE900"/></svg>';
-  var FLAG_UK = '<svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#ffffff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="3.5"/><path d="M30 0v30M0 15h60" stroke="#ffffff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>';
+  var FLAG_PT = '<svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="24" height="30" fill="#046A38"/><rect x="24" width="36" height="30" fill="#DA291C"/><circle cx="24" cy="15" r="7.5" fill="#FFE900"/></svg>';
+  var FLAG_UK = '<svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#ffffff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="3.5"/><path d="M30 0v30M0 15h60" stroke="#ffffff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>';
   function updateButton() {
     if (!btn) return;
     var en = cur === 'en';
@@ -385,7 +385,7 @@
   function init() {
     var st = document.createElement('style');
     st.id = 'i18n-css';
-    st.textContent = '#pombus-lang{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:5000;padding:7px 11px;border-radius:999px;border:1px solid rgba(30,64,127,.25);background:#ffffff;cursor:pointer;box-shadow:0 2px 10px rgba(30,64,127,.25);}#pombus-lang svg{display:block;width:26px;height:13px;border-radius:2px;}#pombus-lang:focus-visible{outline:3px solid #f3cf0a;outline-offset:2px;}#pombus-lang:active{transform:scale(.96);}@media (prefers-reduced-motion:reduce){#pombus-lang:active{transform:none;}}';
+    st.textContent = '#pombus-lang{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:5000;width:36px;height:36px;padding:0;border-radius:50%;border:2px solid #ffffff;overflow:hidden;line-height:0;cursor:pointer;box-shadow:0 2px 10px rgba(30,64,127,.25);}#pombus-lang svg{display:block;width:100%;height:100%;}#pombus-lang:focus-visible{outline:3px solid #f3cf0a;outline-offset:2px;}#pombus-lang:active{transform:scale(.96);}@media (prefers-reduced-motion:reduce){#pombus-lang:active{transform:none;}}';
     document.head.appendChild(st);
     btn = document.createElement('button');
     btn.type = 'button';
