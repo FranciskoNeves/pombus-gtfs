@@ -6,6 +6,7 @@
 <title>Pombus — Horários e Mapa do Transporte Urbano de Pombal</title>
 <meta name="description" content="Horários, paragens e percursos no mapa das nove linhas do Pombus, o transporte urbano de Pombal: Linha 1 – Azul, Linha 2 – Vermelha, Linha 3 e 3.1 – Verde, Linha 4 e 4.1 – Amarela, Linha 5 – Laranja, Linha 6 – Lilás e Linha 7 – Cinza, mais uma página por paragem com as próximas partidas.">
 <link rel="canonical" href="https://pombus.pt/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pombus — Horários e Mapa do Transporte Urbano de Pombal">
 <meta property="og:description" content="Horários, paragens e percursos das nove linhas do Pombus (Pombal), com página por paragem e próximas partidas.">
@@ -21,8 +22,8 @@
   body { display: flex; flex-direction: column; }
   .band { flex: none; background: #1e407f; color: #fff; padding: 18px 16px 16px; padding-top: max(18px, env(safe-area-inset-top)); }
   .band .inner { max-width: 980px; margin: 0 auto; }
-  .band h1 { margin: 0; font-size: 24px; letter-spacing: .3px; }
-  .band h1::after { content: ""; display: block; width: 56px; height: 5px; border-radius: 3px; background: #f3cf0a; margin-top: 8px; }
+  .band h1 { margin: 0; }
+  .band h1 img { display: block; height: 46px; width: auto; }
   .band p { margin: 8px 0 0; font-size: 14px; color: rgba(255,255,255,.85); }
   #app { display: flex; flex: 1; min-height: 0; }
   #side { width: 360px; min-width: 300px; overflow-y: auto; background: #f7f8fa; border-right: 1px solid #ddd; padding: 14px; }
@@ -84,7 +85,7 @@
 <a class="skip" href="#map">Saltar para o mapa</a>
 <header class="band">
   <div class="inner">
-    <h1>Pombus</h1>
+    <h1><img src="/logo-branco.svg" alt="Pombus" width="126" height="46"></h1>
     <p>Mapa, traçados e horários das nove linhas do transporte urbano de Pombal.</p>
   </div>
 </header>
