@@ -36,16 +36,19 @@
   .note a { color: #1e407f; font-weight: 600; }
   footer { max-width: 980px; margin: 0 auto; padding: 0 16px 24px; font-size: 13px; color: #666; line-height: 1.7; }
   footer a { color: #1e407f; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; border: 2px solid #1e407f; border-radius: 6px; z-index: 10; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
 <div class="band">
   <div class="inner">
     <h1>Horários</h1>
     <p>Nove linhas do Pombus (Pombal). Serviço em dias úteis (segunda a sexta), exceto feriados.</p>
   </div>
 </div>
-<main>
+<main id="main">
   <p style="line-height:1.6;margin:0">Escolhe uma linha para ver o horário completo, paragem a paragem, ou <a href="/planear.html" style="color:#1e407f;font-weight:600">planeia uma viagem</a> entre duas paragens.</p>
   <div class="grid">
     <a class="card" href="linha-1-azul.html"><span class="dot" style="background:#0070C0"></span><span class="txt"><span class="name">Linha 1 – Azul</span><br><span class="meta">10 viagens · circular Largo do Cardal – Charneca</span></span><span class="chev">›</span></a>

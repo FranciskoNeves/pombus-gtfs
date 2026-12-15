@@ -66,9 +66,12 @@
     input[type=time], .acinput { padding: 16px 44px 16px 16px; }
     .rrow { padding: 14px 4px; }
   }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; border: 2px solid #1e407f; border-radius: 6px; z-index: 10; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
 <div class="band">
   <div class="inner">
     <p class="kicker">Planear viagem</p>
@@ -91,10 +94,10 @@
     </form>
   </div>
 </div>
-<main>
+<main id="main">
   <section class="card" id="resCard" hidden>
     <h2 id="resTitle">Próximas viagens</h2>
-    <p class="sub" id="resSub"></p>
+    <p class="sub" id="resSub" aria-live="polite"></p>
     <div id="res"></div>
   </section>
 
@@ -523,21 +526,22 @@
       m.textContent = text;
       rtxt.appendChild(m);
     }
-    function addLink(href, text) {
+    function addLink(href, text, aria) {
       var a = document.createElement('a');
       a.href = href; a.textContent = text;
+      if (aria) a.setAttribute('aria-label', aria);
       links.appendChild(a);
     }
 
     if (r.type === 'd') {
-      addBadge(r.trip);
+      var s0 = addBadge(r.trip);
       var dur = Math.round((r.arr - r.dep) / 60);
       addMeta(dur + ' min · destino ' + (r.trip.trip_headsign || ''));
       var oName = stopMap[r.oStopId].name, dName = stopMap[r.dStopId].name;
       if (oName !== gO.name || dName !== gD.name) addMeta('Partida: ' + oName + ' · Chegada: ' + dName);
-      addLink(LINE_FILE[r.trip.route_id] || 'horarios.html', 'ver linha');
-      addLink('paragem/' + r.oStopId + '.html', 'paragem origem');
-      addLink('paragem/' + r.dStopId + '.html', 'paragem destino');
+      addLink(LINE_FILE[r.trip.route_id] || 'horarios.html', 'ver linha', 'ver linha ' + s0);
+      addLink('paragem/' + r.oStopId + '.html', 'paragem origem', 'paragem de partida: ' + oName);
+      addLink('paragem/' + r.dStopId + '.html', 'paragem destino', 'paragem de chegada: ' + dName);
     } else {
       var s1 = addBadge(r.t1), s2 = addBadge(r.l2.trip);
       var total = Math.round((r.arr - r.dep) / 60);
@@ -546,8 +550,8 @@
         ' · Linha ' + s2 + ': ' + stopMap[r.l2.xStopId].name + ' → ' + stopMap[r.l2.dStopId].name, 'x');
       addLink(LINE_FILE[r.t1.route_id] || 'horarios.html', 'linha ' + s1);
       addLink(LINE_FILE[r.l2.trip.route_id] || 'horarios.html', 'linha ' + s2);
-      addLink('paragem/' + r.oStopId + '.html', 'paragem origem');
-      addLink('paragem/' + r.l2.dStopId + '.html', 'paragem destino');
+      addLink('paragem/' + r.oStopId + '.html', 'paragem origem', 'paragem de partida: ' + stopMap[r.oStopId].name);
+      addLink('paragem/' + r.l2.dStopId + '.html', 'paragem destino', 'paragem de chegada: ' + stopMap[r.l2.dStopId].name);
     }
     row.appendChild(badges);
     row.appendChild(rtxt);
