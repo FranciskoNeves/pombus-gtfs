@@ -4,6 +4,7 @@ import collections, csv, os, sys
 # mesmo formato CSV descodificado), para o mapa carregar apenas os tracados da
 # linha selecionada em vez dos ~6,7 MB de shapes.txt no arranque.
 # Uso: python3 split_shapes.py <shapes.txt> <trips.txt> <dir_saida>
+# v1.1: retrigger (passa a correr sobre o HEAD mais recente)
 
 shapes_path, trips_path, out_dir = sys.argv[1], sys.argv[2], sys.argv[3]
 HDR = 'shape_id,shape_pt_lat,shape_pt_lon,shape_pt_sequence,shape_dist_traveled'
