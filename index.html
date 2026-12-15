@@ -7,6 +7,7 @@
 <meta name="description" content="Horários, paragens e percursos no mapa das nove linhas do Pombus, o transporte urbano de Pombal: Linha 1 – Azul, Linha 2 – Vermelha, Linha 3 e 3.1 – Verde, Linha 4 e 4.1 – Amarela, Linha 5 – Laranja, Linha 6 – Lilás e Linha 7 – Cinza, mais uma página por paragem com as próximas partidas.">
 <link rel="canonical" href="https://pombus.pt/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://tile.openstreetmap.org">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pombus — Horários e Mapa do Transporte Urbano de Pombal">
 <meta property="og:description" content="Horários, paragens e percursos das nove linhas do Pombus (Pombal), com página por paragem e próximas partidas.">
@@ -509,10 +510,11 @@ function selectLine(routeId) {
   });
 }
 
-// Fixed basemap: OSM Deutschland (tile.openstreetmap.de) — OpenStreetMap data
-// served by the German community server; free, no API key, light use allowed.
+// Fixed basemap: OpenStreetMap (tile.openstreetmap.org) — OpenStreetMap data
+// served by the OSMF tile servers; free, no API key, HTTP/2; usage policy:
+// https://operations.osmfoundation.org/policies/tiles/
 var BASE_TILES = {
-  url: 'https://tile.openstreetmap.de/{z}/{x}/{y}.png',
+  url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 };
 
@@ -755,6 +757,6 @@ loadViaFetch().then(function (files) {
   console.warn('Falha ao carregar gtfs/ via fetch:', e);
 });
 </script>
-<script src="/tabbar.js" defer></script>
+<script src="/tabbar.js?v=20261215" defer></script>
 </body>
 </html>
