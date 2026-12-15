@@ -352,8 +352,10 @@ function serviceLabel(cal) {
 }
 // ===PURE-END===
 
+// shapes.txt NÃO é descarregado no arranque: o mapa carrega só os traçados da
+// linha selecionada a partir de gtfs/shapes/<linha>.txt (gerado pelo CI)
 var GTFS_NAMES = ['agency.txt', 'calendar.txt', 'calendar_dates.txt', 'feed_info.txt',
-                  'routes.txt', 'shapes.txt', 'stop_times.txt', 'stops.txt', 'trips.txt'];
+                  'routes.txt', 'stop_times.txt', 'stops.txt', 'trips.txt'];
 
 // Catálogo das linhas da rede Pombus (9 linhas). As que ainda não existem no
 // feed aparecem no seletor como «(Brevemente)» e ficam selecionáveis
@@ -398,6 +400,7 @@ function loadViaFetch() {
     return r.text();
   }).then(function (infoText) {
     const v = String((csvObjects(infoText)[0] || {}).feed_version || '0').replace(/[^A-Za-z0-9_.-]/g, '');
+    FEEDV = v;
     const rest = GTFS_NAMES.filter(function (n) { return n !== 'feed_info.txt'; });
     return Promise.all(rest.map(function (n) {
       return fetch('gtfs/' + n + '?v=' + v).then(function (r) {
@@ -431,6 +434,8 @@ function loadViaPicker(fileList) {
 
 var model, map, current = null, currentRoute = null;
 var layers = { shape: null, stops: null, allStops: null, allShapes: null };
+var FEEDV = '';               // feed_version (?v= para invalidar a cache do browser)
+var shapesLoadedByRoute = {}; // linhas cujos traçados já foram carregados
 
 function init(files) {
   model = buildModel(files);
@@ -468,12 +473,40 @@ function buildLineSelect() {
   if (firstEnabled !== null) sel.value = firstEnabled;
 }
 
+// Traçados por linha: gtfs/shapes/<linha>.txt é carregado uma única vez por
+// linha, a pedido, em vez de descarregar os ~6,7 MB de shapes.txt no arranque.
+function ensureShapesFor(routeId, cb) {
+  if (!routeId || shapesLoadedByRoute[routeId]) { cb(); return; }
+  var url = 'gtfs/shapes/' + encodeURIComponent(routeId) + '.txt' + (FEEDV ? '?v=' + FEEDV : '');
+  fetch(url).then(function (r) { return r.ok ? r.text() : ''; }).then(function (text) {
+    var tmp = {};
+    csvObjects(text).forEach(function (row) {
+      var id = row.shape_id;
+      if (!tmp[id]) tmp[id] = [];
+      tmp[id].push({ seq: +row.shape_pt_sequence, lat: +row.shape_pt_lat, lon: +row.shape_pt_lon });
+    });
+    for (var id in tmp) {
+      if (model.shapes[id]) continue; // shape partilhada já carregada por outra linha
+      tmp[id].sort(function (a, b) { return a.seq - b.seq; });
+      model.shapes[id] = tmp[id].map(function (p) { return [p.lat, p.lon]; });
+      var m = 0, pts = model.shapes[id];
+      for (var i = 1; i < pts.length; i++) m += havM(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]);
+      model.shapeLen[id] = m;
+    }
+    shapesLoadedByRoute[routeId] = true;
+    cb();
+  }).catch(function () { shapesLoadedByRoute[routeId] = true; cb(); }); // sem traçados, mas funcional
+}
+
 function selectLine(routeId) {
   currentRoute = routeId;
   document.getElementById('dot').style.background = routeColor();
   buildTripSelect();
-  rebuildRouteLayers();
-  selectTrip(document.getElementById('trip').value);
+  ensureShapesFor(routeId, function () {
+    if (currentRoute !== routeId) return; // a linha mudou entretanto
+    rebuildRouteLayers();
+    selectTrip(document.getElementById('trip').value);
+  });
 }
 
 // Fixed basemap: OSM Deutschland (tile.openstreetmap.de) — OpenStreetMap data
