@@ -75,9 +75,13 @@
     .donatebtn { padding: 12px 16px; }
     button { padding: 10px 14px; }
   }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; border: 2px solid #1e407f; border-radius: 6px; z-index: 10; }
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #16336a; outline-offset: 2px; }
 </style>
 </head>
 <body>
+<a class="skip" href="#map">Saltar para o mapa</a>
 <header class="band">
   <div class="inner">
     <h1>Pombus</h1>
@@ -88,12 +92,12 @@
   <aside id="side">
     <section class="box">
       <div class="lbl"><span class="dot" id="dot"></span>Linha</div>
-      <select id="line"></select>
+      <select id="line" aria-label="Linha"></select>
     </section>
 
     <section class="box">
       <div class="lbl">Viagem</div>
-      <select id="trip"></select>
+      <select id="trip" aria-label="Viagem"></select>
     </section>
 
     <section class="box">
@@ -113,19 +117,19 @@
 </div>
 
 <div id="overlay" hidden>
-  <div id="filebox">
-    <h2 style="margin-top:0">Não foi possível carregar o feed GTFS</h2>
+  <div id="filebox" role="dialog" aria-modal="true" aria-labelledby="fileboxTitle" tabindex="-1">
+    <h2 id="fileboxTitle" style="margin-top:0">Não foi possível carregar o feed GTFS</h2>
     <p>Esta página lê os ficheiros da pasta <code>gtfs/</code>. Abrida diretamente do disco (URL <code>file://</code>) o browser bloqueia a leitura. Corre um servidor local na raiz do repositório e abre <code>http://localhost:8000/mapa.html</code>:</p>
     <pre>python3 -m http.server 8000</pre>
     <p>Alternativa sem servidor: seleciona manualmente os 9 ficheiros <code>.txt</code> da pasta <code>gtfs/</code>:</p>
-    <input type="file" id="pick" multiple accept=".txt">
+    <input type="file" id="pick" multiple accept=".txt" aria-label="Selecionar os ficheiros .txt do GTFS">
     <div id="pickerr" style="color:#c0392b"></div>
   </div>
 </div>
 
 <div id="about" hidden>
-  <div id="aboutbox">
-    <h2>Sobre este projeto</h2>
+  <div id="aboutbox" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" tabindex="-1">
+    <h2 id="aboutTitle">Sobre este projeto</h2>
     <p>O Mapa Pombus é um site independente que mostra os percursos e horários da rede municipal de autocarros Pombus (Pombal) num mapa interativo. Os horários são os oficiais, publicados pela Câmara Municipal de Pombal; os percursos foram georreferenciados manualmente.</p>
     <p>Neste momento o site mostra as nove linhas da rede: Linha 1 – Azul, Linha 2 – Vermelha, Linha 3 e Linha 3.1 – Verde, Linha 4 e Linha 4.1 – Amarela, Linha 5 – Laranja, Linha 6 – Lilás e Linha 7 – Cinza. Cada paragem tem a sua própria página com os horários de todas as linhas que a servem e as próximas partidas; consulta a <a href="paragens.html">lista de todas as paragens</a>.</p>
     <p>Este projeto não tem ligação oficial com a Câmara Municipal de Pombal nem com a marca Pombus.</p>
@@ -670,12 +674,40 @@ picker.addEventListener('change', function () {
 // Janela «Sobre este projeto» (apresentação + contacto para sugestões)
 document.getElementById('aboutBtn').addEventListener('click', function () {
   document.getElementById('about').hidden = false;
+  document.getElementById('aboutbox').focus();
 });
 document.getElementById('aboutClose').addEventListener('click', function () {
   document.getElementById('about').hidden = true;
+  document.getElementById('aboutBtn').focus();
 });
 document.getElementById('about').addEventListener('click', function (e) {
-  if (e.target === this) this.hidden = true; // clicar fora da caixa também fecha
+  if (e.target === this) { this.hidden = true; document.getElementById('aboutBtn').focus(); } // clicar fora da caixa também fecha
+});
+
+// Acessibilidade dos diálogos (#about e #overlay): Escape fecha, Tab fica preso dentro da caixa
+function dialogAberto() {
+  var about = document.getElementById('about');
+  if (!about.hidden) return about;
+  var overlay = document.getElementById('overlay');
+  return overlay.hidden ? null : overlay;
+}
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape' && e.key !== 'Tab') return;
+  var dlg = dialogAberto();
+  if (!dlg) return;
+  var box = dlg.querySelector('[role="dialog"]');
+  if (e.key === 'Escape') {
+    dlg.hidden = true;
+    var btn = document.getElementById('aboutBtn');
+    if (dlg.id === 'about' && btn) btn.focus();
+    return;
+  }
+  var f = Array.prototype.filter.call(box.querySelectorAll('a[href], button, input, select, textarea'), function (el) { return !el.disabled; });
+  if (!f.length) { e.preventDefault(); box.focus(); return; }
+  var first = f[0], last = f[f.length - 1];
+  if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); return; }
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 
 loadViaFetch().then(function (files) {
@@ -683,6 +715,7 @@ loadViaFetch().then(function (files) {
 }).catch(function (e) {
   var overlay = document.getElementById('overlay');
   overlay.hidden = false;
+  document.getElementById('filebox').focus();
   console.warn('Falha ao carregar gtfs/ via fetch:', e);
 });
 </script>
