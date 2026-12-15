@@ -35,10 +35,13 @@
   .legend { font-size: 13px; color: #555; line-height: 1.6; }
   footer { margin-top: 24px; font-size: 13px; color: #666; line-height: 1.7; }
   footer a { color: #0070C0; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; border: 2px solid #1e407f; border-radius: 6px; z-index: 10; }
 </style>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<main id="main">
 <header class="top">
   <h1><span class="dot"></span>Linha 1 – Azul: horários</h1>
   <a class="back" href="/">Ver no mapa interativo</a>
@@ -53,7 +56,7 @@
 <h2 style="margin-top:0">Quadro de horários (dias úteis)</h2>
 <div class="tablewrap">
 <table>
-<thead><tr><th class="stop">Paragem</th><th>07:10 <small>(A)</small></th><th>08:10 <small>(B)</small></th><th>09:00 <small>(A)</small></th><th>11:00 <small>(B)</small></th><th>12:00 <small>(A)</small></th><th>13:30 <small>(A)</small></th><th>15:42 <small>(A)</small></th><th>16:45 <small>(A)</small></th><th>17:42 <small>(B)</small></th><th>18:40 <small>(B)</small></th></tr></thead>
+<thead><tr><th class="stop" scope="col">Paragem</th><th scope="col">07:10 <small>(A)</small></th><th scope="col">08:10 <small>(B)</small></th><th scope="col">09:00 <small>(A)</small></th><th scope="col">11:00 <small>(B)</small></th><th scope="col">12:00 <small>(A)</small></th><th scope="col">13:30 <small>(A)</small></th><th scope="col">15:42 <small>(A)</small></th><th scope="col">16:45 <small>(A)</small></th><th scope="col">17:42 <small>(B)</small></th><th scope="col">18:40 <small>(B)</small></th></tr></thead>
 <tbody>
 <tr><th class="stop" scope="row"><a href="/paragem/P01.html">Largo do Cardal</a></th><td>07:10</td><td>08:10</td><td>09:00</td><td>11:00</td><td>12:00</td><td>13:30</td><td>15:42</td><td>16:45</td><td>17:42</td><td>18:40</td></tr>
 <tr><th class="stop" scope="row"><a href="/paragem/P02.html">Mercado</a></th><td>07:10</td><td>08:10</td><td>09:00</td><td>11:00</td><td>12:00</td><td>13:30</td><td>15:42</td><td>16:45</td><td>17:42</td><td>18:40</td></tr>

@@ -35,10 +35,13 @@
   .legend { font-size: 13px; color: #555; line-height: 1.6; }
   footer { margin-top: 24px; font-size: 13px; color: #666; line-height: 1.7; }
   footer a { color: #595959; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; border: 2px solid #1e407f; border-radius: 6px; z-index: 10; }
 </style>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<main id="main">
 <header class="top">
   <h1><span class="dot"></span>Linha 7 – Cinza: horários</h1>
   <a class="back" href="/">Ver no mapa interativo</a>
@@ -53,7 +56,7 @@
 <h2 style="margin-top:0">Quadro de horários (dias úteis)</h2>
 <div class="tablewrap">
 <table>
-<thead><tr><th class="stop">Paragem</th><th>07:00 <small>(Escola)</small></th><th>08:00</th><th>10:45</th><th>11:55</th><th>13:10</th><th>14:28</th><th>16:20</th><th>16:25 <small>(Escola)</small></th><th>17:45</th><th>18:50 <small>(Granja)</small></th></tr></thead>
+<thead><tr><th class="stop" scope="col">Paragem</th><th scope="col">07:00 <small>(Escola)</small></th><th scope="col">08:00</th><th scope="col">10:45</th><th scope="col">11:55</th><th scope="col">13:10</th><th scope="col">14:28</th><th scope="col">16:20</th><th scope="col">16:25 <small>(Escola)</small></th><th scope="col">17:45</th><th scope="col">18:50 <small>(Granja)</small></th></tr></thead>
 <tbody>
 <tr><th class="stop" scope="row"><a href="/paragem/P113.html">Expocentro</a></th><td>07:00</td><td>—</td><td>10:55</td><td>12:05</td><td>—</td><td>14:38</td><td>—</td><td>16:42</td><td>—</td><td>19:00</td></tr>
 <tr><th class="stop" scope="row"><a href="/paragem/P183.html">EGEO (BCA)</a></th><td>07:01</td><td>08:14</td><td>10:56</td><td>12:06</td><td>13:31</td><td>14:39</td><td>—</td><td>16:43</td><td>18:06</td><td>19:01</td></tr>

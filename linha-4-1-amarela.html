@@ -36,10 +36,13 @@
   .legend { font-size: 13px; color: #555; line-height: 1.6; }
   footer { margin-top: 24px; font-size: 13px; color: #666; line-height: 1.7; }
   footer a { color: #6b6b00; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; border: 2px solid #1e407f; border-radius: 6px; z-index: 10; }
 </style>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<main id="main">
 <header class="top">
   <h1><span class="dot"></span>Linha 4.1 – Amarela (Via Valdeira): horários</h1>
   <a class="back" href="/">Ver no mapa interativo</a>
@@ -54,7 +57,7 @@
 <h2 style="margin-top:0">Quadro de horários (dias úteis)</h2>
 <div class="tablewrap">
 <table>
-<thead><tr><th class="stop">Paragem</th><th>07:00</th><th>08:10</th><th>09:10</th><th>11:30</th><th>12:18</th><th>13:50</th><th>16:18 <small>(Escola)</small></th><th>16:23 <small>(Seixo)</small></th><th>16:45</th><th>17:40</th><th>18:40</th></tr></thead>
+<thead><tr><th class="stop" scope="col">Paragem</th><th scope="col">07:00</th><th scope="col">08:10</th><th scope="col">09:10</th><th scope="col">11:30</th><th scope="col">12:18</th><th scope="col">13:50</th><th scope="col">16:18 <small>(Escola)</small></th><th scope="col">16:23 <small>(Seixo)</small></th><th scope="col">16:45</th><th scope="col">17:40</th><th scope="col">18:40</th></tr></thead>
 <tbody>
 <tr><th class="stop" scope="row"><a href="/paragem/P01.html">Largo do Cardal</a></th><td>07:00/07:32/07:40/07:57</td><td>08:10/08:42/08:43/09:00</td><td>09:10/09:42</td><td>11:30/12:02/12:10/12:27</td><td>12:18/12:50/12:58/13:15/13:50</td><td>13:50/14:22/14:24/14:41</td><td>16:23</td><td>16:23/16:40</td><td>16:45/17:17/17:18/17:35</td><td>17:40/18:12/18:13/18:30/18:40</td><td>18:40/19:12/19:13/19:30</td></tr>
 <tr><th class="stop" scope="row"><a href="/paragem/P02.html">Mercado</a></th><td>07:58</td><td>—</td><td>—</td><td>12:28</td><td>13:17/13:48</td><td>14:42</td><td>16:21</td><td>—</td><td>—</td><td>18:31/18:38</td><td>—</td></tr>

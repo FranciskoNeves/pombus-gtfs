@@ -36,10 +36,13 @@
   .legend { font-size: 13px; color: #555; line-height: 1.6; }
   footer { margin-top: 24px; font-size: 13px; color: #666; line-height: 1.7; }
   footer a { color: #6b6b00; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; border: 2px solid #1e407f; border-radius: 6px; z-index: 10; }
 </style>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<main id="main">
 <header class="top">
   <h1><span class="dot"></span>Linha 4 – Amarela: horários</h1>
   <a class="back" href="/">Ver no mapa interativo</a>
@@ -54,7 +57,7 @@
 <h2 style="margin-top:0">Quadro de horários (dias úteis)</h2>
 <div class="tablewrap">
 <table>
-<thead><tr><th class="stop">Paragem</th><th>07:00</th><th>07:10</th><th>07:37</th><th>11:25</th><th>12:15</th><th>13:05</th><th>13:30</th><th>17:30 <small>(Escola)</small></th><th>17:35</th><th>19:20</th></tr></thead>
+<thead><tr><th class="stop" scope="col">Paragem</th><th scope="col">07:00</th><th scope="col">07:10</th><th scope="col">07:37</th><th scope="col">11:25</th><th scope="col">12:15</th><th scope="col">13:05</th><th scope="col">13:30</th><th scope="col">17:30 <small>(Escola)</small></th><th scope="col">17:35</th><th scope="col">19:20</th></tr></thead>
 <tbody>
 
 <tr><th class="stop" scope="row"><a href="/paragem/P01.html">Largo do Cardal</a></th><td>07:00/07:15</td><td>07:10/07:26/07:30/07:47</td><td>07:37/07:56/08:00/08:17</td><td>11:25/11:44/11:46/12:03/12:15</td><td>12:15/12:34/12:37/12:54/13:05</td><td>13:05/13:24</td><td>13:30/13:47</td><td>17:35</td><td>17:35/17:54</td><td>19:20/19:39</td></tr>

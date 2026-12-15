@@ -35,10 +35,13 @@
   .legend { font-size: 13px; color: #555; line-height: 1.6; }
   footer { margin-top: 24px; font-size: 13px; color: #666; line-height: 1.7; }
   footer a { color: #00732C; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; border: 2px solid #1e407f; border-radius: 6px; z-index: 10; }
 </style>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<main id="main">
 <header class="top">
   <h1><span class="dot"></span>Linha 3 – Verde: horários</h1>
   <a class="back" href="/">Ver no mapa interativo</a>
@@ -53,7 +56,7 @@
 <h2 style="margin-top:0">Quadro de horários (dias úteis)</h2>
 <div class="tablewrap">
 <table>
-<thead><tr><th class="stop">Paragem</th><th>07:00 <small>(PMM)</small></th><th>07:25</th><th>08:02</th><th>08:10 <small>(Escola)</small></th><th>08:25</th><th>09:15</th><th>11:30</th><th>12:17</th><th>12:45</th><th>13:04 <small>(Escola)</small></th><th>13:55 <small>(Escola)</small></th><th>16:00 <small>(Gualdim)</small></th><th>16:10 <small>(Escola)</small></th><th>17:20 <small>(Escola)</small></th><th>18:10 <small>(Escola)</small></th><th>19:00 <small>(ETAP)</small></th><th>19:20 <small>(ETAP)</small></th></tr></thead>
+<thead><tr><th class="stop" scope="col">Paragem</th><th scope="col">07:00 <small>(PMM)</small></th><th scope="col">07:25</th><th scope="col">08:02</th><th scope="col">08:10 <small>(Escola)</small></th><th scope="col">08:25</th><th scope="col">09:15</th><th scope="col">11:30</th><th scope="col">12:17</th><th scope="col">12:45</th><th scope="col">13:04 <small>(Escola)</small></th><th scope="col">13:55 <small>(Escola)</small></th><th scope="col">16:00 <small>(Gualdim)</small></th><th scope="col">16:10 <small>(Escola)</small></th><th scope="col">17:20 <small>(Escola)</small></th><th scope="col">18:10 <small>(Escola)</small></th><th scope="col">19:00 <small>(ETAP)</small></th><th scope="col">19:20 <small>(ETAP)</small></th></tr></thead>
 <tbody>
 <tr><th class="stop" scope="row"><a href="/paragem/P01.html">Largo do Cardal</a></th><td>07:17</td><td>07:25/08:00</td><td>08:02/08:23</td><td>08:15/08:50</td><td>08:25/08:59</td><td>09:15/09:42</td><td>11:30/12:05</td><td>12:17/12:55</td><td>12:45/13:16</td><td>13:09/13:59</td><td>14:00/14:27</td><td>16:05</td><td>16:15/17:05</td><td>17:25/18:12</td><td>18:15/18:45</td><td>19:00</td><td>19:20</td></tr>
 <tr><th class="stop" scope="row"><a href="/paragem/P27.html">Rot. da Cooperativa</a></th><td>07:16</td><td>07:26/07:59</td><td>08:03/08:22</td><td>08:16/08:49</td><td>08:26/08:58</td><td>09:16/09:41</td><td>11:31/12:04</td><td>12:18/12:54</td><td>12:46/13:15</td><td>13:10/13:58</td><td>14:01/14:26</td><td>16:04</td><td>16:16/17:04</td><td>17:26/18:11</td><td>18:16/18:44</td><td>19:01</td><td>19:21</td></tr>
