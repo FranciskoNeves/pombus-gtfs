@@ -23,6 +23,16 @@ jobs:
           if git diff --cached --quiet; then echo "sem alteracoes"; exit 0; fi
           git commit -m "shapes: reconstruir shapes.txt completo a partir dos chunks de transporte (V15 desenhada) [skip ci]"
           git push
+      - name: Dividir shapes.txt por linha
+        run: python3 gtfs-tools/split_shapes.py gtfs/shapes.txt gtfs/trips.txt gtfs/shapes
+      - name: Commit shapes por linha
+        run: |
+          git config user.name "pombus-gtfs-bot"
+          git config user.email "action@github.com"
+          git add gtfs/shapes
+          if git diff --cached --quiet; then echo "sem alteracoes"; exit 0; fi
+          git commit -m "shapes: dividir shapes.txt em gtfs/shapes/<linha>.txt (carregamento por linha no mapa) [skip ci]"
+          git push
       - name: Limpeza dos chunks de transporte
         run: |
           git config user.name "pombus-gtfs-bot"
