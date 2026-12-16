@@ -65,11 +65,14 @@
   .linkbtn { background: none; border: 0; padding: 0; color: #1e407f; cursor: pointer; font: inherit; text-decoration: underline; }
   @media (max-width: 720px) {
     #app { flex-direction: column; }
-    #side { width: 100%; max-height: 45%;
+    #side { width: 100%; min-width: 0;
             padding-top: max(14px, env(safe-area-inset-top));
             padding-left: max(14px, env(safe-area-inset-left));
             padding-right: max(14px, env(safe-area-inset-right)); }
-    #map { min-height: 55%; }
+    /* mobile: topo compacto so com os seletores, mapa em cheio
+       (horarios detalhados em /horarios.html) */
+    #horarioBox, .aboutlink { display: none; }
+    #map { flex: 1; height: auto; min-height: 0; }
   }
   /* ecrãs de toque (telemóveis/tablets): alvos de toque maiores */
   @media (pointer: coarse) {
@@ -104,7 +107,7 @@
       <select id="trip" aria-label="Viagem"></select>
     </section>
 
-    <section class="box">
+    <section class="box" id="horarioBox">
       <div class="lbl">Horário da viagem</div>
       <div id="horario"></div>
     </section>
