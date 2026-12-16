@@ -16,7 +16,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Pombus — Horários e Mapa (Pombal)","url":"https://pombus.pt/","inLanguage":"pt-PT","description":"Horários, paragens e mapa das linhas do Pombus, o transporte urbano de Pombal.","publisher":{"@type":"Organization","name":"Mapa Pombus"}}
 </script>
-<link rel="stylesheet" href="/assets/leaflet/leaflet.css?v=20261216">
+<link rel="stylesheet" href="/assets/leaflet2/leaflet.css?v=20261217">
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -146,7 +146,7 @@
   </div>
 </div>
 
-<script src="/assets/leaflet/leaflet.js?v=20261216"></script>
+<script src="/assets/leaflet2/leaflet-global.js?v=20261217"></script>
 <script>
 'use strict';
 
@@ -522,16 +522,16 @@ var BASE_TILES = {
 };
 
 function addTileLayer() {
-  L.tileLayer(BASE_TILES.url, { maxZoom: 18, detectRetina: true, attribution: BASE_TILES.attribution }).addTo(map);
+  new L.TileLayer(BASE_TILES.url, { maxZoom: 18, detectRetina: true, attribution: BASE_TILES.attribution }).addTo(map);
 }
 
 function buildMap() {
-  map = L.map('map', { preferCanvas: true }).setView([39.9159, -8.6283], 14);
+  map = new L.Map('map', { preferCanvas: true }).setView([39.9159, -8.6283], 14);
   addTileLayer();
-  layers.shape = L.layerGroup();
-  layers.stops = L.layerGroup();
-  layers.allStops = L.layerGroup();
-  layers.allShapes = L.layerGroup();
+  layers.shape = new L.LayerGroup();
+  layers.stops = new L.LayerGroup();
+  layers.allStops = new L.LayerGroup();
+  layers.allShapes = new L.LayerGroup();
 }
 
 function routeColor() {
@@ -558,7 +558,7 @@ function stopPopupHtml(stopId, highlightTripId) {
 
 function markerFor(stopId, opts) {
   var s = model.stopMap[stopId];
-  return L.circleMarker([s.lat, s.lon], Object.assign({
+  return new L.CircleMarker([s.lat, s.lon], Object.assign({
     radius: 6, color: routeColor(), weight: 2, fillColor: '#ffffff', fillOpacity: 1
   }, opts || {}));
 }
@@ -603,7 +603,7 @@ function rebuildRouteLayers() {
   });
   Object.keys(shapeIds).forEach(function (sid) {
     if (model.tripsById[current] && sid === model.tripsById[current].shape_id) return;
-    L.polyline(model.shapes[sid], { color: c, weight: 3, opacity: 0.18, dashArray: '6 8' })
+    new L.Polyline(model.shapes[sid], { color: c, weight: 3, opacity: 0.18, dashArray: '6 8' })
       .bindTooltip(esc(sid), { sticky: true })
       .addTo(layers.allShapes);
   });
@@ -627,7 +627,7 @@ function selectTrip(tripId) {
   layers.stops.clearLayers();
 
   if (shape.length) {
-    L.polyline(shape, { color: routeColor(), weight: 5, opacity: 0.85 }).addTo(layers.shape);
+    new L.Polyline(shape, { color: routeColor(), weight: 5, opacity: 0.85 }).addTo(layers.shape);
   }
   var m = mapping.mapped;
   sts.forEach(function (st, i) {
@@ -666,7 +666,7 @@ function selectTrip(tripId) {
   });
 
   if (shape.length) {
-    var bounds = L.latLngBounds(shape);
+    var bounds = new L.LatLngBounds(shape);
     map.fitBounds(bounds.pad(0.05));
   }
 }
