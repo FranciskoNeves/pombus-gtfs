@@ -17,7 +17,12 @@
     '#tabbar .tab:active{transform:scale(.96);}',
     '#tabbar .tab.active{background:#1e407f;color:#f3cf0a;}',
     '#tabbar .tab:focus-visible{outline:2px solid #f3cf0a;outline-offset:2px;}',
-    '@media (prefers-reduced-motion:reduce){#tabbar .tab{transition:none;}}'
+    'body.tabbar-pad{padding-bottom:112px;}',
+    '@media (prefers-reduced-motion:reduce){#tabbar .tab{transition:none;}}',
+    '@media (max-width:720px){#tabbar{padding:5px;bottom:calc(8px + env(safe-area-inset-bottom,0px));border-radius:22px;}',
+    '#tabbar .tab{padding:6px 2px 5px;gap:2px;border-radius:16px;font-size:10.5px;}',
+    '#tabbar .tab svg{width:19px;height:19px;}',
+    'body.tabbar-pad{padding-bottom:88px;}}'
   ].join('');
   var style = document.createElement('style');
   style.id = 'tabbar-css';
@@ -59,6 +64,6 @@
   // no mapa a barra flutua sobre o mapa (sem faixa branca por trás);
   // nas restantes páginas reserva espaço no fim do body
   if (!document.getElementById('app')) {
-    document.body.style.paddingBottom = '112px';
+    document.body.classList.add('tabbar-pad');
   }
 })();
