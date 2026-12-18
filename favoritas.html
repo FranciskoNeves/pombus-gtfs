@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paragens e favoritas — Pombus (Pombal)</title>
+<meta name="description" content="Pesquisa qualquer paragem do Pombus (Pombal), vê as linhas que a servem e guarda as tuas paragens favoritas para ficarem sempre destacadas nesta página.">
+<link rel="canonical" href="https://pombus.pt/favoritas.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paragens e favoritas — Pombus (Pombal)">
+<meta property="og:description" content="Pesquisa paragens e guarda as favoritas, sempre destacadas no topo desta página.">
+<meta property="og:url" content="https://pombus.pt/favoritas.html">
+<meta property="og:locale" content="pt_PT">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Paragens e favoritas — Pombus (Pombal)","url":"https://pombus.pt/favoritas.html","inLanguage":"pt-PT","isPartOf":{"@type":"WebSite","name":"Pombus — Horários e Mapa (Pombal)","url":"https://pombus.pt/"}}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #222; background: #f7f8fa; padding-bottom: 112px; }
+  .band { background: #1e407f; color: #fff; padding: 26px 16px 30px; }
+  .band .inner { max-width: 760px; margin: 0 auto; }
+  .kicker { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #f3cf0a; }
+  .band h1 { margin: 8px 0 0; font-size: 32px; letter-spacing: .2px; color: #fff; }
+  .band .logo { display: block; height: 46px; width: auto; margin: 0 0 14px; }
+  .band .logo img { display: block; height: 46px; width: auto; }
+  .band .logo:focus-visible { outline: 3px solid #f3cf0a; outline-offset: 2px; }
+  .band .sub { margin: 10px 0 0; font-size: 14px; color: rgba(255,255,255,.82); line-height: 1.55; }
+  .searchrow { display: flex; gap: 10px; margin-top: 20px; }
+  #q { flex: 1; min-width: 0; padding: 14px 16px; border: 0; border-radius: 14px; background: #fff; font: inherit; font-size: 16px; color: #222; }
+  #q::placeholder { color: #8a8f98; opacity: 1; }
+  #q:focus-visible { outline: 3px solid #f3cf0a; outline-offset: 1px; }
+  #onlyFav { flex: none; display: flex; align-items: center; gap: 7px; padding: 0 15px; border: 0; border-radius: 14px; background: #f3cf0a; color: #1e407f; font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+  #onlyFav svg { width: 17px; height: 17px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+  #onlyFav:hover { background: #ffd91f; }
+  #onlyFav[aria-pressed="true"] { background: #1e407f; color: #f3cf0a; }
+  #onlyFav:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  #status { margin-top: 12px; min-height: 18px; font-size: 13.5px; color: rgba(255,255,255,.85); }
+  #status.err { color: #ffd1d1; }
+  main { max-width: 760px; margin: 0 auto; padding: 18px 16px 40px; }
+  .card { background: #fff; border: 1px solid #e2e4e8; border-radius: 16px; padding: 18px; margin-top: 16px; box-shadow: 0 1px 3px rgba(30,64,127,.06); }
+  .card h2 { margin: 0 0 4px; font-size: 18px; }
+  .card .sub { margin: 0 0 12px; font-size: 13.5px; color: #666; }
+  #favCard { background: #fffdf2; border-color: #f3cf0a; }
+  .srow { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-top: 1px solid #eef0f3; }
+  .srow:first-child { border-top: 0; }
+  .srow.isfav { background: #fdf3cf; border-radius: 10px; }
+  .star { flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #b9bfca; }
+  .star svg { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+  .star:hover { color: #c79a00; background: #fdf6d8; }
+  .star[aria-pressed="true"] { color: #a8860a; }
+  .star[aria-pressed="true"] svg { fill: #f3cf0a; }
+  .star:focus-visible { outline: 3px solid #1e407f; outline-offset: 1px; }
+  .stxt { flex: 1; min-width: 0; }
+  .sname { font-size: 15.5px; font-weight: 600; color: #1e407f; text-decoration: none; }
+  .sname:hover { text-decoration: underline; }
+  .sname:focus-visible { outline: 3px solid #1e407f; outline-offset: 2px; border-radius: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .chip { min-width: 30px; height: 20px; padding: 0 6px; border-radius: 6px; font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(0,0,0,.12); text-decoration: none; }
+  .chip:focus-visible { outline: 2px solid #1e407f; outline-offset: 1px; }
+  #count { margin: 0 0 10px; font-size: 13px; color: #666; }
+  .emptyfav, .noresults { padding: 14px 8px 6px; margin: 0; font-size: 14px; color: #666; line-height: 1.6; }
+  .note { font-size: 13px; color: #666; line-height: 1.6; margin-top: 14px; }
+  footer { max-width: 760px; margin: 0 auto; padding: 0 16px 24px; font-size: 13px; color: #666; line-height: 1.7; }
+  footer a { color: #1e407f; }
+  @media (pointer: coarse) { #q { padding: 16px; } .srow { padding: 10px 4px; } }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; border: 2px solid #1e407f; border-radius: 6px; z-index: 10; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<div class="band">
+  <div class="inner">
+    <a class="logo" href="/" aria-label="Pombus — página inicial"><img src="/logo-branco.svg" alt="" width="126" height="46"></a>
+    <p class="kicker">As tuas paragens</p>
+    <h1>Pesquisar e guardar paragens</h1>
+    <p class="sub">Encontra qualquer paragem da rede, vê as linhas que a servem e toca na estrela para guardar as tuas favoritas — ficam destacadas no topo desta página.</p>
+    <form id="f">
+      <div class="searchrow">
+        <input type="search" id="q" placeholder="Ex.: hospital, cardal, escola…" aria-label="Pesquisar paragem por nome" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button type="button" id="onlyFav" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z"/></svg><span>Só favoritas</span></button>
+      </div>
+      <div id="status" role="status"></div>
+    </form>
+  </div>
+</div>
+<main id="main">
+  <section class="card" id="favCard">
+    <h2>Favoritas</h2>
+    <p class="sub">As tuas paragens guardadas, sempre à mão.</p>
+    <div id="fav"></div>
+  </section>
+  <section class="card" id="allCard">
+    <h2>Todas as paragens</h2>
+    <p class="sub">Pesquisa pelo nome ou percorre a lista; toca no nome para abrir a página da paragem.</p>
+    <p id="count" aria-live="polite"></p>
+    <div id="list"></div>
+  </section>
+  <p class="note">As favoritas ficam guardadas neste dispositivo (browser); não é preciso conta.</p>
+</main>
+<footer>
+  Horários oficiais publicados pela Câmara Municipal de Pombal (ano letivo 2026/2027). Este site não tem ligação oficial com a Câmara nem com a marca Pombus.
+</footer>
+<script src="/tabbar.js?v=20261218" defer></script>
+<script src="/i18n.js?v=20261215f" defer></script>
+<script>
+'use strict';
+(function () {
+  var LS = 'pombus-favs';
+  var LINE_FILE = {
+    'L1': 'linha-1-azul.html', 'L2': 'linha-2-vermelha.html', 'L3': 'linha-3-verde.html',
+    'L3.1': 'linha-3-1-verde.html', 'L4': 'linha-4-amarela.html', 'L4.1': 'linha-4-1-amarela.html',
+    'L5': 'linha-5-laranja.html', 'L6': 'linha-6-lilas.html', 'L7': 'linha-7-cinza.html'
+  };
+
+  function parseCSV(text) {
+    var rows = [], row = [], field = '', inQ = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (inQ) {
+        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else inQ = false; }
+        else field += c;
+      } else if (c === '"') inQ = true;
+      else if (c === ',') { row.push(field); field = ''; }
+      else if (c === '\n') { row.push(field); field = ''; rows.push(row); row = []; }
+      else if (c !== '\r') field += c;
+    }
+    if (field !== '' || row.length !== 0) { row.push(field); rows.push(row); }
+    while (rows.length && rows[rows.length - 1].join('') === '') rows.pop();
+    return rows;
+  }
+  function csvObjects(text) {
+    var rows = parseCSV(text);
+    if (!rows.length) return [];
+    var head = rows[0];
+    return rows.slice(1).map(function (r) {
+      var o = {};
+      for (var i = 0; i < head.length; i++) o[head[i]] = r[i] !== undefined ? r[i] : '';
+      return o;
+    });
+  }
+  function norm(s) {
+    return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  var stops = [], byId = {}, routeById = {}, tripById = {}, stopRoutes = {};
+  var favs = [], qToks = [], onlyFav = false;
+  var listEl = document.getElementById('list');
+  var favEl = document.getElementById('fav');
+  var countEl = document.getElementById('count');
+
+  function load() {
+    return fetch('gtfs/feed_info.txt', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('feed_info.txt (HTTP ' + r.status + ')');
+      return r.text();
+    }).then(function (infoText) {
+      var v = String((csvObjects(infoText)[0] || {}).feed_version || '0').replace(/[^A-Za-z0-9_.-]/g, '');
+      var names = ['stops.txt', 'trips.txt', 'routes.txt', 'stop_times.txt'];
+      return Promise.all(names.map(function (n) {
+        return fetch('gtfs/' + n + '?v=' + v).then(function (r) {
+          if (!r.ok) throw new Error(n + ' (HTTP ' + r.status + ')');
+          return r.text();
+        });
+      })).then(function (texts) {
+        return { infoText: infoText, texts: texts, names: names };
+      });
+    });
+  }
+
+  function buildModel(d) {
+    var stopsRows = csvObjects(d.texts[0]);
+    var tripsRows = csvObjects(d.texts[1]);
+    var routesRows = csvObjects(d.texts[2]);
+    var stRows = csvObjects(d.texts[3]);
+
+    routesRows.forEach(function (r) { routeById[r.route_id] = r; });
+    tripsRows.forEach(function (t) { tripById[t.trip_id] = t; });
+    stopsRows.forEach(function (s) {
+      var o = { id: s.stop_id, name: s.stop_name };
+      o.nName = norm(o.name);
+      stops.push(o);
+      byId[o.id] = o;
+      stopRoutes[o.id] = {};
+    });
+    stRows.forEach(function (row) {
+      var t = tripById[row.trip_id];
+      if (!t || !stopRoutes[row.stop_id]) return;
+      stopRoutes[row.stop_id][t.route_id] = true;
+    });
+    stops.forEach(function (s) {
+      var ids = Object.keys(stopRoutes[s.id]);
+      ids.sort(function (a, b) {
+        var ra = parseFloat((routeById[a] || {}).route_short_name) || 0;
+        var rb = parseFloat((routeById[b] || {}).route_short_name) || 0;
+        return ra - rb;
+      });
+      s.routes = ids.map(function (id) { return routeById[id]; }).filter(function (r) { return r; });
+    });
+    stops.sort(function (a, b) { return a.name.localeCompare(b.name, 'pt'); });
+  }
+
+  function loadFavs() {
+    try {
+      var a = JSON.parse(localStorage.getItem(LS) || '[]');
+      if (Object.prototype.toString.call(a) === '[object Array]') {
+        a.forEach(function (id) {
+          if (byId[id] && favs.indexOf(id) === -1) favs.push(id);
+        });
+      }
+    } catch (e) {}
+  }
+  function saveFavs() { try { localStorage.setItem(LS, JSON.stringify(favs)); } catch (e) {} }
+  function isFav(id) { return favs.indexOf(id) !== -1; }
+
+  function matches(s) {
+    for (var i = 0; i < qToks.length; i++) if (s.nName.indexOf(qToks[i]) === -1) return false;
+    return true;
+  }
+
+  function starSvg() {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z"/></svg>';
+  }
+  function setStarState(row, fav) {
+    var btn = row.querySelector('.star');
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', fav ? 'true' : 'false');
+    btn.setAttribute('aria-label', fav ? 'Remover dos favoritos' : 'Adicionar aos favoritos');
+    row.classList.toggle('isfav', fav);
+  }
+  function makeRow(stop) {
+    var row = document.createElement('div');
+    row.className = 'srow';
+    row.setAttribute('data-stop', stop.id);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'star';
+    btn.innerHTML = starSvg();
+    setStarState(row, isFav(stop.id));
+    btn.addEventListener('click', function () { toggleFav(stop.id); });
+    row.appendChild(btn);
+    var txt = document.createElement('div');
+    txt.className = 'stxt';
+    var a = document.createElement('a');
+    a.className = 'sname';
+    a.href = 'paragem/' + stop.id + '.html';
+    a.textContent = stop.name;
+    txt.appendChild(a);
+    var chips = document.createElement('div');
+    chips.className = 'chips';
+    (stop.routes || []).forEach(function (rt) {
+      var c = document.createElement('a');
+      c.className = 'chip';
+      c.href = LINE_FILE[rt.route_id] || 'horarios.html';
+      c.style.background = rt.route_color ? '#' + rt.route_color : '#1e407f';
+      c.style.color = rt.route_text_color ? '#' + rt.route_text_color : '#ffffff';
+      c.textContent = rt.route_short_name || rt.route_id;
+      c.setAttribute('aria-label', 'ver linha ' + c.textContent);
+      chips.appendChild(c);
+    });
+    txt.appendChild(chips);
+    row.appendChild(txt);
+    return row;
+  }
+
+  function toggleFav(id) {
+    var i = favs.indexOf(id);
+    if (i === -1) favs.push(id); else favs.splice(i, 1);
+    saveFavs();
+    renderFavs();
+    if (onlyFav || qToks.length) {
+      renderList();
+    } else {
+      var row = listEl.querySelector('.srow[data-stop="' + id + '"]');
+      if (row) setStarState(row, isFav(id));
+    }
+  }
+
+  function renderFavs() {
+    favEl.innerHTML = '';
+    var list = favs.filter(function (id) { return byId[id] && matches(byId[id]); })
+      .map(function (id) { return byId[id]; });
+    if (!list.length) {
+      var p = document.createElement('p');
+      p.className = 'emptyfav';
+      p.textContent = favs.length ? 'Sem paragens com esse nome.' : 'Ainda não tens paragens guardadas. Toca na estrela junto a uma paragem para a guardar aqui.';
+      favEl.appendChild(p);
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    list.forEach(function (s) { frag.appendChild(makeRow(s)); });
+    favEl.appendChild(frag);
+  }
+
+  function renderList() {
+    listEl.innerHTML = '';
+    var shown = stops.filter(function (s) { return (!onlyFav || isFav(s.id)) && matches(s); });
+    countEl.textContent = shown.length + (shown.length === 1 ? ' paragem' : ' paragens');
+    if (!shown.length) {
+      var p = document.createElement('p');
+      p.className = 'noresults';
+      p.textContent = (onlyFav && !favs.length) ? 'Ainda não tens paragens guardadas. Toca na estrela junto a uma paragem para a guardar aqui.' : 'Sem paragens com esse nome.';
+      listEl.appendChild(p);
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    shown.forEach(function (s) { frag.appendChild(makeRow(s)); });
+    listEl.appendChild(frag);
+  }
+
+  function renderAll() { renderFavs(); renderList(); }
+
+  document.getElementById('q').addEventListener('input', function () {
+    var nq = norm(this.value);
+    qToks = nq ? nq.split(' ') : [];
+    renderAll();
+  });
+  document.getElementById('onlyFav').addEventListener('click', function () {
+    onlyFav = !onlyFav;
+    this.setAttribute('aria-pressed', onlyFav ? 'true' : 'false');
+    renderAll();
+  });
+
+  var statusEl = document.getElementById('status');
+  statusEl.textContent = 'A carregar as paragens…';
+  load().then(function (d) {
+    buildModel(d);
+    loadFavs();
+    statusEl.textContent = '';
+    renderAll();
+  }).catch(function (e) {
+    statusEl.textContent = 'Não foi possível carregar as paragens (gtfs/). Abre a página a partir de https://pombus.pt — ' + e.message;
+    statusEl.classList.add('err');
+  });
+})();
+</script>
+</body>
+</html>

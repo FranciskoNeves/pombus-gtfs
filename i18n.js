@@ -3,7 +3,7 @@
    páginas; o inglês é aplicado no cliente com dicionário exato + regras por
    padrão, sem duplicar páginas nem mudar URLs (SEO/metas ficam em PT).
    A escolha do visitante fica em localStorage ("pombus-lang").
-   Carregado pelas páginas como /i18n.js?v=20261215e . */
+   Carregado pelas páginas como /i18n.js?v=20261215f . */
 (function () {
   'use strict';
   var root = typeof window !== 'undefined' ? window : this;
@@ -91,6 +91,7 @@
 
   var PT2EN = {
     'Mapa': 'Map', 'Horários': 'Timetables', 'Planear': 'Plan', 'Navegação principal': 'Main navigation',
+    'Favoritas': 'Favourites',
     'Pombus — página inicial': 'Pombus — home',
     'Saltar para o conteúdo': 'Skip to content', 'Saltar para o mapa': 'Skip to map', 'Saltar para os horários': 'Skip to timetables',
     'Ver no mapa interativo': 'View on the interactive map', 'Ver as linhas no mapa interativo': 'View the lines on the interactive map',
@@ -142,6 +143,19 @@
     'Escolhe duas paragens diferentes.': 'Choose two different stops.',
     'A carregar os horários…': 'Loading timetables…',
     'Não foi possível carregar os horários (gtfs/). Abre a página a partir de https://pombus.pt — ': 'Could not load the timetables (gtfs/). Open this page from https://pombus.pt — ',
+    'Paragens e favoritas — Pombus (Pombal)': 'Stops and favourites — Pombus (Pombal)',
+    'As tuas paragens': 'Your stops',
+    'Pesquisar e guardar paragens': 'Search and save stops',
+    'Encontra qualquer paragem da rede, vê as linhas que a servem e toca na estrela para guardar as tuas favoritas — ficam destacadas no topo desta página.': 'Find any stop in the network, see the lines that serve it and tap the star to save your favourites — they stay highlighted at the top of this page.',
+    'Só favoritas': 'Favourites only',
+    'A carregar as paragens…': 'Loading stops…',
+    'Não foi possível carregar as paragens (gtfs/). Abre a página a partir de https://pombus.pt — ': 'Could not load the stops (gtfs/). Open this page from https://pombus.pt — ',
+    'As tuas paragens guardadas, sempre à mão.': 'Your saved stops, always at hand.',
+    'Ainda não tens paragens guardadas. Toca na estrela junto a uma paragem para a guardar aqui.': 'No saved stops yet. Tap the star next to a stop to save it here.',
+    'Pesquisa pelo nome ou percorre a lista; toca no nome para abrir a página da paragem.': 'Search by name or browse the list; tap a name to open the stop page.',
+    'Adicionar aos favoritos': 'Add to favourites',
+    'Remover dos favoritos': 'Remove from favourites',
+    'As favoritas ficam guardadas neste dispositivo (browser); não é preciso conta.': 'Favourites are saved on this device (browser); no account needed.',
     'ver linha': 'view line', 'paragem origem': 'origin stop', 'paragem destino': 'destination stop',
     'Dias úteis (segunda a sexta)': 'Weekdays (Monday to Friday)',
     ', a partir de agora': ', from now',
@@ -208,6 +222,7 @@
   var EN2PT = {}; Object.keys(PT2EN).forEach(function (k) { EN2PT[PT2EN[k]] = k; });
 
   var RULES_EN = [
+    [/^(\d+) paragens?$/, function (m) { return m[1] + (m[1] === '1' ? ' stop' : ' stops'); }],
     [/^Faltam: (.*)$/, function (m) { return 'Missing: ' + m[1]; }],
     [/^Erro: (.*)$/, function (m) { return 'Error: ' + m[1]; }],
     [null, function (s) { return lineFullPt(s); }],
@@ -239,6 +254,7 @@
     [/^(?:Seg|Ter|Qua|Qui|Sex|Sáb|Dom)(?:, (?:Seg|Ter|Qua|Qui|Sex|Sáb|Dom))+$/, function (m, s) { var A = { 'Seg': 'Mon', 'Ter': 'Tue', 'Qua': 'Wed', 'Qui': 'Thu', 'Sex': 'Fri', 'Sáb': 'Sat', 'Dom': 'Sun' }; return s.split(', ').map(function (t) { return A[t]; }).join(', '); }]
   ];
   var RULES_PT = [
+    [/^(\d+) stops?$/, function (m) { return m[1] + (m[1] === '1' ? ' paragem' : ' paragens'); }],
     [/^Missing: (.*)$/, function (m) { return 'Faltam: ' + m[1]; }],
     [/^Error: (.*)$/, function (m) { return 'Erro: ' + m[1]; }],
     [null, function (s) { return lineFullEn(s); }],
