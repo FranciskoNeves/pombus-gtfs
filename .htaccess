@@ -17,8 +17,15 @@ RedirectMatch 404 ^/gtfs-tools
 </IfModule>
 
 # Cache: o site pede os ficheiros do feed com ?v=<feed_version>, que muda quando
-# o feed muda, por isso podem ficar 1 semana em cache; js/css com cache curto
+# o feed muda, por isso podem ficar 1 semana em cache; js/css/svg idem (versionados
+# com ?v= nas páginas). O HTML é «no-cache»: o browser guarda mas revalida sempre
+# (304 barato), para nenhum visitante ficar com uma página antiga em cache a apontar
+# para versões velhas dos assets — era isto que fazia uma tab nova «desaparecer»
+# na página do mapa para quem tinha o index.html em cache.
 <IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
   <FilesMatch "\.txt$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
