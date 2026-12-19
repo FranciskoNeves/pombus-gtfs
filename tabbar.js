@@ -39,9 +39,9 @@
     favoritas: icon('<path d="M12 3.6l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z"/>')
   };
   var TABS = [
-    { id: 'mapa', label: 'Mapa', href: '/' },
-    { id: 'horarios', label: 'Horários', href: '/horarios.html' },
     { id: 'planear', label: 'Planear', href: '/planear.html' },
+    { id: 'horarios', label: 'Horários', href: '/horarios.html' },
+    { id: 'mapa', label: 'Mapa', href: '/mapa.html' },
     { id: 'favoritas', label: 'Paragens', href: '/favoritas.html' }
   ];
 
