@@ -461,7 +461,8 @@
     });
 
     var all = directs.concat(transfers);
-    all.sort(function (a, b) { return a.dep - b.dep || a.arr - b.arr; });
+    // ordenar por hora de chegada: as viagens que chegam mais cedo primeiro
+    all.sort(function (a, b) { return a.arr - b.arr || a.dep - b.dep; });
 
     var from = gO, to = gD;
     var when = 'Dias úteis (segunda a sexta)';
