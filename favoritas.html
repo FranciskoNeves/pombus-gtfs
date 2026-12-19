@@ -30,11 +30,6 @@
   #q { flex: 1; min-width: 0; padding: 14px 16px; border: 0; border-radius: 14px; background: #fff; font: inherit; font-size: 16px; color: #222; }
   #q::placeholder { color: #8a8f98; opacity: 1; }
   #q:focus-visible { outline: 3px solid #f3cf0a; outline-offset: 1px; }
-  #onlyFav { flex: none; display: flex; align-items: center; gap: 7px; padding: 0 15px; border: 0; border-radius: 14px; background: #f3cf0a; color: #1e407f; font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
-  #onlyFav svg { width: 17px; height: 17px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-  #onlyFav:hover { background: #ffd91f; }
-  #onlyFav[aria-pressed="true"] { background: #1e407f; color: #f3cf0a; }
-  #onlyFav:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   #status { margin-top: 12px; min-height: 18px; font-size: 13.5px; color: rgba(255,255,255,.85); }
   #status.err { color: #ffd1d1; }
   main { max-width: 760px; margin: 0 auto; padding: 18px 16px 40px; }
@@ -79,7 +74,6 @@
     <form id="f">
       <div class="searchrow">
         <input type="search" id="q" placeholder="Ex.: hospital, cardal, escola…" aria-label="Pesquisar paragem por nome" autocomplete="off" autocapitalize="none" spellcheck="false">
-        <button type="button" id="onlyFav" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z"/></svg><span>Só favoritas</span></button>
       </div>
       <div id="status" role="status"></div>
     </form>
@@ -145,7 +139,7 @@
   }
 
   var stops = [], byId = {}, routeById = {}, tripById = {}, stopRoutes = {};
-  var favs = [], qToks = [], onlyFav = false;
+  var favs = [], qToks = [];
   var listEl = document.getElementById('list');
   var favEl = document.getElementById('fav');
   var countEl = document.getElementById('count');
@@ -268,7 +262,7 @@
     if (i === -1) favs.push(id); else favs.splice(i, 1);
     saveFavs();
     renderFavs();
-    if (onlyFav || qToks.length) {
+    if (qToks.length) {
       renderList();
     } else {
       var row = listEl.querySelector('.srow[data-stop="' + id + '"]');
@@ -294,12 +288,12 @@
 
   function renderList() {
     listEl.innerHTML = '';
-    var shown = stops.filter(function (s) { return (!onlyFav || isFav(s.id)) && matches(s); });
+    var shown = stops.filter(function (s) { return matches(s); });
     countEl.textContent = shown.length + (shown.length === 1 ? ' paragem' : ' paragens');
     if (!shown.length) {
       var p = document.createElement('p');
       p.className = 'noresults';
-      p.textContent = (onlyFav && !favs.length) ? 'Ainda não tens paragens guardadas. Toca na estrela junto a uma paragem para a guardar aqui.' : 'Sem paragens com esse nome.';
+      p.textContent = 'Sem paragens com esse nome.';
       listEl.appendChild(p);
       return;
     }
@@ -313,11 +307,6 @@
   document.getElementById('q').addEventListener('input', function () {
     var nq = norm(this.value);
     qToks = nq ? nq.split(' ') : [];
-    renderAll();
-  });
-  document.getElementById('onlyFav').addEventListener('click', function () {
-    onlyFav = !onlyFav;
-    this.setAttribute('aria-pressed', onlyFav ? 'true' : 'false');
     renderAll();
   });
 
