@@ -33,7 +33,7 @@
   .orow .ac { flex: 1; }
   .ac { position: relative; }
   #para, #hora { margin-top: 10px; }
-  .aclist { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: #fff; color: #222; border-radius: 14px; box-shadow: 0 12px 28px rgba(30,64,127,.28); max-height: min(320px, 42vh); overflow-y: auto; z-index: 30; padding: 6px; }
+  .aclist { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: #fff; color: #222; border-radius: 14px; box-shadow: 0 12px 28px rgba(30,64,127,.28); max-height: min(320px, 42vh); overflow-y: auto; z-index: 30; padding: 6px; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
   .aclist[hidden] { display: none; }
   .acopt { padding: 10px 12px; border-radius: 10px; font-size: 15px; cursor: pointer; }
   .acopt.active { background: #1e407f; color: #fff; }
@@ -106,7 +106,6 @@
     <div id="res"></div>
   </section>
 
-  <p class="note">Não encontras a tua paragem? Consulta a <a href="paragens.html">lista de todas as paragens</a>, cada uma com as próximas partidas, ou o <a href="/">mapa interativo</a>. Paragens em sentidos opostos da estrada aparecem como uma só; a página indica o lado exato usado em cada viagem. Sem ligação direta, são mostradas automaticamente viagens com uma troca de linha, com o tempo de espera entre autocarros.</p>
 </main>
 <footer>
   Horários oficiais publicados pela Câmara Municipal de Pombal (ano letivo 2026/2027). Este site não tem ligação oficial com a Câmara nem com a marca Pombus.
@@ -260,6 +259,7 @@
   function attachCombo(input, list) {
     var combo = { input: input, close: close };
     var activeIdx = -1;
+    var suppressBlur = false;
     var opts = [];
 
     function filterGroups(q) {
@@ -289,7 +289,8 @@
           o.textContent = g.display;
           o.id = list.id + '-opt-' + i;
           o.setAttribute('role', 'option');
-          o.addEventListener('pointerdown', function (e) { e.preventDefault(); choose(g); });
+          o.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') e.preventDefault(); suppressBlur = true; setTimeout(function () { suppressBlur = false; }, 500); });
+          o.addEventListener('click', function () { choose(g); });
           list.appendChild(o);
         });
       }
@@ -320,7 +321,7 @@
       maybeSearch();
     }
 
-    input.addEventListener('focus', function () { closeOthers(input); render(); });
+    input.addEventListener('focus', function () { closeOthers(input); render(); try { input.select(); } catch (err) {} });
     input.addEventListener('input', function () {
       input.dataset.key = '';
       // correspondência exata única: seleciona automaticamente
@@ -353,6 +354,7 @@
     });
     input.addEventListener('blur', function () {
       setTimeout(function () {
+        if (suppressBlur) return;
         if (!input.dataset.key) { input.value = ''; }
         close();
         maybeSearch();
