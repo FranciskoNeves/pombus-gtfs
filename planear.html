@@ -58,8 +58,6 @@
   .rtimes .arr { color: #1e407f; }
   .rmeta { font-size: 13px; color: #666; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .rmeta.x { color: #444; }
-  .rlinks { flex: none; display: flex; flex-direction: column; gap: 2px; font-size: 12px; text-align: right; }
-  .rlinks a { color: #1e407f; }
   .empty { text-align: center; padding: 26px 12px; color: #666; font-size: 14.5px; line-height: 1.6; }
   .empty strong { color: #1e407f; }
   .note { font-size: 13px; color: #666; line-height: 1.6; margin-top: 14px; }
@@ -517,8 +515,6 @@
     times.className = 'rtimes';
     times.innerHTML = hhmm(r.dep) + ' <span style="color:#888;font-weight:400">→</span> <span class="arr">' + hhmm(r.arr) + '</span>';
     rtxt.appendChild(times);
-    var links = document.createElement('span');
-    links.className = 'rlinks';
 
     function addBadge(trip) {
       var b = badgeFor(trip);
@@ -535,12 +531,6 @@
       m.textContent = text;
       rtxt.appendChild(m);
     }
-    function addLink(href, text, aria) {
-      var a = document.createElement('a');
-      a.href = href; a.textContent = text;
-      if (aria) a.setAttribute('aria-label', aria);
-      links.appendChild(a);
-    }
 
     if (r.type === 'd') {
       var s0 = addBadge(r.trip);
@@ -548,23 +538,15 @@
       addMeta(dur + ' min · destino ' + (r.trip.trip_headsign || ''));
       var oName = stopMap[r.oStopId].name, dName = stopMap[r.dStopId].name;
       if (oName !== gO.name || dName !== gD.name) addMeta('Partida: ' + oName + ' · Chegada: ' + dName);
-      addLink(LINE_FILE[r.trip.route_id] || 'horarios.html', 'ver linha', 'ver linha ' + s0);
-      addLink('paragem/' + r.oStopId + '.html', 'paragem origem', 'paragem de partida: ' + oName);
-      addLink('paragem/' + r.dStopId + '.html', 'paragem destino', 'paragem de chegada: ' + dName);
     } else {
       var s1 = addBadge(r.t1), s2 = addBadge(r.l2.trip);
       var total = Math.round((r.arr - r.dep) / 60);
       addMeta(total + ' min · troca em ' + r.xf.group.name + ' (espera ' + Math.round(r.wait / 60) + ' min)');
       addMeta('Linha ' + s1 + ': ' + stopMap[r.oStopId].name + ' → ' + stopMap[r.xf.stopId].name +
         ' · Linha ' + s2 + ': ' + stopMap[r.l2.xStopId].name + ' → ' + stopMap[r.l2.dStopId].name, 'x');
-      addLink(LINE_FILE[r.t1.route_id] || 'horarios.html', 'linha ' + s1);
-      addLink(LINE_FILE[r.l2.trip.route_id] || 'horarios.html', 'linha ' + s2);
-      addLink('paragem/' + r.oStopId + '.html', 'paragem origem', 'paragem de partida: ' + stopMap[r.oStopId].name);
-      addLink('paragem/' + r.l2.dStopId + '.html', 'paragem destino', 'paragem de chegada: ' + stopMap[r.l2.dStopId].name);
     }
     row.appendChild(badges);
     row.appendChild(rtxt);
-    row.appendChild(links);
     return row;
   }
 
