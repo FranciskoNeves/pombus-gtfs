@@ -91,7 +91,7 @@
 
   var PT2EN = {
     'Mapa': 'Map', 'Horários': 'Timetables', 'Planear': 'Plan', 'Navegação principal': 'Main navigation',
-    'Favoritas': 'Favourites',
+    'Favoritas': 'Favourites', 'Paragens': 'Stops',
     'Pombus — página inicial': 'Pombus — home',
     'Saltar para o conteúdo': 'Skip to content', 'Saltar para o mapa': 'Skip to map', 'Saltar para os horários': 'Skip to timetables',
     'Ver no mapa interativo': 'View on the interactive map', 'Ver as linhas no mapa interativo': 'View the lines on the interactive map',
@@ -146,7 +146,7 @@
     'Paragens e favoritas — Pombus (Pombal)': 'Stops and favourites — Pombus (Pombal)',
     'As tuas paragens': 'Your stops',
     'Pesquisar e guardar paragens': 'Search and save stops',
-    'Encontra qualquer paragem da rede, vê as linhas que a servem e toca na estrela para guardar as tuas favoritas — ficam destacadas no topo desta página.': 'Find any stop in the network, see the lines that serve it and tap the star to save your favourites — they stay highlighted at the top of this page.',
+    'Encontra qualquer paragem da rede, vê as linhas que a servem e toca na estrela para guardar as tuas favoritas.': 'Find any stop in the network, see the lines that serve it and tap the star to save your favourites.',
     'Só favoritas': 'Favourites only',
     'A carregar as paragens…': 'Loading stops…',
     'Não foi possível carregar as paragens (gtfs/). Abre a página a partir de https://pombus.pt — ': 'Could not load the stops (gtfs/). Open this page from https://pombus.pt — ',

@@ -42,7 +42,7 @@
     { id: 'mapa', label: 'Mapa', href: '/' },
     { id: 'horarios', label: 'Horários', href: '/horarios.html' },
     { id: 'planear', label: 'Planear', href: '/planear.html' },
-    { id: 'favoritas', label: 'Favoritas', href: '/favoritas.html' }
+    { id: 'favoritas', label: 'Paragens', href: '/favoritas.html' }
   ];
 
   var p = location.pathname;
