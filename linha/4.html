@@ -35,10 +35,7 @@
   .back { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #fff; border: 1px solid #e2e4e8; border-radius: 12px; text-decoration: none; color: #1e407f; font-weight: 700; font-size: 14px; box-shadow: 0 1px 3px rgba(30,64,127,.06); }
   .back:hover { background: #f4f7fb; }
   .back:focus-visible { outline: 3px solid #f3cf0a; outline-offset: 2px; }
-  .bar { display: flex; align-items: stretch; gap: 12px; background: #fff; border: 1px solid #e2e4e8; border-radius: 14px; padding: 10px 12px; margin-top: 0; box-shadow: 0 1px 3px rgba(30,64,127,.06); }
-  .barcell { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
-  .barcell.l { flex: 0 1 auto; }
-  .barcell.v { flex: 1 1 55%; }
+  .bar { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid #e2e4e8; border-radius: 14px; padding: 10px 12px; margin-top: 0; box-shadow: 0 1px 3px rgba(30,64,127,.06); }
   .linename { display: flex; align-items: center; gap: 7px; min-width: 0; font-weight: 700; font-size: 14.5px; color: #1e407f; }
   .ltxt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bar .lbl { flex: none; font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: .4px; }
@@ -74,13 +71,8 @@
 <main id="main">
   <a class="back" href="/horarios.html" aria-label="Voltar aos horários">← Horários</a>
   <div class="bar">
-    <div class="barcell l">
-      <span class="linename"><span class="dot" style="background:#FFFF00"></span><span class="ltxt">Linha 4 – Amarela</span></span>
-    </div>
-    <div class="barcell v">
-      <span class="lbl">Viagem</span>
-      <select id="trip" aria-label="Viagem"></select>
-    </div>
+    <span class="linename"><span class="dot" style="background:#FFFF00"></span><span class="ltxt">Linha 4 – Amarela</span></span>
+    <select id="trip" aria-label="Viagem"></select>
   </div>
   <div id="status" role="status"></div>
   <section class="card">
