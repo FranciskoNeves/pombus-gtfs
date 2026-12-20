@@ -32,7 +32,7 @@
   .acinput::placeholder { color: #8a8f98; opacity: 1; }
   .orow .ac { flex: 1; }
   .ac { position: relative; }
-  #para, #hora { margin-top: 10px; }
+  #para { margin-top: 10px; }
   .aclist { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: #fff; color: #222; border-radius: 14px; box-shadow: 0 12px 28px rgba(30,64,127,.28); max-height: min(320px, 42vh); overflow-y: auto; z-index: 30; padding: 6px; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
   .aclist[hidden] { display: none; }
   .acopt { padding: 10px 12px; border-radius: 10px; font-size: 15px; cursor: pointer; }
@@ -92,7 +92,6 @@
         <input type="text" id="para" class="acinput" placeholder="Escolhe o destino" role="combobox" aria-expanded="false" aria-controls="acParaList" aria-autocomplete="list" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Destino">
         <div class="aclist" id="acParaList" role="listbox" aria-label="Sugestões de destino" hidden></div>
       </div>
-      <input type="time" id="hora" aria-label="Hora de partida">
       <div id="status" role="status"></div>
     </form>
   </div>
@@ -370,7 +369,6 @@
   function search() {
     var de = document.getElementById('de').dataset.key;
     var para = document.getElementById('para').dataset.key;
-    var hora = document.getElementById('hora').value;
     var status = document.getElementById('status');
     var resCard = document.getElementById('resCard');
     var res = document.getElementById('res');
@@ -389,16 +387,6 @@
       return;
     }
 
-    var today = serviceToday();
-    var minDep = 0;
-    if (hora) {
-      var hp = hora.split(':');
-      minDep = (+hp[0]) * 3600 + (+hp[1]) * 60;
-    } else if (today) {
-      var now = new Date();
-      minDep = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-    }
-
     var directs = [], leg1s = [];
     model.trips.forEach(function (t) {
       var st = model.stByTrip[t.trip_id] || [];
@@ -414,7 +402,7 @@
       }
       if (i === -1) return;
       if (j !== -1) {
-        if (st[i].dep >= minDep) directs.push({ type: 'd', dep: st[i].dep, arr: st[j].arr, trip: t, oStopId: st[i].stopId, dStopId: st[j].stopId });
+        directs.push({ type: 'd', dep: st[i].dep, arr: st[j].arr, trip: t, oStopId: st[i].stopId, dStopId: st[j].stopId });
         return;
       }
       if (xfers) leg1s.push({ trip: t, dep: st[i].dep, oStopId: st[i].stopId, xfers: xfers });
@@ -441,7 +429,6 @@
     }
     var transfers = [];
     leg1s.forEach(function (l1) {
-      if (l1.dep < minDep) return;
       var best = null;
       for (var xk in l1.xfers) {
         var xf = l1.xfers[xk];
@@ -459,14 +446,11 @@
     });
 
     var all = directs.concat(transfers);
-    // ordenar por hora de chegada: as viagens que chegam mais cedo primeiro
-    all.sort(function (a, b) { return a.arr - b.arr || a.dep - b.dep; });
+    // ordenar por hora de partida
+    all.sort(function (a, b) { return a.dep - b.dep || a.arr - b.arr; });
 
     var from = gO, to = gD;
     var when = 'Dias úteis (segunda a sexta)';
-    if (hora) when += ', a partir das ' + hora;
-    else if (today) when += ', a partir de agora';
-    else when += ' (hoje não há serviço — a mostrar um dia útil completo)';
     var counts;
     if (!transfers.length) counts = directs.length + (directs.length === 1 ? ' viagem direta' : ' viagens diretas');
     else if (!directs.length) counts = transfers.length + (transfers.length === 1 ? ' viagem com troca' : ' viagens com troca');
@@ -476,23 +460,15 @@
 
     if (!all.length) {
       status.textContent = '';
-      res.innerHTML = '<div class="empty">Sem viagens de <strong>' + esc(from.display) + '</strong> para <strong>' + esc(to.display) + '</strong>' +
-        (hora ? ' a partir das ' + hora : '') + ', nem diretas nem com uma troca de linha.<br>Consulta as <a href="paragem/' + from.ids[0] + '.html">próximas partidas de ' + esc(from.display) + '</a>.</div>';
+      res.innerHTML = '<div class="empty">Sem viagens de <strong>' + esc(from.display) + '</strong> para <strong>' + esc(to.display) + '</strong>, nem diretas nem com uma troca de linha.<br>Consulta as <a href="paragem/' + from.ids[0] + '.html">próximas partidas de ' + esc(from.display) + '</a>.</div>';
       return;
     }
     status.textContent = '';
     var frag = document.createDocumentFragment();
-    all.slice(0, 12).forEach(function (r) {
+    all.forEach(function (r) {
       frag.appendChild(renderRow(r, gO, gD));
     });
     res.appendChild(frag);
-    if (all.length > 12) {
-      var more = document.createElement('div');
-      more.className = 'note';
-      more.style.marginTop = '10px';
-      more.textContent = 'Mostradas as 12 primeiras; no total ' + counts + '.';
-      res.appendChild(more);
-    }
   }
 
   function badgeFor(trip) {
@@ -574,8 +550,6 @@
     attachCombo(deIn, document.getElementById('acDeList'));
     attachCombo(paraIn, document.getElementById('acParaList'));
 
-    var now = new Date();
-    document.getElementById('hora').value = qs.get('hora') || (pad2(now.getHours()) + ':' + pad2(now.getMinutes()));
     var de = resolveKey(qs.get('de'));
     var para = resolveKey(qs.get('para'));
     if (de) setFromKey(deIn, de);
@@ -591,7 +565,6 @@
     });
     deIn.addEventListener('change', maybeSearch);
     paraIn.addEventListener('change', maybeSearch);
-    document.getElementById('hora').addEventListener('change', maybeSearch);
     if (deIn.dataset.key && paraIn.dataset.key) search();
   }
 
