@@ -38,6 +38,8 @@
   .acopt { padding: 10px 12px; border-radius: 10px; font-size: 15px; cursor: pointer; }
   .acopt.active { background: #1e407f; color: #fff; }
   .acopt:hover:not(.active) { background: #eef2f9; }
+  .acstar { margin-left: 8px; display: inline-flex; vertical-align: -2px; }
+  .acstar svg { width: 14px; height: 14px; fill: #f3cf0a; stroke: #a8860a; }
   .acempty { padding: 12px; font-size: 14px; color: #666; }
   #swap { flex: none; width: 54px; border: 0; border-radius: 14px; background: #f3cf0a; color: #1e407f; display: flex; align-items: center; justify-content: center; cursor: pointer; }
   #swap:hover { background: #ffd91f; }
@@ -66,9 +68,11 @@
   .stsearch::placeholder { color: #8a8f98; opacity: 1; }
   .stsearch:focus-visible { outline: 3px solid #1e407f; outline-offset: 1px; }
   #stopsCount { margin: 12px 0 0; font-size: 13px; color: #666; }
-  .srow { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-top: 1px solid #eef0f3; }
+  .srow { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-top: 1px solid #eef0f3; cursor: pointer; }
   .srow:first-child { border-top: 0; }
   .srow.isfav { background: #fdf3cf; border-radius: 10px; }
+  .srow:hover { background: #f7f8fa; }
+  .srow.isfav:hover { background: #fdf3cf; }
   .star { flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #b9bfca; }
   .star svg { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
   .star:hover { color: #c79a00; background: #fdf6d8; }
@@ -126,7 +130,7 @@
   </section>
   <section class="card" id="stopsCard">
     <h2 id="stopsTitle">Paragens</h2>
-    <p class="sub" id="stopsSub">Pesquisa pelo nome ou percorre a lista; toca no nome para abrir a página da paragem e na estrela para guardar as favoritas.</p>
+    <p class="sub" id="stopsSub">Pesquisa pelo nome ou percorre a lista; toca numa paragem para abrir a sua página; na estrela para guardar as favoritas.</p>
     <input type="search" id="sq" class="stsearch" placeholder="Ex.: hospital, cardal, escola…" aria-label="Pesquisar paragem por nome" autocomplete="off" autocapitalize="none" spellcheck="false">
     <p id="stopsCount" aria-live="polite"></p>
     <div id="slist"></div>
@@ -227,29 +231,28 @@
       // Grupos de paragens: «X» e «X (volta)» são o mesmo lugar (lados opostos da estrada).
       var groups = buildGroups(stops);
 
-      // linhas que servem cada grupo (chips da lista de paragens)
-      var groupRoutes = {};
+      // lista de paragens individuais (igual à tab Paragens) + linhas que servem cada uma
+      var stopRoutes = {};
       trips.forEach(function (t) {
-        var st = stByTrip[t.trip_id] || [];
-        var seen = {};
-        for (var k = 0; k < st.length; k++) {
-          var gg = groups.groupOfStop[st[k].stopId];
-          if (!gg || seen[gg.key]) continue;
-          seen[gg.key] = true;
-          (groupRoutes[gg.key] = groupRoutes[gg.key] || {})[t.route_id] = true;
-        }
+        (stByTrip[t.trip_id] || []).forEach(function (r) {
+          (stopRoutes[r.stopId] = stopRoutes[r.stopId] || {})[t.route_id] = true;
+        });
       });
-      groups.groups.forEach(function (g) {
-        var rids = Object.keys(groupRoutes[g.key] || {});
+      var stopsList = stops.map(function (s) {
+        var o = { id: s.stop_id, name: s.stop_name };
+        o.nName = norm(o.name);
+        var rids = Object.keys(stopRoutes[o.id] || {});
         rids.sort(function (a, b) {
           var ra = parseFloat((routeById[a] || {}).route_short_name) || 0;
           var rb = parseFloat((routeById[b] || {}).route_short_name) || 0;
           return ra - rb;
         });
-        g.routes = rids.map(function (id) { return routeById[id]; }).filter(function (r) { return r; });
+        o.routes = rids.map(function (id) { return routeById[id]; }).filter(function (r) { return r; });
+        return o;
       });
+      stopsList.sort(function (a, b) { return a.name.localeCompare(b.name, 'pt'); });
 
-      model = { groups: groups.groups, groupByKey: groups.groupByKey, groupOfStop: groups.groupOfStop, stopMap: stopMap, routeById: routeById, trips: trips, stByTrip: stByTrip };
+      model = { groups: groups.groups, groupByKey: groups.groupByKey, groupOfStop: groups.groupOfStop, stopMap: stopMap, routeById: routeById, trips: trips, stByTrip: stByTrip, stopsList: stopsList };
       });
     });
   }
@@ -337,6 +340,14 @@
           var o = document.createElement('div');
           o.className = 'acopt';
           o.textContent = g.display;
+          // estrela a marcar as favoritas (estão em primeiro lugar por serem favoritas)
+          if (groupIsFav(g)) {
+            var st = document.createElement('span');
+            st.className = 'acstar';
+            st.setAttribute('aria-hidden', 'true');
+            st.innerHTML = starSvg();
+            o.appendChild(st);
+          }
           o.id = list.id + '-opt-' + i;
           o.setAttribute('role', 'option');
           o.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') e.preventDefault(); suppressBlur = true; setTimeout(function () { suppressBlur = false; }, 500); });
@@ -622,36 +633,35 @@
     btn.setAttribute('aria-pressed', fav ? 'true' : 'false');
     btn.setAttribute('aria-label', fav ? 'Remover dos favoritos' : 'Adicionar aos favoritos');
   }
-  function toggleFav(g) {
-    var was = groupIsFav(g);
-    g.ids.forEach(function (id) {
-      var i = favIds.indexOf(id);
-      if (i !== -1) favIds.splice(i, 1);
-    });
-    if (!was) favIds.push(g.key);
+  function stopIsFav(s) { return favIds.indexOf(s.id) !== -1; }
+  function toggleFav(id) {
+    var i = favIds.indexOf(id);
+    if (i === -1) favIds.push(id); else favIds.splice(i, 1);
     saveFavs();
     renderStops();
   }
-  function makeStopRow(g) {
+  function makeStopRow(s) {
     var row = document.createElement('div');
-    row.className = 'srow' + (groupIsFav(g) ? ' isfav' : '');
+    row.className = 'srow' + (stopIsFav(s) ? ' isfav' : '');
+    // tocar em qualquer parte da célula abre a página da paragem
+    row.addEventListener('click', function () { location.href = 'paragem/' + s.id + '.html'; });
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'star';
     btn.innerHTML = starSvg();
-    applyStar(btn, groupIsFav(g));
-    btn.addEventListener('click', function () { toggleFav(g); });
+    applyStar(btn, stopIsFav(s));
+    btn.addEventListener('click', function (e) { e.stopPropagation(); toggleFav(s.id); });
     row.appendChild(btn);
     var txt = document.createElement('div');
     txt.className = 'stxt';
     var a = document.createElement('a');
     a.className = 'sname';
-    a.href = 'paragem/' + g.key + '.html';
-    a.textContent = g.display;
+    a.href = 'paragem/' + s.id + '.html';
+    a.textContent = s.name;
     txt.appendChild(a);
     var chips = document.createElement('div');
     chips.className = 'chips';
-    (g.routes || []).forEach(function (rt) {
+    (s.routes || []).forEach(function (rt) {
       var c = document.createElement('a');
       c.className = 'chip';
       c.href = LINE_FILE[rt.route_id] || 'horarios.html';
@@ -659,6 +669,7 @@
       c.style.color = rt.route_text_color ? '#' + rt.route_text_color : '#ffffff';
       c.textContent = rt.route_short_name || rt.route_id;
       c.setAttribute('aria-label', 'ver linha ' + c.textContent);
+      c.addEventListener('click', function (e) { e.stopPropagation(); });
       chips.appendChild(c);
     });
     txt.appendChild(chips);
@@ -669,8 +680,8 @@
     var slist = document.getElementById('slist');
     var countEl = document.getElementById('stopsCount');
     slist.innerHTML = '';
-    var shown = model.groups.filter(function (g) {
-      for (var i = 0; i < favToks.length; i++) if (g.nName.indexOf(favToks[i]) === -1) return false;
+    var shown = model.stopsList.filter(function (s) {
+      for (var i = 0; i < favToks.length; i++) if (s.nName.indexOf(favToks[i]) === -1) return false;
       return true;
     });
     countEl.textContent = shown.length + (shown.length === 1 ? ' paragem' : ' paragens');
@@ -681,9 +692,9 @@
       slist.appendChild(p);
       return;
     }
-    var favs = shown.filter(groupIsFav), rest = shown.filter(function (g) { return !groupIsFav(g); });
+    var favs = shown.filter(stopIsFav), rest = shown.filter(function (s) { return !stopIsFav(s); });
     var frag = document.createDocumentFragment();
-    favs.concat(rest).forEach(function (g) { frag.appendChild(makeStopRow(g)); });
+    favs.concat(rest).forEach(function (s) { frag.appendChild(makeStopRow(s)); });
     slist.appendChild(frag);
   }
 
