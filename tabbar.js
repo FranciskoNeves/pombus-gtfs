@@ -46,7 +46,7 @@
   var p = location.pathname;
   var active = 'mapa';
   if (/(^|\/)planear\.html$/.test(p)) active = 'planear';
-  else if (/(^|\/)(horarios\.html|paragens\.html|linha-[^/]*\.html|paragem\/[^/]*\.html)$/.test(p)) active = 'horarios';
+  else if (/(^|\/)(horarios\.html|paragens\.html|linha-[^/]*\.html|linha\/[^/]*\.html|paragem\/[^/]*\.html)$/.test(p)) active = 'horarios';
 
   var nav = document.createElement('nav');
   nav.id = 'tabbar';
