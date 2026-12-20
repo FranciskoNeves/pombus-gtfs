@@ -35,20 +35,17 @@
   var ICONS = {
     mapa: icon('<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14"/><path d="M15 6v14"/>'),
     horarios: icon('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
-    planear: icon('<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>'),
-    favoritas: icon('<path d="M12 3.6l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z"/>')
+    planear: icon('<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>')
   };
   var TABS = [
     { id: 'planear', label: 'Planear', href: '/planear.html' },
     { id: 'horarios', label: 'Horários', href: '/horarios.html' },
-    { id: 'mapa', label: 'Mapa', href: '/mapa.html' },
-    { id: 'favoritas', label: 'Paragens', href: '/favoritas.html' }
+    { id: 'mapa', label: 'Mapa', href: '/mapa.html' }
   ];
 
   var p = location.pathname;
   var active = 'mapa';
   if (/(^|\/)planear\.html$/.test(p)) active = 'planear';
-  else if (/(^|\/)favoritas\.html$/.test(p)) active = 'favoritas';
   else if (/(^|\/)(horarios\.html|paragens\.html|linha-[^/]*\.html|paragem\/[^/]*\.html)$/.test(p)) active = 'horarios';
 
   var nav = document.createElement('nav');

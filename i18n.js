@@ -158,6 +158,7 @@
     'As favoritas ficam guardadas neste dispositivo (browser); não é preciso conta.': 'Favourites are saved on this device (browser); no account needed.',
     'Pesquisa pelo nome ou percorre a lista; toca no nome para abrir a página da paragem e na estrela para guardar as favoritas.': 'Search by name or browse the list; tap a name to open the stop page and the star to save favourites.',
     'Pesquisar paragem por nome': 'Search for a stop by name',
+    'Pesquisa as paragens e seleciona as tuas favoritas.': 'Search for stops and select your favourites.',
     'Pesquisa pelo nome ou percorre a lista; toca numa paragem para abrir a sua página; na estrela para guardar as favoritas.': 'Search by name or browse the list; tap a stop to open its page; tap the star to save favourites.',
     'ver linha': 'view line', 'paragem origem': 'origin stop', 'paragem destino': 'destination stop',
     'Dias úteis (segunda a sexta)': 'Weekdays (Monday to Friday)',

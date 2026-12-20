@@ -28,7 +28,11 @@
   .band .sub { margin: 10px 0 0; font-size: 14px; color: rgba(255,255,255,.82); line-height: 1.55; }
   form { margin-top: 20px; }
   .orow { display: flex; gap: 10px; }
-  input[type=time], .acinput { width: 100%; padding: 14px 44px 14px 16px; border: 0; border-radius: 14px; background: #fff; font: inherit; font-size: 16px; color: #222; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231e407f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+  input[type=time], .acinput { width: 100%; padding: 14px 44px 14px 16px; border: 0; border-radius: 14px; background: #fff; font: inherit; font-size: 16px; color: #222; appearance: none; -webkit-appearance: none; }
+  .acarrow { position: absolute; right: 0; top: 0; bottom: 0; width: 44px; padding: 0; border: 0; background: transparent; border-radius: 0 14px 14px 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .acarrow svg { transition: transform .15s ease; }
+  .acarrow.open svg { transform: rotate(180deg); }
+  @media (prefers-reduced-motion: reduce) { .acarrow svg { transition: none; } }
   .acinput::placeholder { color: #8a8f98; opacity: 1; }
   .orow .ac { flex: 1; }
   .ac { position: relative; }
@@ -38,7 +42,7 @@
   .acopt { padding: 10px 12px; border-radius: 10px; font-size: 15px; cursor: pointer; }
   .acopt.active { background: #1e407f; color: #fff; }
   .acopt:hover:not(.active) { background: #eef2f9; }
-  .acstar { margin-left: 8px; display: inline-flex; vertical-align: -2px; }
+  .acstar { margin-right: 6px; display: inline-flex; vertical-align: -2px; }
   .acstar svg { width: 14px; height: 14px; fill: #f3cf0a; stroke: #a8860a; }
   .acempty { padding: 12px; font-size: 14px; color: #666; }
   #swap { flex: none; width: 54px; border: 0; border-radius: 14px; background: #f3cf0a; color: #1e407f; display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -110,12 +114,14 @@
       <div class="orow">
         <div class="ac">
           <input type="text" id="de" class="acinput" placeholder="Escolhe a origem" role="combobox" aria-expanded="false" aria-controls="acDeList" aria-autocomplete="list" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Origem">
+          <button type="button" class="acarrow" id="acDeArrow" aria-hidden="true" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#1e407f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></button>
           <div class="aclist" id="acDeList" role="listbox" aria-label="Sugestões de origem" hidden></div>
         </div>
         <button type="button" id="swap" title="Trocar origem e destino" aria-label="Trocar origem e destino"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1e407f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V5"/><path d="M3 9l4-4 4 4"/><path d="M17 4v15"/><path d="M13 15l4 4 4-4"/></svg></button>
       </div>
       <div class="ac">
         <input type="text" id="para" class="acinput" placeholder="Escolhe o destino" role="combobox" aria-expanded="false" aria-controls="acParaList" aria-autocomplete="list" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Destino">
+        <button type="button" class="acarrow" id="acParaArrow" aria-hidden="true" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#1e407f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="aclist" id="acParaList" role="listbox" aria-label="Sugestões de destino" hidden></div>
       </div>
       <div id="status" role="status"></div>
@@ -130,7 +136,7 @@
   </section>
   <section class="card" id="stopsCard">
     <h2 id="stopsTitle">Paragens</h2>
-    <p class="sub" id="stopsSub">Pesquisa pelo nome ou percorre a lista; toca numa paragem para abrir a sua página; na estrela para guardar as favoritas.</p>
+    <p class="sub" id="stopsSub">Pesquisa as paragens e seleciona as tuas favoritas.</p>
     <input type="search" id="sq" class="stsearch" placeholder="Ex.: hospital, cardal, escola…" aria-label="Pesquisar paragem por nome" autocomplete="off" autocapitalize="none" spellcheck="false">
     <p id="stopsCount" aria-live="polite"></p>
     <div id="slist"></div>
@@ -307,7 +313,7 @@
   function closeOthers(except) {
     combos.forEach(function (c) { if (c.input !== except) c.close(); });
   }
-  function attachCombo(input, list) {
+  function attachCombo(input, list, arrow) {
     var combo = { input: input, close: close };
     var activeIdx = -1;
     var suppressBlur = false;
@@ -330,6 +336,7 @@
     function render() {
       opts = filterGroups(input.value);
       list.innerHTML = '';
+      if (arrow) arrow.classList.add('open');
       if (!opts.length) {
         var d = document.createElement('div');
         d.className = 'acempty';
@@ -339,8 +346,7 @@
         opts.forEach(function (g, i) {
           var o = document.createElement('div');
           o.className = 'acopt';
-          o.textContent = g.display;
-          // estrela a marcar as favoritas (estão em primeiro lugar por serem favoritas)
+          // estrela no início a marcar as favoritas (estão em primeiro lugar por serem favoritas)
           if (groupIsFav(g)) {
             var st = document.createElement('span');
             st.className = 'acstar';
@@ -348,6 +354,7 @@
             st.innerHTML = starSvg();
             o.appendChild(st);
           }
+          o.appendChild(document.createTextNode(g.display));
           o.id = list.id + '-opt-' + i;
           o.setAttribute('role', 'option');
           o.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') e.preventDefault(); suppressBlur = true; setTimeout(function () { suppressBlur = false; }, 500); });
@@ -362,6 +369,7 @@
     }
     function close() {
       list.hidden = true;
+      if (arrow) arrow.classList.remove('open');
       input.setAttribute('aria-expanded', 'false');
       input.removeAttribute('aria-activedescendant');
       activeIdx = -1;
@@ -421,6 +429,14 @@
         maybeSearch();
       }, 120);
     });
+    // seta: abre/fecha as sugestões (permite sair sem selecionar nada)
+    if (arrow) {
+      arrow.addEventListener('pointerdown', function (e) { e.preventDefault(); suppressBlur = true; setTimeout(function () { suppressBlur = false; }, 500); });
+      arrow.addEventListener('click', function () {
+        if (list.hidden) { closeOthers(input); render(); input.focus(); try { input.select(); } catch (err) {} }
+        else close();
+      });
+    }
     combos.push(combo);
     return combo;
   }
@@ -702,8 +718,8 @@
     var qs = new URLSearchParams(location.search);
     var deIn = document.getElementById('de');
     var paraIn = document.getElementById('para');
-    attachCombo(deIn, document.getElementById('acDeList'));
-    attachCombo(paraIn, document.getElementById('acParaList'));
+    attachCombo(deIn, document.getElementById('acDeList'), document.getElementById('acDeArrow'));
+    attachCombo(paraIn, document.getElementById('acParaList'), document.getElementById('acParaArrow'));
 
     var de = resolveKey(qs.get('de'));
     var para = resolveKey(qs.get('para'));
