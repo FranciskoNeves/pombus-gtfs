@@ -62,11 +62,33 @@
   .empty strong { color: #1e407f; }
   .note { font-size: 13px; color: #666; line-height: 1.6; margin-top: 14px; }
   .note a { color: #1e407f; font-weight: 600; }
+  .stsearch { width: 100%; padding: 12px 14px; border: 1px solid #e2e4e8; border-radius: 12px; background: #f7f8fa; font: inherit; font-size: 15px; color: #222; }
+  .stsearch::placeholder { color: #8a8f98; opacity: 1; }
+  .stsearch:focus-visible { outline: 3px solid #1e407f; outline-offset: 1px; }
+  #stopsCount { margin: 12px 0 0; font-size: 13px; color: #666; }
+  .srow { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-top: 1px solid #eef0f3; }
+  .srow:first-child { border-top: 0; }
+  .srow.isfav { background: #fdf3cf; border-radius: 10px; }
+  .star { flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #b9bfca; }
+  .star svg { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+  .star:hover { color: #c79a00; background: #fdf6d8; }
+  .star[aria-pressed="true"] { color: #a8860a; }
+  .star[aria-pressed="true"] svg { fill: #f3cf0a; }
+  .star:focus-visible { outline: 3px solid #1e407f; outline-offset: 1px; }
+  .stxt { flex: 1; min-width: 0; }
+  .sname { font-size: 15.5px; font-weight: 600; color: #1e407f; text-decoration: none; }
+  .sname:hover { text-decoration: underline; }
+  .sname:focus-visible { outline: 3px solid #1e407f; outline-offset: 2px; border-radius: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .chip { min-width: 30px; height: 20px; padding: 0 6px; border-radius: 6px; font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(0,0,0,.12); text-decoration: none; }
+  .chip:focus-visible { outline: 2px solid #1e407f; outline-offset: 1px; }
+  .noresults { padding: 14px 8px 6px; margin: 0; font-size: 14px; color: #666; line-height: 1.6; }
   footer { max-width: 760px; margin: 0 auto; padding: 0 16px 24px; font-size: 13px; color: #666; line-height: 1.7; }
   footer a { color: #1e407f; }
   @media (pointer: coarse) {
     input[type=time], .acinput { padding: 16px 44px 16px 16px; }
     .rrow { padding: 14px 4px; }
+    .srow { padding: 10px 4px; }
   }
   .skip { position: absolute; left: -9999px; }
   .skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; border: 2px solid #1e407f; border-radius: 6px; z-index: 10; }
@@ -101,6 +123,13 @@
     <h2 id="resTitle">Próximas viagens</h2>
     <p class="sub" id="resSub" aria-live="polite"></p>
     <div id="res"></div>
+  </section>
+  <section class="card" id="stopsCard">
+    <h2 id="stopsTitle">Paragens</h2>
+    <p class="sub" id="stopsSub">Pesquisa pelo nome ou percorre a lista; toca no nome para abrir a página da paragem e na estrela para guardar as favoritas.</p>
+    <input type="search" id="sq" class="stsearch" placeholder="Ex.: hospital, cardal, escola…" aria-label="Pesquisar paragem por nome" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <p id="stopsCount" aria-live="polite"></p>
+    <div id="slist"></div>
   </section>
 
 </main>
@@ -198,6 +227,28 @@
       // Grupos de paragens: «X» e «X (volta)» são o mesmo lugar (lados opostos da estrada).
       var groups = buildGroups(stops);
 
+      // linhas que servem cada grupo (chips da lista de paragens)
+      var groupRoutes = {};
+      trips.forEach(function (t) {
+        var st = stByTrip[t.trip_id] || [];
+        var seen = {};
+        for (var k = 0; k < st.length; k++) {
+          var gg = groups.groupOfStop[st[k].stopId];
+          if (!gg || seen[gg.key]) continue;
+          seen[gg.key] = true;
+          (groupRoutes[gg.key] = groupRoutes[gg.key] || {})[t.route_id] = true;
+        }
+      });
+      groups.groups.forEach(function (g) {
+        var rids = Object.keys(groupRoutes[g.key] || {});
+        rids.sort(function (a, b) {
+          var ra = parseFloat((routeById[a] || {}).route_short_name) || 0;
+          var rb = parseFloat((routeById[b] || {}).route_short_name) || 0;
+          return ra - rb;
+        });
+        g.routes = rids.map(function (id) { return routeById[id]; }).filter(function (r) { return r; });
+      });
+
       model = { groups: groups.groups, groupByKey: groups.groupByKey, groupOfStop: groups.groupOfStop, stopMap: stopMap, routeById: routeById, trips: trips, stByTrip: stByTrip };
       });
     });
@@ -261,15 +312,17 @@
 
     function filterGroups(q) {
       var nq = norm(q);
-      if (!nq) return model.groups.slice();
-      var toks = nq.split(' ');
-      var starts = [], contains = [];
+      var toks = nq ? nq.split(' ') : [];
+      var favStarts = [], favContains = [], starts = [], contains = [];
       model.groups.forEach(function (g) {
         var nn = g.nName;
         for (var i = 0; i < toks.length; i++) if (nn.indexOf(toks[i]) === -1) return;
-        if (nn.indexOf(toks[0]) === 0) starts.push(g); else contains.push(g);
+        var fav = groupIsFav(g);
+        if (nn.indexOf(toks[0]) === 0) { if (fav) favStarts.push(g); else starts.push(g); }
+        else { if (fav) favContains.push(g); else contains.push(g); }
       });
-      return starts.concat(contains);
+      // as favoritas ficam sempre em primeiro lugar nas sugestões
+      return favStarts.concat(favContains, starts, contains);
     }
     function render() {
       opts = filterGroups(input.value);
@@ -543,6 +596,97 @@
     return g ? g.key : '';
   }
 
+  // ---- paragens favoritas (partilha o armazenamento da tab Paragens) ----
+  var LS = 'pombus-favs';
+  var favIds = [];
+  function loadFavs() {
+    try {
+      var a = JSON.parse(localStorage.getItem(LS) || '[]');
+      if (Object.prototype.toString.call(a) === '[object Array]') {
+        favIds = a.filter(function (x) { return typeof x === 'string'; });
+      }
+    } catch (e) {}
+  }
+  function saveFavs() { try { localStorage.setItem(LS, JSON.stringify(favIds)); } catch (e) {} }
+  function groupIsFav(g) {
+    for (var i = 0; i < g.ids.length; i++) if (favIds.indexOf(g.ids[i]) !== -1) return true;
+    return false;
+  }
+
+  // ---- lista de paragens por baixo dos resultados ----
+  var favToks = [];
+  function starSvg() {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z"/></svg>';
+  }
+  function applyStar(btn, fav) {
+    btn.setAttribute('aria-pressed', fav ? 'true' : 'false');
+    btn.setAttribute('aria-label', fav ? 'Remover dos favoritos' : 'Adicionar aos favoritos');
+  }
+  function toggleFav(g) {
+    var was = groupIsFav(g);
+    g.ids.forEach(function (id) {
+      var i = favIds.indexOf(id);
+      if (i !== -1) favIds.splice(i, 1);
+    });
+    if (!was) favIds.push(g.key);
+    saveFavs();
+    renderStops();
+  }
+  function makeStopRow(g) {
+    var row = document.createElement('div');
+    row.className = 'srow' + (groupIsFav(g) ? ' isfav' : '');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'star';
+    btn.innerHTML = starSvg();
+    applyStar(btn, groupIsFav(g));
+    btn.addEventListener('click', function () { toggleFav(g); });
+    row.appendChild(btn);
+    var txt = document.createElement('div');
+    txt.className = 'stxt';
+    var a = document.createElement('a');
+    a.className = 'sname';
+    a.href = 'paragem/' + g.key + '.html';
+    a.textContent = g.display;
+    txt.appendChild(a);
+    var chips = document.createElement('div');
+    chips.className = 'chips';
+    (g.routes || []).forEach(function (rt) {
+      var c = document.createElement('a');
+      c.className = 'chip';
+      c.href = LINE_FILE[rt.route_id] || 'horarios.html';
+      c.style.background = rt.route_color ? '#' + rt.route_color : '#1e407f';
+      c.style.color = rt.route_text_color ? '#' + rt.route_text_color : '#ffffff';
+      c.textContent = rt.route_short_name || rt.route_id;
+      c.setAttribute('aria-label', 'ver linha ' + c.textContent);
+      chips.appendChild(c);
+    });
+    txt.appendChild(chips);
+    row.appendChild(txt);
+    return row;
+  }
+  function renderStops() {
+    var slist = document.getElementById('slist');
+    var countEl = document.getElementById('stopsCount');
+    slist.innerHTML = '';
+    var shown = model.groups.filter(function (g) {
+      for (var i = 0; i < favToks.length; i++) if (g.nName.indexOf(favToks[i]) === -1) return false;
+      return true;
+    });
+    countEl.textContent = shown.length + (shown.length === 1 ? ' paragem' : ' paragens');
+    if (!shown.length) {
+      var p = document.createElement('p');
+      p.className = 'noresults';
+      p.textContent = 'Sem paragens com esse nome.';
+      slist.appendChild(p);
+      return;
+    }
+    var favs = shown.filter(groupIsFav), rest = shown.filter(function (g) { return !groupIsFav(g); });
+    var frag = document.createDocumentFragment();
+    favs.concat(rest).forEach(function (g) { frag.appendChild(makeStopRow(g)); });
+    slist.appendChild(frag);
+  }
+
   function init() {
     var qs = new URLSearchParams(location.search);
     var deIn = document.getElementById('de');
@@ -566,6 +710,14 @@
     deIn.addEventListener('change', maybeSearch);
     paraIn.addEventListener('change', maybeSearch);
     if (deIn.dataset.key && paraIn.dataset.key) search();
+
+    loadFavs();
+    renderStops();
+    document.getElementById('sq').addEventListener('input', function () {
+      var nq = norm(this.value);
+      favToks = nq ? nq.split(' ') : [];
+      renderStops();
+    });
   }
 
   var status = document.getElementById('status');

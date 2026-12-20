@@ -156,6 +156,8 @@
     'Adicionar aos favoritos': 'Add to favourites',
     'Remover dos favoritos': 'Remove from favourites',
     'As favoritas ficam guardadas neste dispositivo (browser); não é preciso conta.': 'Favourites are saved on this device (browser); no account needed.',
+    'Pesquisa pelo nome ou percorre a lista; toca no nome para abrir a página da paragem e na estrela para guardar as favoritas.': 'Search by name or browse the list; tap a name to open the stop page and the star to save favourites.',
+    'Pesquisar paragem por nome': 'Search for a stop by name',
     'ver linha': 'view line', 'paragem origem': 'origin stop', 'paragem destino': 'destination stop',
     'Dias úteis (segunda a sexta)': 'Weekdays (Monday to Friday)',
     ', a partir de agora': ', from now',
