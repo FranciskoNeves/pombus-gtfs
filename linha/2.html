@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horários da Linha 2 – Vermelha — Pombus (Pombal)</title>
+<meta name="description" content="Horários da Linha 2 – Vermelha do Pombus (Pombal): escolhe a viagem e vê o traçado no mapa e o horário de todas as paragens (Barrocal – Largo do Cardal – Fonte Nova). Dias úteis (segunda a sexta), exceto feriados.">
+<link rel="canonical" href="https://pombus.pt/linha/2.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Horários da Linha 2 – Vermelha — Pombus (Pombal)">
+<meta property="og:description" content="Escolhe a viagem e vê o traçado no mapa e o horário de todas as paragens da Linha 2 – Vermelha, em dias úteis.">
+<meta property="og:url" content="https://pombus.pt/linha/2.html">
+<meta property="og:locale" content="pt_PT">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Horários da Linha 2 – Vermelha — Pombus (Pombal)","url":"https://pombus.pt/linha/2.html","inLanguage":"pt-PT","isPartOf":{"@type":"WebSite","name":"Pombus — Horários e Mapa (Pombal)","url":"https://pombus.pt/"}}
+</script>
+<link rel="stylesheet" href="/assets/leaflet2/leaflet.css?v=20261217">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #222; background: #f7f8fa; padding-bottom: 112px; }
+  .band { background: #1e407f; color: #fff; padding: 18px 16px 16px; }
+  .band .inner { max-width: 760px; margin: 0 auto; }
+  .band .logo { display: block; height: 38px; width: auto; margin: 0 0 10px; }
+  .band .logo img { display: block; height: 38px; width: auto; }
+  .band .logo:focus-visible { outline: 3px solid #f3cf0a; outline-offset: 2px; }
+  .band h1 { margin: 0; font-size: 22px; letter-spacing: .2px; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .band h1 .dot { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); }
+  .band p { margin: 8px 0 0; font-size: 13px; color: rgba(255,255,255,.85); line-height: 1.5; }
+  main { max-width: 760px; margin: 0 auto; padding: 14px 16px 40px; }
+  .mapcard { position: relative; height: min(52vh, 420px); background: #fff; border: 1px solid #e2e4e8; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 3px rgba(30,64,127,.06); }
+  #map { position: absolute; inset: 0; }
+  .leaflet-popup-content { font-size: 13px; line-height: 1.5; }
+  .leaflet-popup-content .pt { font-variant-numeric: tabular-nums; font-weight: 700; color: #1e407f; }
+  .leaflet-popup-content a { color: #1e407f; }
+  .bar { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #e2e4e8; border-radius: 14px; padding: 10px 12px; margin-top: 12px; box-shadow: 0 1px 3px rgba(30,64,127,.06); }
+  .bar .lbl { flex: none; font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: .4px; }
+  select { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid #ccc; border-radius: 10px; background: #fff; font: inherit; font-size: 15px; color: #222; }
+  select:focus-visible { outline: 3px solid #f3cf0a; outline-offset: 1px; }
+  #status { margin: 12px 0 0; min-height: 18px; font-size: 13.5px; color: #666; }
+  #status.err { color: #b00020; }
+  .card { background: #fff; border: 1px solid #e2e4e8; border-radius: 16px; padding: 16px; margin-top: 12px; box-shadow: 0 1px 3px rgba(30,64,127,.06); }
+  .card h2 { margin: 0 0 4px; font-size: 16px; }
+  .card .sub { margin: 0 0 10px; font-size: 13px; color: #666; }
+  .hrow { display: flex; gap: 10px; padding: 9px 6px; border-top: 1px solid #eef0f3; cursor: pointer; font-size: 14px; }
+  .hrow:first-of-type { border-top: 0; }
+  .hrow:hover { background: #f4f7fb; }
+  .hrow.active { background: #e7f0fa; }
+  .ht { flex: none; font-variant-numeric: tabular-nums; color: #1e407f; font-weight: 700; white-space: nowrap; }
+  .hn { color: #333; overflow: hidden; text-overflow: ellipsis; }
+  footer { max-width: 760px; margin: 0 auto; padding: 0 16px 24px; font-size: 13px; color: #666; line-height: 1.7; }
+  footer a { color: #1e407f; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; border: 2px solid #1e407f; border-radius: 6px; z-index: 10; }
+  @media (pointer: coarse) { .hrow { padding: 12px 6px; } select { padding: 10px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<div class="band">
+  <div class="inner">
+    <a class="logo" href="/" aria-label="Pombus — página inicial"><img src="/logo-branco.svg" alt="" width="104" height="38"></a>
+    <h1><span class="dot" style="background:#FF0000"></span>Linha 2 – Vermelha</h1>
+    <p>Escolhe a viagem para ver o traçado no mapa e o horário de todas as paragens. Dias úteis (segunda a sexta), exceto feriados.</p>
+  </div>
+</div>
+<main id="main">
+  <div class="mapcard"><div id="map" role="application" aria-label="Mapa do traçado da viagem"></div></div>
+  <div class="bar">
+    <span class="lbl">Viagem</span>
+    <select id="trip" aria-label="Viagem"></select>
+  </div>
+  <div id="status" role="status"></div>
+  <section class="card">
+    <h2>Horário da viagem</h2>
+    <p class="sub">Toca numa paragem para a ver no mapa.</p>
+    <div id="horario"></div>
+  </section>
+</main>
+<footer>
+  Horários oficiais publicados pela Câmara Municipal de Pombal (ano letivo 2026/2027). Este site não tem ligação oficial com a Câmara nem com a marca Pombus.
+</footer>
+<script src="/assets/leaflet2/leaflet-global.js?v=20261217"></script>
+<script src="/tabbar.js" defer></script>
+<script src="/i18n.js" defer></script>
+<script>
+'use strict';
+(function () {
+  var ROUTE_ID = 'L2';
+
+  function parseCSV(text) {
+    var rows = [], row = [], field = '', inQ = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (inQ) {
+        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else inQ = false; }
+        else field += c;
+      } else if (c === '"') inQ = true;
+      else if (c === ',') { row.push(field); field = ''; }
+      else if (c === '\n') { row.push(field); field = ''; rows.push(row); row = []; }
+      else if (c !== '\r') field += c;
+    }
+    if (field !== '' || row.length !== 0) { row.push(field); rows.push(row); }
+    while (rows.length && rows[rows.length - 1].join('') === '') rows.pop();
+    return rows;
+  }
+  function csvObjects(text) {
+    var rows = parseCSV(text);
+    if (!rows.length) return [];
+    var head = rows[0];
+    return rows.slice(1).map(function (r) {
+      var o = {};
+      for (var i = 0; i < head.length; i++) o[head[i]] = r[i] !== undefined ? r[i] : '';
+      return o;
+    });
+  }
+  function toSec(t) {
+    if (!t) return 0;
+    var p = String(t).split(':').map(Number);
+    return (p[0] || 0) * 3600 + (p[1] || 0) * 60 + (p[2] || 0);
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function hhmm(sec) { return pad2(Math.floor(sec / 3600) % 24) + ':' + pad2(Math.floor(sec / 60) % 60); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  var model = null, map = null, layerShape = null, layerStops = null, markers = [];
+  var FEEDV = '';
+
+  function load() {
+    // feed_info.txt sempre fresco; os restantes cacheados com ?v=<feed_version>
+    return fetch('gtfs/feed_info.txt', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('feed_info.txt (HTTP ' + r.status + ')');
+      return r.text();
+    }).then(function (infoText) {
+      var v = String((csvObjects(infoText)[0] || {}).feed_version || '0').replace(/[^A-Za-z0-9_.-]/g, '');
+      FEEDV = v;
+      var reqs = ['stops.txt', 'trips.txt', 'routes.txt', 'stop_times.txt'].map(function (n) {
+        return fetch('gtfs/' + n + '?v=' + v).then(function (r) {
+          if (!r.ok) throw new Error(n + ' (HTTP ' + r.status + ')');
+          return r.text().then(function (t) { return [n, t]; });
+        });
+      });
+      // traçados da linha; sem traçados a página continua funcional
+      reqs.push(fetch('gtfs/shapes/' + encodeURIComponent(ROUTE_ID) + '.txt?v=' + v)
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (t) { return ['shapes.txt', t]; })
+        .catch(function () { return ['shapes.txt', '']; }));
+      return Promise.all(reqs).then(function (pairs) {
+        var files = { 'feed_info.txt': infoText };
+        pairs.forEach(function (p) { files[p[0]] = p[1]; });
+        return files;
+      });
+    });
+  }
+
+  function buildModel(files) {
+    var routes = csvObjects(files['routes.txt'] || '');
+    var stops = csvObjects(files['stops.txt'] || '');
+    var trips = csvObjects(files['trips.txt'] || '');
+    var stopTimes = csvObjects(files['stop_times.txt'] || '');
+
+    var shapesTmp = {};
+    csvObjects(files['shapes.txt'] || '').forEach(function (r) {
+      var id = r.shape_id;
+      if (!shapesTmp[id]) shapesTmp[id] = [];
+      shapesTmp[id].push({ seq: +r.shape_pt_sequence, lat: +r.shape_pt_lat, lon: +r.shape_pt_lon });
+    });
+    var shapes = {};
+    for (var id in shapesTmp) {
+      shapesTmp[id].sort(function (a, b) { return a.seq - b.seq; });
+      shapes[id] = shapesTmp[id].map(function (p) { return [p.lat, p.lon]; });
+    }
+
+    var stopMap = {}, tripsById = {}, stByTrip = {}, routeById = {};
+    stops.forEach(function (s) { stopMap[s.stop_id] = { id: s.stop_id, name: s.stop_name, lat: +s.stop_lat, lon: +s.stop_lon }; });
+    trips.forEach(function (t) { tripsById[t.trip_id] = t; });
+    stopTimes.forEach(function (r) {
+      if (!stByTrip[r.trip_id]) stByTrip[r.trip_id] = [];
+      stByTrip[r.trip_id].push({ stopId: r.stop_id, arr: toSec(r.arrival_time), dep: toSec(r.departure_time), seq: +r.stop_sequence });
+    });
+    for (var tid in stByTrip) stByTrip[tid].sort(function (a, b) { return a.seq - b.seq; });
+    routes.forEach(function (r) { routeById[r.route_id] = r; });
+
+    return { stopMap: stopMap, tripsById: tripsById, stByTrip: stByTrip, routeById: routeById, shapes: shapes };
+  }
+
+  function routeColor() {
+    var r = model.routeById[ROUTE_ID] || {};
+    return r.route_color ? '#' + r.route_color : '#1e407f';
+  }
+
+  function buildMap() {
+    map = new L.Map('map', { preferCanvas: true }).setView([39.9159, -8.6283], 14);
+    new L.TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18, detectRetina: true,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    layerShape = new L.LayerGroup().addTo(map);
+    layerStops = new L.LayerGroup().addTo(map);
+  }
+
+  function popupHtml(sm, t) {
+    return '<strong>' + esc(sm.name) + '</strong><br><span class="pt">' + t + '</span><br>' +
+      '<a href="/paragem/' + sm.id + '.html">Horários e próximas partidas desta paragem →</a>';
+  }
+
+  function buildTripSelect() {
+    var sel = document.getElementById('trip');
+    sel.innerHTML = '';
+    var ordered = Object.keys(model.tripsById).map(function (id) { return model.tripsById[id]; })
+      .filter(function (t) { return t.route_id === ROUTE_ID; })
+      .sort(function (a, b) {
+        var ta = model.stByTrip[a.trip_id], tb = model.stByTrip[b.trip_id];
+        var da = ta && ta.length ? ta[0].dep : 0, db = tb && tb.length ? tb[0].dep : 0;
+        return da - db;
+      });
+    ordered.forEach(function (t) {
+      var st = model.stByTrip[t.trip_id] || [];
+      var o = document.createElement('option');
+      o.value = t.trip_id;
+      o.textContent = st.length ? hhmm(st[0].dep) : t.trip_id;
+      sel.appendChild(o);
+    });
+    return ordered;
+  }
+
+  function selectTrip(tripId) {
+    var trip = model.tripsById[tripId];
+    var sts = model.stByTrip[tripId] || [];
+    var shape = (trip && model.shapes[trip.shape_id]) || [];
+
+    layerShape.clearLayers();
+    layerStops.clearLayers();
+    markers = [];
+    if (shape.length) new L.Polyline(shape, { color: routeColor(), weight: 5, opacity: 0.85 }).addTo(layerShape);
+    sts.forEach(function (st) {
+      var sm = model.stopMap[st.stopId];
+      if (!sm) return;
+      var t = hhmm(st.dep) + (st.arr !== st.dep ? '–' + hhmm(st.arr) : '');
+      var mk = new L.CircleMarker([sm.lat, sm.lon], { radius: 6, color: routeColor(), weight: 2, fillColor: '#ffffff', fillOpacity: 1 })
+        .bindTooltip(t + ' · ' + esc(sm.name), { direction: 'top' })
+        .bindPopup(popupHtml(sm, t))
+        .addTo(layerStops);
+      markers.push(mk);
+    });
+
+    var hor = document.getElementById('horario');
+    hor.innerHTML = '';
+    var rows = [];
+    sts.forEach(function (st, i) {
+      var sm = model.stopMap[st.stopId];
+      if (!sm) return;
+      var row = document.createElement('div');
+      row.className = 'hrow';
+      rows.push(row);
+      var t = hhmm(st.dep) + (st.arr !== st.dep ? '–' + hhmm(st.arr) : '');
+      row.innerHTML = '<span class="ht">' + t + '</span><span class="hn">' + esc(sm.name) + '</span>';
+      row.addEventListener('click', function () {
+        rows.forEach(function (r) { r.classList.remove('active'); });
+        row.classList.add('active');
+        map.panTo([sm.lat, sm.lon]);
+        if (markers[i]) markers[i].openPopup();
+      });
+      hor.appendChild(row);
+    });
+
+    if (shape.length) {
+      map.fitBounds(new L.LatLngBounds(shape), { padding: [16, 16], maxZoom: 16 });
+    } else if (markers.length) {
+      var pts = sts.map(function (st) { var s = model.stopMap[st.stopId]; return s ? [s.lat, s.lon] : null; }).filter(Boolean);
+      if (pts.length === 1) map.setView(pts[0], 15);
+      else map.fitBounds(new L.LatLngBounds(pts), { padding: [24, 24], maxZoom: 16 });
+    }
+  }
+
+  function init() {
+    var status = document.getElementById('status');
+    status.textContent = 'A carregar os horários…';
+    load().then(function (files) {
+      model = buildModel(files);
+      buildMap();
+      var ordered = buildTripSelect();
+      status.textContent = '';
+      var sel = document.getElementById('trip');
+      var qs = new URLSearchParams(location.search);
+      var want = qs.get('viagem');
+      if (want && model.tripsById[want] && model.tripsById[want].route_id === ROUTE_ID) sel.value = want;
+      sel.addEventListener('change', function () { selectTrip(this.value); });
+      if (ordered.length) selectTrip(sel.value || ordered[0].trip_id);
+      else status.textContent = 'Sem viagens para esta linha.';
+    }).catch(function (e) {
+      status.textContent = 'Não foi possível carregar os horários (gtfs/). Abre a página a partir de https://pombus.pt — ' + e.message;
+      status.classList.add('err');
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
