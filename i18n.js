@@ -163,6 +163,7 @@
     'Toca numa paragem para a ver no mapa.': 'Tap a stop to see it on the map.',
     'Sem viagens para esta linha.': 'No trips for this line.',
     'Mapa do traçado da viagem': 'Map of the trip route',
+    'Mapa da localização da paragem': 'Map showing the stop location',
     'Pesquisa pelo nome ou percorre a lista; toca numa paragem para abrir a sua página; na estrela para guardar as favoritas.': 'Search by name or browse the list; tap a stop to open its page; tap the star to save favourites.',
     'ver linha': 'view line', 'paragem origem': 'origin stop', 'paragem destino': 'destination stop',
     'Dias úteis (segunda a sexta)': 'Weekdays (Monday to Friday)',
