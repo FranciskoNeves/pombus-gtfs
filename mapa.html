@@ -573,12 +573,11 @@ function buildTripSelect() {
   });
   ordered.forEach(function (t) {
     var st = model.stByTrip[t.trip_id] || [];
-    var label = '';
-    if (st.length) label = hhmm(st[0].dep) + ' → ' + hhmm(st[st.length - 1].arr) + '  ·  ' + t.trip_headsign;
-    else label = t.trip_id;
+    // só a hora de começo da viagem
+    var label = st.length ? hhmm(st[0].dep) : t.trip_id;
     var o = document.createElement('option');
     o.value = t.trip_id;
-    o.textContent = label + '  [' + t.pattern + ']';
+    o.textContent = label;
     sel.appendChild(o);
   });
   if (ordered.length && !sel.value) sel.value = ordered[0].trip_id;
