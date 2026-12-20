@@ -66,13 +66,19 @@
   @media (max-width: 720px) {
     #app { flex-direction: column; }
     #side { width: 100%; min-width: 0;
-            padding-top: max(14px, env(safe-area-inset-top));
-            padding-left: max(14px, env(safe-area-inset-left));
-            padding-right: max(14px, env(safe-area-inset-right)); }
+            padding-top: max(10px, env(safe-area-inset-top));
+            padding-left: max(10px, env(safe-area-inset-left));
+            padding-right: max(10px, env(safe-area-inset-right));
+            padding-bottom: 10px;
+            display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
     /* mobile: topo compacto so com os seletores, mapa em cheio
        (horarios detalhados em /horarios.html) */
     #horarioBox, .aboutlink { display: none; }
     #map { flex: 1; height: auto; min-height: 0; }
+    /* seletores compactos, lado a lado (app maioritariamente de telemovel) */
+    #side > .box { flex: 1 1 calc(50% - 8px); margin-top: 0; padding: 6px 8px; }
+    .lbl { font-size: 10px; }
+    #side select { margin: 3px 0 0; padding: 6px 8px; font-size: 14px; }
   }
   /* ecrãs de toque (telemóveis/tablets): alvos de toque maiores */
   @media (pointer: coarse) {
